@@ -4,273 +4,507 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bypass – Your console. Now on your Mac.</title>
-<meta name="description" content="Bypass brings PS5 and Xbox to any Mac with Apple silicon. Capture card or Remote Play. Up to 4K HDR. Up to 120 fps with frame generation. Free and open source.">
+<meta name="description" content="Bypass is a free, open-source Mac app for PlayStation and Xbox. Capture card or Remote Play. Up to 4K HDR. Frame generation up to 120 fps.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="bilder/favicon.png">
 <link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bypass – Your console. Now on your Mac.">
-<meta property="og:description" content="PS5 and Xbox on any Mac with Apple silicon. Up to 4K HDR. Up to 120 fps.">
+<meta property="og:description" content="PlayStation and Xbox on your Mac with Apple silicon. Up to 4K HDR. Up to 120 fps.">
 <meta property="og:image" content="https://bypassmac.github.io/bilder/og.png">
 <meta property="og:url" content="https://bypassmac.github.io/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="bilder/mb/mb_001.jpg">
 <style>
 :root{
-  --gruen:#89F52A; --linie:rgba(255,255,255,.12); --linie2:rgba(255,255,255,.22);
-  --text:#F2F2F2; --grau:#8A8A8A; --grau2:#5c5c5c;
+  --gruen:#89F52A; --linie:rgba(255,255,255,.12); --linie2:rgba(255,255,255,.24);
+  --text:#F2F2F2; --grau:#8A8A8A; --grau2:#7c7c7c; --leise:#a1a1a6;
   --sans:-apple-system,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:"SF Mono",ui-monospace,Menlo,monospace;
+  --kurve:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
-html{background:#000;color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+html{background:#000;color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+html,body{overflow-x:hidden;overflow-x:clip}
+main,footer{overflow-x:clip}
 a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:#F2F2F2;color:#000}
-.huelle{max-width:1120px;margin:0 auto;padding:0 24px}
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.huelle{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:24px;padding-right:24px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .punkt{display:inline-block;width:.15em;height:.15em;background:var(--gruen);margin-left:.04em;box-shadow:0 0 .4em rgba(137,245,42,.8)}
-.live{display:inline-block;width:7px;height:7px;background:var(--gruen);box-shadow:0 0 8px rgba(137,245,42,.9);margin-right:8px;vertical-align:1px}
+.leise{color:var(--leise)}
 
-/* Leiste + Kopf */
-.leiste{border-bottom:1px solid var(--linie);text-align:center;padding:9px 16px;font-size:12px;color:#cfcfcf}
-.leiste a{color:#fff}
-.leiste a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.78);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--linie)}
-header .huelle{display:flex;align-items:center;justify-content:space-between;height:54px}
+/* ---------- Kopf ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(0,0,0,.55);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--linie);transition:transform .5s var(--kurve)}
+header.weg{transform:translateY(-100%)}
+header.weg:focus-within{transform:none}
+header .huelle{display:flex;align-items:center;justify-content:space-between;height:52px}
 .marke{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
-.marke img{width:24px;height:24px}
-nav{display:flex;align-items:center;gap:26px;font-size:13px;color:#bdbdbd}
-nav a:hover{color:#fff}
+.marke img{width:22px;height:22px;transition:transform .5s var(--kurve)}
+.marke:hover img{transform:rotate(-12deg) scale(1.1)}
+nav{display:flex;align-items:center;gap:24px;font-size:13px;color:#bdbdbd}
+nav a.l{position:relative;padding:4px 0}
+nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--gruen);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--kurve)}
+nav a.l:hover{color:#fff}
+nav a.l:hover::after{transform:scaleX(1)}
 
-/* Knöpfe: eckig */
-.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;font-size:15px;font-weight:500;border:1px solid var(--text);transition:background .15s,color .15s}
+/* ---------- Knöpfe: eckig, jeder tut etwas ---------- */
+.knopf{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;font-size:15px;font-weight:500;border:1px solid var(--text);overflow:hidden;isolation:isolate;transition:color .25s,border-color .25s,transform .15s}
+.knopf::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-101%);transition:transform .35s var(--kurve)}
+.knopf:active{transform:scale(.96)}
+.knopf:focus-visible{outline:2px solid var(--gruen);outline-offset:3px}
 .knopf.haupt{background:var(--text);color:#000}
-.knopf.haupt:hover{background:#fff}
+.knopf.haupt::before{background:var(--gruen)}
+.knopf.haupt:hover::before{transform:none}
 .knopf.neben{color:var(--text);border-color:var(--linie2)}
-.knopf.neben:hover{border-color:var(--text)}
+.knopf.neben::before{background:var(--text)}
+.knopf.neben:hover{color:#000;border-color:var(--text)}
+.knopf.neben:hover::before{transform:none}
 .knopf.klein{padding:7px 14px;font-size:13px}
-.knopf svg{width:16px;height:16px}
+.knopf svg{width:16px;height:16px;flex:none}
+.knopf .pfeil{transition:transform .3s var(--kurve)}
+.knopf:hover .pfeil.runter{animation:hopsen .7s var(--kurve) infinite}
+.knopf:hover .pfeil.rechts{transform:translateX(4px)}
+@keyframes hopsen{0%,100%{transform:none}50%{transform:translateY(3px)}}
 
-/* Bühne */
-.buehne{text-align:center;padding:84px 0 0}
-h1{font-size:clamp(46px,8.4vw,96px);font-weight:600;letter-spacing:-.04em;line-height:1}
-.unter{font-size:clamp(18px,2.3vw,23px);color:#a1a1a6;line-height:1.45;max-width:660px;margin:24px auto 0}
-.knoepfe{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.hinweis{margin-top:16px;font-size:12px;color:var(--grau2)}
-.auf{animation:auf .9s cubic-bezier(.2,.8,.2,1) both}
-.auf.d1{animation-delay:.08s}.auf.d2{animation-delay:.16s}.auf.d3{animation-delay:.24s}.auf.d4{animation-delay:.32s}
-@keyframes auf{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ---------- Bühne: MacBook klappt beim Scrollen auf ---------- */
+#buehne{position:relative;height:520vh}
+#buehne .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#mbcanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#schirmvideo{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;object-fit:cover;pointer-events:none;background:#000;clip-path:polygon(0 0,44.9% 0,44.9% 2.3%,55.1% 2.3%,55.1% 0,100% 0,100% 100%,0 100%)}
+.titel{position:absolute;left:0;right:0;top:15vh;text-align:center;pointer-events:none;will-change:transform,opacity}
+.titel h1{font-size:clamp(64px,13vw,170px);font-weight:600;letter-spacing:-.055em;line-height:.9}
+.titel p{font-size:clamp(19px,2.4vw,26px);color:var(--leise);margin-top:18px}
+.titel .mono{display:block;margin-bottom:20px}
+.scrollhinweis{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.scrollhinweis i{display:block;width:1px;height:36px;background:linear-gradient(var(--text),transparent);animation:faden 1.8s ease-in-out infinite}
+@keyframes faden{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.seite{position:absolute;pointer-events:none;will-change:transform,opacity;opacity:0}
+.seite.links{left:4vw;top:20vh}
+.seite.rechts{right:4vw;top:20vh;text-align:right}
+.seite b{display:block;font-size:clamp(34px,5.4vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.seite span{display:block;margin-top:8px}
+.zaehler{font-variant-numeric:tabular-nums}
+.ende{position:absolute;left:0;right:0;bottom:6vh;padding:0 16px;text-align:center;opacity:0;will-change:transform,opacity}
+.ende h2{font-size:clamp(30px,4.6vw,56px);font-weight:600;letter-spacing:-.035em}
+.knoepfe{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 
-/* MacBook mit Spiel */
-.mac{position:relative;max-width:980px;margin:56px auto 0;aspect-ratio:1400/813}
-.mac video,.mac .spielbild{position:absolute;left:10.643%;top:1.968%;width:78.714%;height:86.593%;object-fit:cover;background:#000}
-.mac img.rahmen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.unterzeile{margin-top:18px}
+/* ---------- Abschnitte ---------- */
+section.abschnitt{padding-top:150px}
+.kopf{max-width:820px}
+h2.gross{font-size:clamp(40px,6.4vw,80px);font-weight:600;letter-spacing:-.045em;line-height:1}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--leise);line-height:1.5;margin-top:22px;max-width:640px}
+.feld{margin-top:56px;border:1px solid var(--linie);background:#050505;position:relative;overflow:hidden}
 
-/* Abschnitte */
-section.huelle{border-top:1px solid var(--linie);margin-top:120px;padding-top:28px}
-.abschnittkopf{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:56px}
-h2{font-size:clamp(34px,5.4vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.04;max-width:820px}
-.lead{font-size:19px;color:#a1a1a6;line-height:1.5;max-width:640px;margin-top:20px}
-.bild{margin-top:44px;border:1px solid var(--linie);background:#000}
-.bild img{display:block;width:100%;height:auto}
+/* Auftritte beim Scrollen: von links, rechts, unten */
+.von-links,.von-rechts,.von-unten,.zoom{opacity:0;transition:opacity .9s var(--kurve),transform .9s var(--kurve)}
+.von-links{transform:translateX(-90px)}
+.von-rechts{transform:translateX(90px)}
+.von-unten{transform:translateY(60px)}
+.zoom{transform:scale(.92)}
+.da{opacity:1;transform:none}
+.v1{transition-delay:.08s}.v2{transition-delay:.16s}.v3{transition-delay:.24s}
 
-/* Raster aus Haarlinien */
-.raster{display:grid;grid-template-columns:repeat(var(--sp,4),1fr);border-top:1px solid var(--linie);border-left:1px solid var(--linie);margin-top:44px}
-.zelle{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:26px 22px 30px;min-width:0}
-.zelle b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;margin:14px 0 8px}
-.zelle p{color:#a1a1a6;font-size:14.5px;line-height:1.55}
-.zelle .gross{font-size:44px;font-weight:600;letter-spacing:-.03em;color:var(--text);line-height:1;margin-top:14px}
+/* 01 Frame generation */
+#fg{height:260vh;position:relative}
+#fg .klebt{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
+.fgzeile{display:flex;align-items:center;justify-content:center;margin-top:48px;height:120px}
+.bild{width:64px;height:96px;border:1px solid var(--text);background:#141414;flex:none;position:relative;transition:width .5s var(--kurve),margin .5s var(--kurve),opacity .5s,transform .5s var(--kurve)}
+.bild.echt{background:linear-gradient(160deg,#2a2a2a,#0d0d0d)}
+.bild.echt::after,.bild.neu::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(calc(-50% + var(--x,0px)),-50%)}
+.bild.echt::after{background:var(--text)}
+.bild.neu{width:0;margin:0;opacity:0;border-color:var(--gruen);transform:translateY(-40px)}
+.bild.neu::after{background:var(--gruen);box-shadow:0 0 10px var(--gruen)}
+.bild.neu+.bild.echt{margin-left:10px}
+.fg-an .bild.neu{width:64px;margin:0 0 0 10px;opacity:1;transform:none}
+.fgunten{display:flex;justify-content:space-between;align-items:flex-end;margin-top:44px;gap:24px;flex-wrap:wrap}
+.fps{font-size:clamp(48px,7vw,96px);font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.fps small{font-size:.35em;letter-spacing:0;color:var(--leise);margin-left:8px}
+.schalter{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--linie2);padding:12px 16px;font-size:14px;transition:border-color .3s}
+.schalter .bahn{width:40px;height:22px;border:1px solid var(--linie2);position:relative;transition:background .3s,border-color .3s}
+.schalter .bahn::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--grau);transition:transform .35s var(--kurve),background .3s}
+.fg-an .schalter{border-color:var(--gruen)}
+.fg-an .schalter .bahn{background:rgba(137,245,42,.15);border-color:var(--gruen)}
+.fg-an .schalter .bahn::after{transform:translateX(18px);background:var(--gruen)}
+.wahl{display:inline-flex;border:1px solid var(--linie2);flex-wrap:wrap}
+.wahl button{padding:10px 16px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;transition:background .25s,color .25s}
+.wahl button+button{border-left:1px solid var(--linie2)}
+.wahl button:hover{background:rgba(255,255,255,.08)}
+.wahl button.an{background:var(--text);color:#000}
+.wahl button:focus-visible,.schalter:focus-visible,.taste:focus-visible,summary:focus-visible,#hdr:focus-visible,nav a:focus-visible,footer a:focus-visible{outline:2px solid var(--gruen);outline-offset:-3px}
+.hinweis{font-size:13px;color:var(--grau2);margin-top:18px;line-height:1.5}
 
-/* Zwei Wege */
-.wege{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--linie);margin-top:44px}
-.weg{padding:30px 28px 34px}
+/* 02 Zwei Wege */
+.wege{display:grid;grid-template-columns:1fr 1fr;margin-top:56px;border:1px solid var(--linie)}
+.weg{padding:34px 30px 36px;position:relative;overflow:hidden}
 .weg+.weg{border-left:1px solid var(--linie)}
-.weg h3{font-size:28px;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px}
-.weg p{color:#a1a1a6;font-size:15.5px;line-height:1.55}
-.kette{display:flex;align-items:center;gap:0;margin:26px 0 22px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap}
-.kette span{border:1px solid var(--linie2);padding:8px 10px;color:#dcdcdc}
-.kette span.an{background:var(--text);color:#000;border-color:var(--text)}
-.kette i{width:22px;height:1px;background:var(--linie2)}
+.weg h3{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px}
+.weg p{color:var(--leise);font-size:16px;line-height:1.55}
+.kette{display:flex;align-items:center;margin:28px 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap;row-gap:8px}
+.kette span{border:1px solid var(--linie2);padding:8px 10px;color:#dcdcdc;transition:border-color .3s}
+.kette i{width:26px;height:1px;background:var(--linie2);position:relative;overflow:hidden}
+.kette i::after{content:"";position:absolute;top:-2px;left:-6px;width:5px;height:5px;background:var(--gruen);box-shadow:0 0 6px var(--gruen)}
+.da .kette i::after{animation:lauf 1.6s linear infinite}
+.da .kette i:nth-of-type(2)::after{animation-delay:.4s}
+.da .kette i:nth-of-type(3)::after{animation-delay:.8s}
+@keyframes lauf{to{transform:translateX(34px)}}
+.kette span.ziel{background:var(--text);color:#000;border-color:var(--text)}
+.weg:hover .kette span:not(.ziel){border-color:var(--text)}
 ul.liste{list-style:none;margin-top:18px;border-top:1px solid var(--linie)}
-ul.liste li{border-bottom:1px solid var(--linie);padding:11px 0;font-size:14.5px;color:#cfcfcf;display:flex;gap:12px}
-ul.liste li::before{content:"";flex:none;width:5px;height:5px;background:var(--grau);margin-top:8px}
-.fuss{font-size:13px;color:var(--grau2);margin-top:16px;line-height:1.5}
+ul.liste li{border-bottom:1px solid var(--linie);padding:11px 0;font-size:14.5px;color:#cfcfcf;display:flex;gap:12px;transition:padding .25s,color .25s}
+ul.liste li::before{content:"";flex:none;width:5px;height:5px;background:var(--grau);margin-top:8px;transition:background .25s}
+ul.liste li:hover{padding-left:6px;color:#fff}
+ul.liste li:hover::before{background:var(--gruen)}
 
-/* Bildstile */
-.stile{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linie);border-left:1px solid var(--linie);margin-top:44px}
-.stil{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);cursor:pointer;background:none;color:inherit;font:inherit;text-align:left;padding:0}
-.stil img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.stil span{display:block;padding:12px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd}
-.stil.an span{background:var(--text);color:#000}
-.stil[data-s=natural] img{filter:none}
-.stil[data-s=vivid] img{filter:saturate(1.45) contrast(1.08)}
-.stil[data-s=bright] img{filter:brightness(1.2) contrast(.98)}
-.stil[data-s=dark] img{filter:brightness(.82) contrast(1.12) saturate(.9)}
+/* 03 HDR-Regler */
+.hdr{position:relative;height:340px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
+.hdr .lage{position:absolute;inset:0}
+.hdr .glatt{background:linear-gradient(90deg,#0b0518 0%,#2a0b3d 14%,#6b1a4f 30%,#c2413a 48%,#f08a2e 64%,#ffd27a 80%,#fff6dc 100%)}
+.hdr .stufen{background:linear-gradient(90deg,#0b0518 0 7%,#1a0829 7% 14%,#2a0b3d 14% 21%,#4a1247 21% 28%,#6b1a4f 28% 35%,#97294a 35% 42%,#c2413a 42% 49%,#d9612f 49% 56%,#f08a2e 56% 63%,#f6ab4a 63% 70%,#ffd27a 70% 77%,#ffe4a8 77% 85%,#fff1cf 85% 92%,#fff6dc 92% 100%);clip-path:inset(0 calc(100% - var(--teil,50%)) 0 0)}
+.hdr .griff{position:absolute;top:0;bottom:0;left:var(--teil,50%);width:2px;background:var(--text);transform:translateX(-1px)}
+.hdr .griff::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--text);color:#000;font-family:var(--mono);font-size:13px;letter-spacing:.1em;transition:transform .2s}
+.hdr:active .griff::after{transform:translate(-50%,-50%) scale(1.12)}
+.hdr .marke-l,.hdr .marke-r{position:absolute;bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.65);padding:6px 9px}
+.hdr .marke-l{left:14px}.hdr .marke-r{right:14px}
 
-/* Schritte */
-.schritte{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linie);border-left:1px solid var(--linie);margin-top:44px}
-.schritt{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:26px 24px 32px}
-.schritt .nr{font-family:var(--mono);font-size:44px;font-weight:300;color:var(--text)}
-.schritt b{display:block;font-size:21px;margin:18px 0 8px}
-.schritt p{color:#a1a1a6;font-size:15px;line-height:1.55}
+/* 04 Latenz */
+.latenz{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;margin-top:56px}
+.ms{font-size:clamp(110px,18vw,230px);font-weight:200;letter-spacing:-.06em;line-height:.85;font-variant-numeric:tabular-nums}
+.ms small{font-size:.16em;font-weight:500;letter-spacing:0;margin-left:10px;color:var(--leise)}
+.strecke{display:flex;flex-direction:column;border-top:1px solid var(--linie)}
+.strecke div{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--linie);font-size:16px;opacity:.35;transition:opacity .4s,padding .4s}
+.strecke div.an{opacity:1;padding-left:16px;position:relative}
+.strecke div.an::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--gruen);box-shadow:0 0 8px var(--gruen)}
+.strecke div span:last-child{font-family:var(--mono);font-size:12px;color:var(--grau);letter-spacing:.08em}
 
-/* Download */
-.download{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--linie);margin-top:44px}
-.download>div{padding:34px 30px}
-.download>div+div{border-left:1px solid var(--linie)}
-.preis{font-size:64px;font-weight:600;letter-spacing:-.04em;margin:10px 0 4px}
-.download .knopf{width:100%;margin-top:26px}
-.download .knopf+.knopf{margin-top:10px}
-pre{font-family:var(--mono);font-size:12px;color:#cfcfcf;border:1px solid var(--linie);padding:12px 14px;margin-top:12px;overflow-x:auto}
+/* 05 Bild */
+.stilbild{position:relative;aspect-ratio:16/10;background:#000}
+.stilbild video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s var(--kurve)}
+.stilbild .etikett{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.65);padding:6px 9px}
+.leiste{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:16px}
+.leiste .wahl button{min-width:92px}
+#vergleich{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+[data-stil=natural] video{filter:none}
+[data-stil=vivid] video{filter:saturate(1.45) contrast(1.08)}
+[data-stil=bright] video{filter:brightness(1.18) contrast(.98)}
+[data-stil=dark] video{filter:brightness(.8) contrast(1.14) saturate(.92)}
+.stilbild.original video{filter:none!important}
 
-/* FAQ */
+/* 06 Ton */
+.eq{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:240px;padding:30px 28px 0}
+.eq .band{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;justify-content:flex-end}
+.eq .saeule{width:100%;max-width:46px;background:var(--text);height:calc(50% + var(--db,0) * 5%);transition:height .7s var(--kurve);position:relative}
+.eq .saeule::after{content:"";position:absolute;left:0;right:0;top:-8px;height:2px;background:var(--gruen);box-shadow:0 0 8px var(--gruen);animation:pegel 1.2s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.13s)}
+@keyframes pegel{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.pause *,.pause *::after{animation-play-state:paused!important}
+.eq .hz{font-family:var(--mono);font-size:10px;color:var(--grau);padding-bottom:14px}
+
+/* 07 Aufnahme-Tasten */
+.tasten{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linie);border-left:1px solid var(--linie);margin-top:56px}
+.taste{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:30px 26px 34px;text-align:left;position:relative;overflow:hidden;transition:background .25s}
+.taste:hover{background:#0c0c0c}
+.taste kbd{display:inline-flex;align-items:center;justify-content:center;min-width:54px;height:54px;padding:0 12px;border:1px solid var(--linie2);font-family:var(--mono);font-size:18px;transition:transform .12s,background .2s,color .2s;box-shadow:0 4px 0 #1c1c1c}
+.taste:active kbd,.taste.druck kbd{transform:translateY(4px);box-shadow:0 0 0 #1c1c1c;background:var(--text);color:#000}
+.taste b{display:block;font-size:21px;margin:22px 0 6px}
+.taste .txt{display:block;color:var(--leise);font-size:14.5px;line-height:1.5}
+.taste .status{position:absolute;top:30px;right:26px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .3s}
+.taste.aktiv .status{opacity:1}
+.taste .blitz{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.taste.blitzt .blitz{animation:blitz .5s ease-out}
+@keyframes blitz{from{opacity:.85}to{opacity:0}}
+.rec{display:inline-block;width:8px;height:8px;background:#ff3b30;margin-right:6px;animation:rec 1s steps(2) infinite}
+@keyframes rec{50%{opacity:0}}
+
+/* 08 Schritte */
+.schritte{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--linie);border-left:1px solid var(--linie)}
+.schritt{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:28px 24px 34px;transition:background .3s}
+.schritt:hover{background:#0c0c0c}
+.schritt .nr{font-family:var(--mono);font-size:46px;font-weight:300;display:block;transition:color .3s}
+.schritt:hover .nr{color:var(--gruen)}
+.schritt b{display:block;font-size:22px;margin:18px 0 8px}
+.schritt p{color:var(--leise);font-size:15.5px;line-height:1.55}
+
+.film video{display:block;width:100%;height:auto}
+
+/* 10 Download */
+.download{text-align:center;padding-top:170px}
+.download h2{font-size:clamp(46px,8vw,104px);font-weight:600;letter-spacing:-.05em;line-height:.95}
+.klein-info{font-size:13px;color:var(--grau2);margin-top:18px;line-height:1.6}
+
+/* 11 Fragen */
 details{border-bottom:1px solid var(--linie)}
 details:first-of-type{border-top:1px solid var(--linie)}
-summary{list-style:none;cursor:pointer;padding:22px 0;font-size:19px;font-weight:500;display:flex;justify-content:space-between;gap:20px}
+summary{list-style:none;cursor:pointer;padding:24px 0;font-size:19px;font-weight:500;display:flex;justify-content:space-between;gap:20px;transition:padding .25s}
+summary:hover{padding-left:8px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--mono);font-weight:300;color:var(--grau)}
-details[open] summary::after{content:"–"}
-details p{color:#a1a1a6;font-size:16px;line-height:1.6;padding:0 0 24px;max-width:760px}
+summary::after{content:"+";font-family:var(--mono);font-weight:300;color:var(--grau);transition:transform .3s var(--kurve),color .3s}
+details[open] summary::after{transform:rotate(45deg);color:var(--gruen)}
+details p{color:var(--leise);font-size:16px;line-height:1.6;padding:0 0 24px;max-width:760px;animation:aufklappen .4s var(--kurve)}
+@keyframes aufklappen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
-footer{border-top:1px solid var(--linie);margin-top:120px;padding:28px 0 46px;font-size:12px;color:var(--grau2);line-height:1.7}
+footer{border-top:1px solid var(--linie);margin-top:150px;padding:28px 0 46px;font-size:12px;color:var(--grau2);line-height:1.7}
 footer .huelle{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer a{color:#a1a1a6}
-footer a:hover{color:#fff}
-.sozial{display:flex;gap:20px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;font-size:11px}
+footer a{color:#a1a1a6;transition:color .2s}
+footer a:hover{color:var(--gruen)}
+.sozial{display:flex;gap:20px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;font-size:11px;flex-wrap:wrap}
 
 @media (max-width:860px){
-  .raster{--sp:2}
-  .wege,.download{grid-template-columns:1fr}
-  .weg+.weg,.download>div+div{border-left:0;border-top:1px solid var(--linie)}
-  .schritte{grid-template-columns:1fr}
-  .stile{grid-template-columns:repeat(2,1fr)}
+  .wege{grid-template-columns:1fr}
+  .weg+.weg{border-left:0;border-top:1px solid var(--linie)}
+  .latenz{grid-template-columns:1fr;gap:28px}
+  .tasten,.schritte{grid-template-columns:1fr}
+  .bild{width:34px;height:54px}
+  .fg-an .bild.neu{width:34px;margin-left:5px}
+  .bild.neu+.bild.echt{margin-left:5px}
+  .seite.links{top:14vh}.seite.rechts{top:auto;bottom:22vh}
 }
 @media (max-width:560px){
-  nav a:not(.knopf){display:none}
-  .raster{--sp:1}
-  .buehne{padding-top:56px}
+  nav a.l{display:none}
+  section.abschnitt{padding-top:110px}
+  .eq{gap:4px;padding:24px 12px 0;height:200px}
   .knoepfe .knopf{width:100%}
-  section.huelle{margin-top:90px}
-  .abschnittkopf{margin-bottom:36px}
+  .leiste .wahl button{min-width:0;padding:10px 12px}
+  #fg .lead{font-size:16px;margin-top:12px}
+  .fgzeile{height:70px;margin-top:24px}
+  .fgunten{margin-top:22px}
+  #fg .hinweis{display:none}
+  .wahl button{min-height:44px}
+  .sozial a{padding:8px 0}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ruhige Fassung */
-section.huelle.ruhig{border-top:0;margin-top:150px;padding-top:0}
-.mitte{text-align:center}
-.mitte .lead{margin-left:auto;margin-right:auto}
-.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.drei b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px}
-.drei p{color:#a1a1a6;font-size:16px;line-height:1.55}
-#film h2{margin-bottom:0}
-@media (max-width:760px){.drei{grid-template-columns:1fr;gap:40px} section.huelle.ruhig{margin-top:100px}}
-
-.gross-text{font-size:clamp(24px,3.3vw,36px);font-weight:500;letter-spacing:-.02em;line-height:1.3;margin-top:22px;max-width:920px}
-.kann{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 72px;margin-top:32px}
-.kann b{display:block;font-size:22px;font-weight:600;letter-spacing:-.015em;margin-bottom:10px}
-.kann p{color:#a1a1a6;font-size:16.5px;line-height:1.6}
-.kann .nr{display:block;font-family:var(--mono);font-size:13px;color:var(--grau);margin-bottom:14px}
-.kann.drei-spalten{grid-template-columns:repeat(3,1fr)}
-@media (max-width:760px){.kann,.kann.drei-spalten{grid-template-columns:1fr;gap:40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.von-links,.von-rechts,.von-unten,.zoom{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<header>
+<header id="kopf">
   <div class="huelle">
     <a class="marke" href="#"><img src="bilder/icon-256.png" alt="">Bypass</a>
     <nav>
-      <a href="#features">Features</a>
-      <a href="#film">Film</a>
-      <a href="#faq">FAQ</a>
-      <a href="https://github.com/bypassmac/bypass">GitHub</a>
+      <a class="l" href="#fg">Frame gen</a>
+      <a class="l" href="#wege">How to connect</a>
+      <a class="l" href="#bild">Picture</a>
+      <a class="l" href="#fragen">FAQ</a>
       <a class="knopf haupt klein js-download" href="https://github.com/bypassmac/bypass/releases/latest">Download</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="huelle buehne">
-    <h1 class="auf">Your console.<br>Now on your Mac<span class="punkt"></span></h1>
-    <div class="knoepfe auf d2">
-      <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-        Download for Mac
-      </a>
-      <a class="knopf neben" href="#film">Watch the film</a>
-    </div>
-    <p class="hinweis auf d3"><span class="js-version">Latest version</span> · Free · Apple silicon · macOS 26 or later recommended</p>
-
-    <div class="mac auf d4">
-      <video class="js-spiel" autoplay muted loop playsinline preload="auto" poster="bilder/strand.jpg" aria-label="Fortnite running in Bypass on a MacBook">
+  <!-- Bühne: MacBook klappt beim Scrollen auf -->
+  <section id="buehne" aria-label="Bypass on a MacBook">
+    <div class="klebt">
+      <canvas id="mbcanvas" aria-hidden="true"></canvas>
+      <video id="schirmvideo" muted loop playsinline preload="none" poster="bilder/strand.jpg" aria-label="Fortnite running in Bypass">
         <source src="bilder/strand-120.mp4" type="video/mp4">
       </video>
-      <img class="rahmen" src="bilder/macbook.png" alt="">
-    </div>
+      <div class="titel" id="titel">
+        <span class="mono">Free · Open source · For Mac</span>
+        <h1>Bypass<span class="punkt"></span></h1>
+        <p>Your console. Now on your Mac.</p>
       </div>
-
-  <!-- 01 Was ist Bypass -->
-  <section id="features" class="huelle ruhig">
-    <span class="mono">What is Bypass</span>
-    <p class="gross-text">Bypass is a Mac app that turns your Mac into the screen for your PlayStation or Xbox. Connect a capture card, or skip the card and use Remote Play. Then play on your Mac's display, with frame generation, HDR, upscaling and recording built in.</p>
-  </section>
-
-  <!-- 02 Was es kann -->
-  <section class="huelle ruhig">
-    <span class="mono">What it can do</span>
-    <div class="kann">
-      <div><b>Frame generation<span class="punkt"></span></b><p>Bypass makes new frames between the real ones. 30 fps becomes 60, and 60 becomes 120. Motion looks smoother. Your console still runs the game at its own rate.</p></div>
-      <div><b>4K HDR in 10-bit<span class="punkt"></span></b><p>On the Direct path, Bypass reads your capture card over USB itself. True 10-bit HDR, up to 4K at 120 Hz where your card supports it.</p></div>
-      <div><b>Remote Play<span class="punkt"></span></b><p>No capture card? Sign in, pair once, and play your PS5, PS4 or Xbox over your network with your controller.</p></div>
-      <div><b>Almost no delay<span class="punkt"></span></b><p>No buffer, no copy. Late frames are dropped instead of queued. One click on Lowest latency sets everything for the quickest response.</p></div>
-      <div><b>Sharper picture<span class="punkt"></span></b><p>MetalFX upscaling up to 8K, picture styles, color controls and smooth gradients. All on your Mac's GPU, on every frame.</p></div>
-      <div><b>Sound that fits<span class="punkt"></span></b><p>Game sound through your Mac, a 10-band equalizer with presets for footsteps, voice and night, and volume up to 400 %.</p></div>
-      <div><b>Clips and recordings<span class="punkt"></span></b><p>Screenshots, HEVC recordings in 10-bit HDR, and the last 30 seconds saved with one key.</p></div>
-      <div><b>Made for Mac<span class="punkt"></span></b><p>Native Swift and Metal. ProMotion, Game Mode and full controller navigation. Setup looks at your Mac and suggests the right settings.</p></div>
+      <div class="seite links" id="seiteL"><span class="mono">Frame generation</span><b><span class="zaehler" id="fpsZahl">60</span> fps</b><span class="leise">Doubled from 60. On your Mac.</span></div>
+      <div class="seite rechts" id="seiteR"><span class="mono">Capture card</span><b>4K · HDR</b><span class="leise">True 10-bit. Almost no delay.</span></div>
+      <div class="ende" id="ende">
+        <h2>Play it on your Mac<span class="punkt"></span></h2>
+        <div class="knoepfe">
+          <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest"><svg class="pfeil runter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a>
+          <a class="knopf neben" href="#film">Watch the film<svg class="pfeil rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="scrollhinweis" id="scrollhinweis"><span class="mono">Scroll</span><i></i></div>
     </div>
   </section>
 
-  <!-- 03 So geht's -->
-  <section class="huelle ruhig">
-    <span class="mono">How it works</span>
-    <div class="kann drei-spalten">
-      <div><span class="nr">01</span><b>Connect</b><p>Plug your console into a USB capture card, and the card into your Mac. Or turn on Remote Play on your console.</p></div>
-      <div><span class="nr">02</span><b>Open Bypass</b><p>Choose Capture Card, PlayStation or Xbox. Setup guides you through the rest.</p></div>
-      <div><span class="nr">03</span><b>Play</b><p>Go full screen and play. Turn on frame generation for smoother motion.</p></div>
+  <!-- Was ist Bypass -->
+  <section class="abschnitt huelle">
+    <span class="mono von-unten">What is Bypass</span>
+    <p class="von-unten v1" style="font-size:clamp(26px,3.6vw,42px);font-weight:500;letter-spacing:-.025em;line-height:1.25;margin-top:22px;max-width:960px">Bypass turns your Mac into the screen for your PlayStation or Xbox. Plug in a capture card, or skip the card and use Remote Play. <span class="leise">Then play on your Mac's display, with frame generation, HDR, upscaling and recording built in.</span></p>
+  </section>
+
+  <!-- 01 Frame generation: scrollgesteuert -->
+  <section id="fg">
+    <div class="klebt huelle">
+      <span class="mono">01 · Frame generation</span>
+      <h2 class="gross" style="margin-top:18px">Twice the frames<span class="punkt"></span></h2>
+      <p class="lead">Between every two frames from your console, Bypass makes a new one. Motion looks smoother. Your console still renders at its own rate.</p>
+      <div class="fgzeile" id="fgzeile" aria-hidden="true"></div>
+      <div class="fgunten">
+        <div class="fps"><span id="fgZahl">30</span><small>fps on screen</small></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <div class="wahl" role="group" aria-label="Game frame rate">
+            <button class="an" data-basis="30" aria-pressed="true">30 → 60</button><button data-basis="60" aria-pressed="false">60 → 120</button>
+          </div>
+          <button class="schalter" id="fgSchalter" aria-pressed="false"><span class="bahn"></span>Frame gen</button>
+        </div>
+      </div>
+      <p class="hinweis">Smoother, not faster: each new frame needs the next real one, so frame generation adds a little delay. For competitive games, use Lowest latency instead.</p>
     </div>
   </section>
 
-  <!-- 04 Film -->
-  <section id="film" class="huelle ruhig">
-    <span class="mono">The film</span>
-    <div class="bild" style="margin-top:28px">
-      <video controls playsinline preload="none" poster="bilder/film-poster.jpg" style="display:block;width:100%;height:auto">
-        <source src="bilder/film.mp4" type="video/mp4">
-      </video>
+  <!-- 02 Zwei Wege -->
+  <section id="wege" class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">02 · Two ways to connect</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">No TV needed<span class="punkt"></span></h2>
+      <p class="lead von-unten v2">Play on your Mac's display. With a USB capture card for the best picture, or over your network with Remote Play.</p>
+    </div>
+    <div class="wege">
+      <div class="weg von-links">
+        <span class="mono">Capture card</span>
+        <h3>HDMI, straight in.</h3>
+        <p>On the Direct path, Bypass reads your capture card over USB itself and skips the macOS camera stack. No buffer. No copy.</p>
+        <div class="kette"><span>Console</span><i></i><span>Card</span><i></i><span>USB</span><i></i><span class="ziel">Bypass</span></div>
+        <ul class="liste">
+          <li>True 10-bit HDR, up to 4K120 where your card supports it</li>
+          <li>Game sound straight over USB</li>
+          <li>Switches between HDR and SDR on its own</li>
+        </ul>
+      </div>
+      <div class="weg von-rechts">
+        <span class="mono">Remote Play</span>
+        <h3>No extra hardware.</h3>
+        <p>Sign in, pair once with the code from your console, and play with your controller over your network.</p>
+        <div class="kette"><span>PlayStation · Xbox</span><i></i><span>Network</span><i></i><span>Mac</span><i></i><span class="ziel">Bypass</span></div>
+        <ul class="liste">
+          <li>PS5 and PS4, with HDR on PS5</li>
+          <li>Xbox, experimental and SDR only</li>
+          <li>Vibration and microphone. Adaptive triggers on DualSense</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- 05 Download -->
-  <section id="download" class="huelle ruhig mitte">
-    <h2>Free. Open source<span class="punkt"></span></h2>
-    <p class="lead">Every feature. No account. No license key.</p>
-    <div class="knoepfe">
-      <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-        Download for Mac
-      </a>
-      <a class="knopf neben" href="https://github.com/bypassmac/bypass">View on GitHub</a>
+  <!-- 03 HDR -->
+  <section class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">03 · HDR</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">Every shade of the sky<span class="punkt"></span></h2>
+      <p class="lead von-unten v2">True 10-bit HDR on the Direct path. Drag to compare.</p>
     </div>
-    <p class="hinweis"><span class="js-version">Latest version</span> · Mac with Apple silicon (M1 or later) · macOS 26 or later recommended</p>
-    <p class="hinweis">First start: open Bypass once, then System Settings › Privacy &amp; Security › Open Anyway.</p>
+    <div class="feld zoom">
+      <div class="hdr" id="hdr" role="slider" aria-label="Compare 8-bit and 10-bit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <div class="lage glatt"></div>
+        <div class="lage stufen"></div>
+        <div class="griff"></div>
+        <span class="marke-l">8-bit SDR</span><span class="marke-r">10-bit HDR</span>
+      </div>
+    </div>
+    <p class="hinweis">Illustration. Banding is exaggerated so you can see it on any screen.</p>
   </section>
 
-  <!-- 06 Fragen -->
-  <section id="faq" class="huelle ruhig">
-    <span class="mono">Questions</span>
-    <div style="margin-top:24px">
-      <details><summary>What do I need?</summary><p>A Mac with Apple silicon. For the best picture, a USB capture card that works as a standard UVC device. For Remote Play, just your PS5, PS4 or Xbox on the same network.</p></details>
-      <details><summary>Does frame generation add delay?</summary><p>A little. Each new frame needs the next real one. For competitive games, turn it off and use Lowest latency.</p></details>
+  <!-- 04 Latenz -->
+  <section class="abschnitt huelle" id="latenz">
+    <div class="kopf">
+      <span class="mono von-unten">04 · Latency</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">Almost no delay<span class="punkt"></span></h2>
+    </div>
+    <div class="latenz">
+      <div class="ms von-links"><span id="msZahl">3</span><small>frames buffered</small></div>
+      <div class="strecke von-rechts" id="strecke">
+        <div><span>Console</span><span>HDMI</span></div>
+        <div><span>Capture card</span><span>USB</span></div>
+        <div><span>Direct path</span><span>No buffer</span></div>
+        <div><span>Metal</span><span>No copy</span></div>
+        <div><span>Your display</span><span>Card to screen</span></div>
+      </div>
+    </div>
+    <p class="hinweis">On the Direct path, Bypass keeps no frame buffer: late frames are dropped instead of queued. Your card-to-screen latency is shown live in Bypass's on-screen stats.</p>
+  </section>
+
+  <!-- 05 Bild -->
+  <section id="bild" class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">05 · Picture</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">Make it yours<span class="punkt"></span></h2>
+      <p class="lead von-unten v2">Picture styles, fine-tuning, color wheels and MetalFX upscaling up to 8K. All on your Mac's GPU, on every frame.</p>
+    </div>
+    <div class="feld zoom">
+      <div class="stilbild" id="stilbild" data-stil="natural">
+        <video muted loop playsinline preload="none" class="js-lazyvideo" poster="bilder/strand.jpg"><source data-src="bilder/strand-120.mp4" type="video/mp4"></video>
+        <span class="mono etikett" id="stilName">Natural</span>
+      </div>
+    </div>
+    <div class="leiste">
+      <div class="wahl" role="group" aria-label="Picture style" id="stilWahl">
+        <button class="an" data-stil="natural" aria-pressed="true">Natural</button><button data-stil="vivid" aria-pressed="false">Vivid</button><button data-stil="bright" aria-pressed="false">Bright</button><button data-stil="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button class="knopf neben klein" id="vergleich">Hold to see the original</button>
+    </div>
+    <p class="hinweis">Previews here are approximations. In the app every style runs on the GPU.</p>
+  </section>
+
+  <!-- 06 Ton -->
+  <section class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">06 · Sound</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">Hear every step<span class="punkt"></span></h2>
+      <p class="lead von-unten v2">A 10-band equalizer with presets, and a live spectrum. Volume up to 400 % with the + key.</p>
+    </div>
+    <div class="feld zoom"><div class="eq" id="eq"></div></div>
+    <div class="leiste">
+      <div class="wahl" role="group" aria-label="Equalizer preset" id="eqWahl">
+        <button class="an" data-eq="flat" aria-pressed="true">Flat</button><button data-eq="fps" aria-pressed="false">Footsteps / FPS</button><button data-eq="bass" aria-pressed="false">Bass boost</button><button data-eq="voice" aria-pressed="false">Voice / Dialog</button><button data-eq="night" aria-pressed="false">Night mode</button><button data-eq="phones" aria-pressed="false">Headphones</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 Aufnahme -->
+  <section class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">07 · Keep it</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">One key. Saved<span class="punkt"></span></h2>
+      <p class="lead von-unten v2">Try the keys. On your keyboard too.</p>
+    </div>
+    <div class="tasten" id="tasten"><span id="ansage" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
+      <button class="taste von-unten" data-taste="p"><span class="blitz"></span><span class="status" aria-hidden="true">Saved</span><kbd>P</kbd><b>Screenshot</b><span class="txt">A PNG in your Pictures folder, and on your clipboard.</span></button>
+      <button class="taste von-unten v1" data-taste="r"><span class="status" id="recStatus" aria-hidden="true"><span class="rec"></span><span>REC 00:00</span></span><kbd>R</kbd><b>Record</b><span class="txt">HEVC with game sound. 10-bit HDR when the game is in HDR.</span></button>
+      <button class="taste von-unten v2" data-taste="R"><span class="status" aria-hidden="true">Last 30 s saved</span><kbd>⇧ R</kbd><b>Keep the last 30 s</b><span class="txt">Missed the moment? Bypass kept it.</span></button>
+    </div>
+  </section>
+
+  <!-- 08 Schritte -->
+  <section class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">08 · How it works</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">Three steps to play<span class="punkt"></span></h2>
+    </div>
+    <div class="schritte">
+      <div class="schritt von-links"><span class="nr">01</span><b>Connect</b><p>Plug your console into a USB capture card, and the card into your Mac. Or turn on Remote Play on your console.</p></div>
+      <div class="schritt von-unten v1"><span class="nr">02</span><b>Open Bypass</b><p>Choose Capture Card, PlayStation or Xbox. Setup looks at your Mac and suggests the right settings.</p></div>
+      <div class="schritt von-rechts v2"><span class="nr">03</span><b>Play</b><p>Go full screen and play. Turn on frame generation for smoother motion.</p></div>
+    </div>
+  </section>
+
+  <!-- 09 Film -->
+  <section id="film" class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">09 · The film</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">See it in motion<span class="punkt"></span></h2>
+    </div>
+    <div class="feld film zoom">
+      <video controls playsinline preload="none" poster="bilder/film-poster.jpg"><source src="bilder/film.mp4" type="video/mp4"></video>
+    </div>
+  </section>
+
+  <!-- 10 Download -->
+  <section id="download" class="download huelle">
+    <h2 class="von-unten">Free. Open source.<br>Yours<span class="punkt"></span></h2>
+    <p class="lead von-unten v1" style="margin-left:auto;margin-right:auto">Every feature. No account. No license key.</p>
+    <div class="knoepfe von-unten v2" style="margin-top:34px">
+      <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest"><svg class="pfeil runter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a>
+      <a class="knopf neben" href="https://github.com/bypassmac/bypass">Source on GitHub<svg class="pfeil rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="klein-info von-unten v3"><span class="js-version">Latest version</span> · Mac with Apple silicon (M1 or later) · macOS 26 or later recommended<br>First start: unzip, move Bypass to Applications and open it once. Then go to System Settings › Privacy &amp; Security and click Open Anyway.</p>
+  </section>
+
+  <!-- 11 Fragen -->
+  <section id="fragen" class="abschnitt huelle">
+    <div class="kopf"><span class="mono von-unten">FAQ</span><h2 class="gross von-unten v1" style="margin-top:18px">Questions<span class="punkt"></span></h2></div>
+    <div style="margin-top:44px" class="von-unten v2">
+      <details><summary>What do I need?</summary><p>A Mac with Apple silicon (M1 or later), macOS 26 or later recommended. For the best picture, a USB capture card that works as a standard UVC device. For Remote Play, just your PS5, PS4 or Xbox on your network. Upscaling to 8K needs at least 32 GB of memory.</p></details>
+      <details><summary>Does frame generation make my console faster?</summary><p>No. Your console still renders at its own frame rate. Bypass adds generated frames in between, so motion looks smoother: 30 fps becomes 60, and 60 becomes 120.</p></details>
+      <details><summary>Does it add delay?</summary><p>Frame generation adds a little, because each new frame needs the next real one. For competitive games, turn it off and use Lowest latency.</p></details>
       <details><summary>Why is my PS5 picture black?</summary><p>Turn off HDCP on the PS5 under Settings › System › HDMI. Bypass shows this tip when there is no picture.</p></details>
       <details><summary>Is it really free?</summary><p>Yes. Every feature, no account, no license key. The source code is on GitHub under the AGPL-3.0.</p></details>
     </div>
@@ -279,7 +513,7 @@ section.huelle.ruhig{border-top:0;margin-top:150px;padding-top:0}
 
 <footer>
   <div class="huelle">
-    <div>Bypass is not affiliated with Sony or Microsoft.<br>PlayStation and Xbox are trademarks of their respective owners.<br>Open source under the <a href="https://github.com/bypassmac/bypass/blob/main/LICENSE">AGPL-3.0</a>.</div>
+    <div>Bypass is not affiliated with, endorsed by or sponsored by Apple, Sony or Microsoft.<br>Apple, Mac and MacBook are trademarks of Apple Inc. PlayStation and Xbox are trademarks of their respective owners.<br>Open source under the <a href="https://github.com/bypassmac/bypass/blob/main/LICENSE">AGPL-3.0</a>.</div>
     <div class="sozial">
       <a href="https://www.youtube.com/@bypassmac">YouTube</a>
       <a href="https://www.instagram.com/bypassmac/">Instagram</a>
@@ -291,20 +525,219 @@ section.huelle.ruhig{border-top:0;margin-top:150px;padding-top:0}
 </footer>
 
 <script>
-// Neueste Version direkt verlinken; ohne Netz bleibt „releases/latest“
-fetch('https://api.github.com/repos/bypassmac/bypass/releases/latest')
-  .then(r => r.ok ? r.json() : null)
-  .then(rel => {
-    if (!rel) return;
-    const zip = (rel.assets || []).find(a => /\.zip$/i.test(a.name));
-    if (zip) document.querySelectorAll('.js-download').forEach(a => a.href = zip.browser_download_url);
-    const v = (rel.tag_name || '').replace(/^v/i, '');
-    if (v) document.querySelectorAll('.js-version').forEach(e => e.textContent = 'Version ' + v);
-  }).catch(() => {});
-// Bildstile umschalten (Vorschau)
-document.querySelectorAll('.stil').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.stil').forEach(x => x.classList.toggle('an', x === b));
+(() => {
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const klemm = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (v, a, b) => klemm((v - a) / (b - a));
+const sanft = u => u * u * (3 - 2 * u);
+
+/* Download-Link: neueste Version */
+fetch('https://api.github.com/repos/bypassmac/bypass/releases/latest').then(r => r.ok ? r.json() : null).then(rel => {
+  if (!rel) return;
+  const zip = (rel.assets || []).find(a => /\.zip$/i.test(a.name));
+  if (zip) document.querySelectorAll('.js-download').forEach(a => a.href = zip.browser_download_url);
+  const v = (rel.tag_name || '').replace(/^v/i, '');
+  if (v) document.querySelectorAll('.js-version').forEach(e => e.textContent = 'Version ' + v);
+}).catch(() => {});
+
+/* Kopfzeile versteckt sich beim Runterscrollen */
+const kopf = document.getElementById('kopf'); let letzteY = 0;
+
+/* Auftritte */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('da'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+document.querySelectorAll('.von-links,.von-rechts,.von-unten,.zoom').forEach(el => io.observe(el));
+
+/* ---------- Bühne: Bildfolge + echtes Video auf dem Display ---------- */
+const N = 120, bilder = new Array(N);
+const cv = document.getElementById('mbcanvas'), cx = cv.getContext('2d');
+const vid = document.getElementById('schirmvideo');
+const buehne = document.getElementById('buehne');
+let ecken = { ol: [0.23088, 0.87763], or: [0.76912, 0.87763], ul: [0.22937, 0.25863], ur: [0.77063, 0.25863] };
+const pfad = i => `bilder/mb/mb_${String(i + 1).padStart(3, '0')}.jpg`;
+let rechteck = { x: 0, y: 0, w: 0, h: 0 }, aktBild = 0, letzterP = -1;
+function lade(i) {
+  if (bilder[i]) return bilder[i];
+  const im = new Image(); im.decoding = 'async'; im.bereit = false;
+  im.src = pfad(i); bilder[i] = im;
+  (im.decode ? im.decode() : new Promise(ok => im.onload = ok)).then(() => { im.bereit = true; if (Math.abs(i - aktBild) < 8) male(true); }).catch(() => {});
+  return im;
+}
+fetch('bilder/mb/ecken.json').then(r => r.ok ? r.json() : null).then(e => { if (e && e.ol) { ecken = e; male(true); } }).catch(() => {});
+lade(0);
+const reihe = []; for (let s = 16; s >= 1; s >>= 1) for (let i = 0; i < N; i += s) if (!reihe.includes(i)) reihe.push(i);
+let ri = 0; (function weiter() { reihe.slice(ri, ri + 6).forEach(lade); ri += 6; if (ri < reihe.length) setTimeout(weiter, 50); })();
+
+function groesse() {
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight, ia = 16 / 9;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // Querformat: Bild füllt den Schirm. Schmaler: das MacBook (≈ 62 % der Bildbreite) füllt die Breite, Rest bleibt schwarz
+  const w = Math.max(W, Math.min(H * ia, W / 0.66)), h = w / ia;
+  rechteck = { x: (W - w) / 2, y: (H - h) / 2, w, h };
+  male(true);
+}
+// 4 Ecken → matrix3d (Homographie): das Video liegt exakt auf dem gerenderten Display
+function homographie(w, h, p) {
+  const src = [[0, 0], [w, 0], [0, h], [w, h]], A = [], B = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i], [u, v] = p[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); B.push(v);
+  }
+  for (let c = 0; c < 8; c++) {
+    let m = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[m][c])) m = r;
+    [A[c], A[m]] = [A[m], A[c]]; [B[c], B[m]] = [B[m], B[c]];
+    for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k]; B[r] -= f * B[c]; }
+  }
+  const [a, b, c2, d, e, f, g, hh] = B.map((v, i) => v / A[i][i]);
+  return `matrix3d(${a},${d},0,${g},${b},${e},0,${hh},0,0,1,0,${c2},${f},0,1)`;
+}
+function setzeVideo() {
+  const r = rechteck, P = k => [r.x + ecken[k][0] * r.w, r.y + (1 - ecken[k][1]) * r.h];
+  vid.style.width = '1600px'; vid.style.height = '1000px';
+  vid.style.transform = homographie(1600, 1000, [P('ol'), P('or'), P('ul'), P('ur')]);
+}
+const titel = document.getElementById('titel'), seiteL = document.getElementById('seiteL'), seiteR = document.getElementById('seiteR'), ende = document.getElementById('ende'), hinweis = document.getElementById('scrollhinweis'), fpsZahl = document.getElementById('fpsZahl');
+function male(erzwingen) {
+  const r = buehne.getBoundingClientRect(), hoehe = r.height - innerHeight;
+  const p = klemm(-r.top / hoehe);
+  if (!erzwingen && Math.abs(p - letzterP) < 0.0003) { if ((r.bottom <= 0 || r.top >= innerHeight) && !vid.paused) vid.pause(); return; }
+  letzterP = p;
+  const f = Math.round(seg(p, 0.03, 0.7) * (N - 1));
+  aktBild = f;
+  let i = f; while (i > 0 && !(bilder[i] && bilder[i].bereit)) i--;
+  const im = bilder[i];
+  const t = seg(p, 0.02, 0.15);
+  // am Anfang sitzt das MacBook tiefer (Platz für den Titel) und fährt beim Scrollen hoch
+  const runter = (1 - sanft(seg(p, 0, 0.2))) * cv.clientHeight * 0.2;
+  if (im && im.bereit) {
+    const W = cv.clientWidth, H = cv.clientHeight, y0 = rechteck.y + runter, y1 = y0 + rechteck.h, rand = rechteck.h * 0.16;
+    cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H); cx.drawImage(im, rechteck.x, y0, rechteck.w, rechteck.h);
+    // Bildränder weich ins Schwarz (sonst harte Kante am Bodenschein)
+    for (const [a, b] of [[y1, y1 - rand], [y0, y0 + rand]]) { const g = cx.createLinearGradient(0, a, 0, b); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(0, Math.min(a, b) - 1, W, rand + 2); }
+  } titel.style.opacity = 1 - t; titel.style.transform = `translateY(${-t * 80}px) scale(${1 - t * 0.06})`;
+  hinweis.style.opacity = 1 - seg(p, 0, 0.04);
+  if (p > 0.4 && !vid.dataset.geladen) { vid.dataset.geladen = 1; vid.preload = 'auto'; vid.load(); }
+  const sichtbar = r.bottom > 0 && r.top < innerHeight;
+  const v = seg(p, 0.7, 0.74);
+  if (v > 0 && sichtbar) { setzeVideo(); if (vid.paused && !ruhig) vid.play().catch(() => {}); } else if (!vid.paused) vid.pause();
+  vid.style.opacity = (vid.readyState >= 2 || vid.poster) ? v : 0;
+  const l = sanft(seg(p, 0.74, 0.82)), rr = sanft(seg(p, 0.78, 0.86)), weg = seg(p, 0.89, 0.94);
+  seiteL.style.opacity = l * (1 - weg); seiteL.style.transform = `translateX(${(1 - l) * -120}px)`;
+  seiteR.style.opacity = rr * (1 - weg); seiteR.style.transform = `translateX(${(1 - rr) * 120}px)`;
+  fpsZahl.textContent = Math.round(60 + 60 * sanft(seg(p, 0.74, 0.86)));
+  const e = sanft(seg(p, 0.9, 0.97)); ende.style.opacity = e; ende.style.transform = `translateY(${(1 - e) * 40}px)`; ende.style.pointerEvents = e > 0.5 ? 'auto' : 'none'; ende.inert = e <= 0.5;
+}
+addEventListener('resize', groesse);
+let wartet = false;
+addEventListener('scroll', () => {
+  const y = scrollY; if (Math.abs(y - letzteY) > 8) { kopf.classList.toggle('weg', y > letzteY && y > 200); letzteY = y; }
+  if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; male(); fgMale(); }); }
+}, { passive: true });
+
+/* ---------- Frame generation ---------- */
+const fg = document.getElementById('fg'), zeile = document.getElementById('fgzeile'), fgZahl = document.getElementById('fgZahl'), schalter = document.getElementById('fgSchalter');
+let basis = 30, handAn = null;
+const anzahl = innerWidth < 560 ? 5 : 8;
+for (let i = 0; i < anzahl; i++) {
+  const a = document.createElement('div'); a.className = 'bild echt'; a.style.setProperty('--x', (i * 2.6 - 9) + 'px'); zeile.appendChild(a);
+  if (i < anzahl - 1) { const n = document.createElement('div'); n.className = 'bild neu'; n.style.setProperty('--x', (i * 2.6 - 7.7) + 'px'); zeile.appendChild(n); }
+}
+function zaehle(el, ziel) {
+  const von = +el.textContent || 0, t0 = performance.now(), d = ruhig ? 1 : 600;
+  (function s(t) { const u = klemm((t - t0) / d); el.textContent = Math.round(von + (ziel - von) * sanft(u)); if (u < 1) requestAnimationFrame(s); })(t0);
+}
+function fgSetze(an) { fg.classList.toggle('fg-an', an); schalter.setAttribute('aria-pressed', an); zaehle(fgZahl, an ? basis * 2 : basis); }
+function fgMale() {
+  if (handAn !== null) return;
+  const r = fg.getBoundingClientRect(), p = klemm(-r.top / (r.height - innerHeight));
+  const an = p > 0.35; if (an !== fg.classList.contains('fg-an')) fgSetze(an);
+}
+schalter.addEventListener('click', () => { handAn = !fg.classList.contains('fg-an'); fgSetze(handAn); });
+document.querySelectorAll('[data-basis]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-basis]').forEach(x => { x.classList.toggle('an', x === b); x.setAttribute('aria-pressed', x === b); });
+  basis = +b.dataset.basis; fgSetze(fg.classList.contains('fg-an'));
 }));
+
+/* ---------- HDR-Regler ---------- */
+const hdr = document.getElementById('hdr'); let ziehen = false, gezogen = false;
+function hdrSetze(x) { const p = klemm(x) * 100; hdr.style.setProperty('--teil', p + '%'); hdr.setAttribute('aria-valuenow', Math.round(p)); hdr.setAttribute('aria-valuetext', Math.round(p) + ' % shown in 8-bit'); }
+const hdrPos = e => { const r = hdr.getBoundingClientRect(); hdrSetze((e.clientX - r.left) / r.width); };
+let startX = 0, startY = 0, touch = false;
+hdr.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; startX = e.clientX; startY = e.clientY; ziehen = true; if (!touch) { gezogen = true; hdr.setPointerCapture(e.pointerId); hdrPos(e); } });
+hdr.addEventListener('pointermove', e => {
+  if (!ziehen) return;
+  if (touch && !gezogen) { if (Math.abs(e.clientX - startX) > 6 && Math.abs(e.clientX - startX) > Math.abs(e.clientY - startY)) { gezogen = true; hdr.setPointerCapture(e.pointerId); } else return; }
+  hdrPos(e);
+});
+['pointerup', 'pointercancel'].forEach(ev => hdr.addEventListener(ev, () => ziehen = false));
+hdr.addEventListener('keydown', e => { const v = +hdr.getAttribute('aria-valuenow'), z = { ArrowLeft: v - 5, ArrowDown: v - 5, ArrowRight: v + 5, ArrowUp: v + 5, Home: 0, End: 100 }[e.key]; if (z !== undefined) { gezogen = true; hdrSetze(z / 100); e.preventDefault(); } });
+new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); if (ruhig) return;
+  const t0 = performance.now(); (function s(t) { if (gezogen) return; const u = klemm((t - t0) / 1800); hdrSetze(0.5 + Math.sin(u * Math.PI * 2) * 0.28 * (1 - u)); if (u < 1) requestAnimationFrame(s); })(t0);
+}), { threshold: .5 }).observe(hdr);
+
+/* ---------- Latenz zählt runter ---------- */
+const msZahl = document.getElementById('msZahl'), strecke = document.querySelectorAll('#strecke div');
+new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
+  strecke.forEach((d, i) => setTimeout(() => d.classList.add('an'), ruhig ? 0 : 250 + i * 260));
+  const t0 = performance.now(), dauer = ruhig ? 1 : 1500;
+  (function s(t) { const u = klemm((t - t0) / dauer); msZahl.textContent = Math.round(3 - 3 * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(s); })(t0);
+}), { threshold: .4 }).observe(document.getElementById('latenz'));
+
+/* ---------- Bildstile ---------- */
+const stilbild = document.getElementById('stilbild'), stilName = document.getElementById('stilName');
+document.querySelectorAll('#stilWahl button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#stilWahl button').forEach(x => { x.classList.toggle('an', x === b); x.setAttribute('aria-pressed', x === b); });
+  stilbild.dataset.stil = b.dataset.stil; stilName.textContent = b.textContent;
+}));
+const vergleich = document.getElementById('vergleich');
+const orig = an => { stilbild.classList.toggle('original', an); stilName.textContent = an ? 'Original' : document.querySelector('#stilWahl .an').textContent; };
+vergleich.addEventListener('pointerdown', () => orig(true));
+vergleich.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); orig(true); } });
+vergleich.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') orig(false); });
+vergleich.addEventListener('contextmenu', e => e.preventDefault());
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => vergleich.addEventListener(ev, () => orig(false)));
+document.querySelectorAll('.js-lazyvideo').forEach(v => new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { const s = v.querySelector('source'); if (s.dataset.src) { s.src = s.dataset.src; delete s.dataset.src; v.load(); } if (!ruhig) v.play().catch(() => {}); } else v.pause();
+}), { rootMargin: '200px' }).observe(v));
+
+/* Endlos-Animationen nur, wenn sichtbar */
+document.querySelectorAll('.kette, .eq').forEach(el => new IntersectionObserver(es => es.forEach(e => el.classList.toggle('pause', !e.isIntersecting))).observe(el));
+/* ---------- Equalizer ---------- */
+const eq = document.getElementById('eq'), HZ = ['31', '62', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
+// Werte wie in der App (tonweg.swift)
+const VOR = { flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], fps: [-4, -3, -2, -1, 0, 1, 3, 4, 2, 0], bass: [6, 5, 3, 1, 0, 0, 0, 0, 0, 0], voice: [-3, -2, -1, 0, 1, 2, 3, 2, 0, -1], night: [-3, -2, -1, 0, 0, 0, 1, 1, 0, 0], phones: [2, 2, 1, 0, 0, 0, -1, -2, -1, 0] };
+HZ.forEach((h, i) => { const b = document.createElement('div'); b.className = 'band'; b.innerHTML = `<div class="saeule" style="--i:${i}"></div><span class="hz">${h}</span>`; eq.appendChild(b); });
+const saeulen = eq.querySelectorAll('.saeule');
+document.querySelectorAll('#eqWahl button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#eqWahl button').forEach(x => { x.classList.toggle('an', x === b); x.setAttribute('aria-pressed', x === b); });
+  VOR[b.dataset.eq].forEach((db, i) => saeulen[i].style.setProperty('--db', db));
+}));
+
+/* ---------- Aufnahme-Tasten ---------- */
+const recText = document.querySelector('#recStatus span:last-child'); let recT = null, recS = 0;
+const ansage = document.getElementById('ansage');
+function taste(k) {
+  const el = document.querySelector(`.taste[data-taste="${k}"]`); if (!el) return;
+  el.classList.add('druck'); setTimeout(() => el.classList.remove('druck'), 140);
+  ansage.textContent = { p: 'Screenshot saved', R: 'Last 30 seconds saved', r: recT ? 'Recording stopped' : 'Recording' }[k];
+  if (k === 'p') { el.classList.remove('blitzt'); void el.offsetWidth; el.classList.add('blitzt', 'aktiv'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('aktiv'), 1600); }
+  if (k === 'R') { el.classList.add('aktiv'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('aktiv'), 1800); }
+  if (k === 'r') {
+    if (recT) { clearInterval(recT); recT = null; el.classList.remove('aktiv'); }
+    else { recS = 0; el.classList.add('aktiv'); const z = () => recText.textContent = 'REC 00:' + String(recS).padStart(2, '0'); z(); recT = setInterval(() => { recS = (recS + 1) % 60; z(); }, 1000); }
+  }
+}
+document.querySelectorAll('.taste').forEach(b => b.addEventListener('click', () => taste(b.dataset.taste)));
+let tastenSichtbar = false;
+new IntersectionObserver(es => es.forEach(e => tastenSichtbar = e.isIntersecting), { threshold: .3 }).observe(document.getElementById('tasten'));
+addEventListener('keydown', e => {
+  if (!tastenSichtbar || e.metaKey || e.ctrlKey || e.altKey || e.repeat || /input|textarea|select/i.test(e.target.tagName)) return;
+  if (e.code === 'KeyR') taste(e.shiftKey ? 'R' : 'r');
+  else if (e.code === 'KeyP') taste('p');
+});
+
+groesse();
+})();
 </script>
 </body>
 </html>
