@@ -326,7 +326,8 @@ footer a:hover{color:var(--gruen)}
 .sucher i:nth-child(3){left:-2px;bottom:-2px;border-right:0;border-top:0}
 .sucher i:nth-child(4){right:-2px;bottom:-2px;border-left:0;border-top:0}
 .sucher-etikett{position:absolute;left:0;top:-30px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;background:var(--gruen);color:#000;padding:5px 8px;white-space:nowrap}
-.sucher-sdr{position:fixed;display:none}
+.sucher-sdr{display:none}
+.sucher.etikett-innen .sucher-etikett{top:10px;left:10px}
 .hdr-kopf{position:absolute;left:max(24px,calc((100vw - 1072px)/2));top:84px;max-width:520px;pointer-events:none}
 .hdr-kopf b{display:block;font-size:clamp(34px,5vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:12px}
 .hdr-tipp{display:block;margin-top:12px;font-size:15px}
@@ -846,7 +847,7 @@ addEventListener('scroll', () => {
   const sek = document.getElementById('hdrflug'), buehne = document.getElementById('hdrBuehne'), lage = document.getElementById('hdrLage'), sucher = document.getElementById('hdrSucher'), glow = document.getElementById('hdrGlow'), kopf = document.getElementById('hdrKopf'), unten = document.getElementById('hdrUnten');
   // Pfad über die Szene (relativ zum Bild): Wolken → Mond → Figur → Haus mit Lichtern
   const PFAD = [[0.3, 0.3], [0.1, 0.72], [0.44, 0.47], [0.8, 0.66]];
-  let maus = null, mausBis = 0, akt = null;
+  let maus = null, mausDrin = false, akt = null, letzteZeit = 0;
   function bildPunkt(u, v) { // Bildkoordinaten → Bildschirm (object-fit: cover)
     const W = buehne.clientWidth, H = buehne.clientHeight, s = Math.max(W / 2880, H / 1620), ox = (W - 2880 * s) / 2, oy = (H - 1620 * s) / 2;
     return [ox + u * 2880 * s, oy + v * 1620 * s];
@@ -857,16 +858,19 @@ addEventListener('scroll', () => {
     const l = Math.max(0, x - w / 2), o = Math.max(0, y - h / 2), r = Math.max(0, W - (x + w / 2)), u = Math.max(0, H - (y + h / 2));
     lage.style.clipPath = `inset(${o}px ${r}px ${u}px ${l}px)`;
     sucher.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px)`; sucher.style.width = w + 'px'; sucher.style.height = h + 'px';
+    sucher.classList.toggle('etikett-innen', y - h / 2 < 90);
   }
   function hdrSucher() {
     const r = sek.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const p = klemm(-r.top / (r.height - innerHeight)), W = buehne.clientWidth, H = buehne.clientHeight;
     const basis = Math.min(W, H) * 0.34, auf = sanft(seg(p, 0.66, 0.86));
     let [x, y] = pfad(seg(p, 0.05, 0.62));
-    if (maus && performance.now() < mausBis && auf < 0.05) [x, y] = maus;
+    if (mausDrin && maus && auf < 0.05) [x, y] = maus;
     const mw = basis * 0.7 + 12, mh = basis * 0.5 + 40;
     x = klemm(x, mw, W - mw); y = klemm(y, mh, H - mh);
-    akt = akt ? [akt[0] + (x - akt[0]) * 0.18, akt[1] + (y - akt[1]) * 0.18] : [x, y];
+    const jetzt = performance.now(), dt = Math.min(0.1, (jetzt - (letzteZeit || jetzt)) / 1000); letzteZeit = jetzt;
+    const k = ruhig ? 1 : 1 - Math.exp(-dt * 14);
+    akt = akt ? [akt[0] + (x - akt[0]) * k, akt[1] + (y - akt[1]) * k] : [x, y];
     const w = basis * 1.4 + (W * 1.2 - basis * 1.4) * auf, h = basis + (H * 1.2 - basis) * auf;
     const cx = akt[0] + (W / 2 - akt[0]) * auf, cy = akt[1] + (H / 2 - akt[1]) * auf;
     setze(cx, cy, w, h);
@@ -876,8 +880,8 @@ addEventListener('scroll', () => {
     unten.style.opacity = sanft(seg(p, 0.84, 0.92)); unten.style.transform = `translateY(${(1 - sanft(seg(p, 0.84, 0.92))) * 30}px)`;
     buehne.style.opacity = 1 - sanft(seg(p, 0.95, 1));
   }
-  buehne.addEventListener('pointermove', e => { const b = buehne.getBoundingClientRect(); maus = [e.clientX - b.left, e.clientY - b.top]; mausBis = performance.now() + 2500; });
-  buehne.addEventListener('pointerleave', () => { mausBis = performance.now() + 600; });
+  buehne.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = buehne.getBoundingClientRect(); maus = [e.clientX - b.left, e.clientY - b.top]; mausDrin = true; });
+  buehne.addEventListener('pointerleave', () => { mausDrin = false; });
   beimScrollen.push(hdrSucher);
   (function lauf() { const r = sek.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) hdrSucher(); requestAnimationFrame(lauf); })();
 })();
