@@ -107,11 +107,11 @@ h2.gross{font-size:clamp(40px,6.4vw,80px);font-weight:600;letter-spacing:-.045em
 .v1{transition-delay:.08s}.v2{transition-delay:.16s}.v3{transition-delay:.24s}
 
 /* 01 Frame generation */
-#fg{height:170vh;position:relative}
+#fg{position:relative}
 .fgzeile.dicht .bild{width:30px}
 .fg-an .fgzeile.dicht .bild.neu{width:30px;margin-left:5px}
 .fgzeile.dicht .bild.neu+.bild.echt{margin-left:5px}
-#fg .klebt{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
+#fg-alt .klebt{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
 .fgzeile{display:flex;align-items:center;justify-content:center;margin-top:48px;height:120px}
 .bild{width:64px;height:96px;border:1px solid var(--text);background:#141414;flex:none;position:relative;transition:width .5s var(--kurve),margin .5s var(--kurve),opacity .5s,transform .5s var(--kurve)}
 .bild.echt{background:linear-gradient(160deg,#2a2a2a,#0d0d0d)}
