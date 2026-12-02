@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bypass – Your console. Now on your Mac.</title>
+<meta name="description" content="Bypass brings PS5 and Xbox to any Mac with Apple silicon. Up to 4K HDR. Up to 120 fps. With almost no delay.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="bilder/favicon.png">
+<link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bypass – Your console. Now on your Mac.">
+<meta property="og:description" content="PS5 and Xbox on any Mac with Apple silicon. Up to 4K HDR. Up to 120 fps.">
+<meta property="og:image" content="https://bypassmac.github.io/bilder/og.png">
+<meta property="og:url" content="https://bypassmac.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--gruen:#89F52A;--grau:#8A8A8A;--linie:rgba(255,255,255,.12);--sans:-apple-system,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"SF Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;color:#F5F5F7;font-family:var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{min-height:100vh}
+a{color:inherit;text-decoration:none}
+.huelle{max-width:1080px;margin:0 auto;padding:0 24px}
+.punkt{display:inline-block;width:.16em;height:.16em;background:var(--gruen);margin-left:.04em;box-shadow:0 0 .35em var(--gruen)}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+
+/* Kopf */
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.72);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--linie)}
+header .huelle{display:flex;align-items:center;justify-content:space-between;height:52px}
+.marke{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.marke img{width:26px;height:26px;border-radius:6px}
+.kopflinks{display:flex;gap:22px;align-items:center;font-size:13px;color:#d0d0d0}
+.kopflinks a:hover{color:#fff}
+.klein-knopf{background:#F5F5F7;color:#000;border-radius:980px;padding:6px 14px;font-weight:500}
+
+/* Bühne */
+.buehne{text-align:center;padding:96px 0 40px}
+.buehne img.ikone{width:112px;height:112px;border-radius:24px;margin-bottom:28px;animation:auf .9s cubic-bezier(.2,.8,.2,1) both}
+h1{font-size:clamp(44px,8vw,88px);font-weight:600;letter-spacing:-.035em;line-height:1.02;animation:auf .9s .08s cubic-bezier(.2,.8,.2,1) both}
+.unter{font-size:clamp(19px,2.4vw,24px);color:#a1a1a6;line-height:1.4;max-width:640px;margin:22px auto 0;animation:auf .9s .16s cubic-bezier(.2,.8,.2,1) both}
+.knoepfe{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px;animation:auf .9s .24s cubic-bezier(.2,.8,.2,1) both}
+.knopf{display:inline-flex;align-items:center;gap:10px;border-radius:980px;padding:15px 28px;font-size:17px;font-weight:500;transition:transform .2s,background .2s}
+.knopf:active{transform:scale(.97)}
+.knopf.haupt{background:#F5F5F7;color:#000}
+.knopf.haupt:hover{background:#fff}
+.knopf.neben{color:#F5F5F7;border:1px solid rgba(255,255,255,.28)}
+.knopf.neben:hover{border-color:rgba(255,255,255,.6)}
+.knopf svg{width:18px;height:18px}
+.hinweis{margin-top:16px;font-size:13px;color:#6e6e73;animation:auf .9s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes auf{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Film */
+.film{margin:56px auto 0;border:1px solid var(--linie);border-radius:18px;overflow:hidden;background:#000}
+.film video{display:block;width:100%;height:auto}
+
+/* Abschnitte */
+section{padding:110px 0 0}
+.kopfzeile{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+h2{font-size:clamp(32px,5vw,56px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.text{font-size:19px;color:#a1a1a6;line-height:1.5;max-width:620px}
+.bild{margin-top:36px;border:1px solid var(--linie);border-radius:18px;overflow:hidden;background:#000}
+.bild img{display:block;width:100%;height:auto}
+
+/* Raster */
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid var(--linie);border-left:1px solid var(--linie);margin-top:40px}
+.zelle{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:28px 24px 30px}
+.zelle b{display:block;font-size:21px;font-weight:600;letter-spacing:-.01em;margin:12px 0 8px}
+.zelle p{color:#a1a1a6;font-size:15px;line-height:1.5}
+
+/* Schluss */
+.schluss{text-align:center;padding:130px 0 40px}
+.schluss h2{margin-bottom:28px}
+footer{border-top:1px solid var(--linie);margin-top:110px;padding:28px 0 44px;font-size:12px;color:#6e6e73;line-height:1.7}
+footer .huelle{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:#a1a1a6}
+footer a:hover{color:#fff}
+.sozial{display:flex;gap:18px}
+
+@media (max-width:640px){
+  .kopflinks a:not(.klein-knopf){display:none}
+  .buehne{padding-top:64px}
+  section{padding-top:80px}
+  .knopf{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="huelle">
+    <a class="marke" href="#"><img src="bilder/icon-256.png" alt="">Bypass</a>
+    <nav class="kopflinks">
+      <a href="#features">Features</a>
+      <a href="https://github.com/bypassmac/bypass">GitHub</a>
+      <a class="klein-knopf js-download" href="https://github.com/bypassmac/bypass/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="huelle buehne">
+    <img class="ikone" src="bilder/icon-256.png" alt="Bypass app icon">
+    <h1>Your console.<br>Now on your Mac<span class="punkt"></span></h1>
+    <p class="unter">Bypass brings PS5 and Xbox to any Mac with Apple silicon. Through a capture card or over Remote Play. Up to 4K HDR. Up to 120 fps. With almost no delay.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+        Download for Mac
+      </a>
+      <a class="knopf neben" href="https://github.com/bypassmac/bypass">View on GitHub</a>
+    </div>
+    <p class="hinweis"><span class="js-version">Latest version</span> · Apple silicon · macOS 26 or later recommended</p>
+
+    <div class="film">
+      <video controls playsinline preload="metadata" poster="bilder/film-poster.jpg">
+        <source src="bilder/film.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <section id="features" class="huelle">
+    <div class="kopfzeile"><span class="mono">01 · Smoother</span></div>
+    <h2>Frame generation<span class="punkt"></span></h2>
+    <p class="text">Bypass doubles the frame rate. 30 fps becomes 60. 60 becomes 120. Every in-between frame is made on your Mac, in real time.</p>
+    <div class="bild"><img src="bilder/frame-generation.svg" alt="Frame generation: game at 30 fps, Bypass at 60 fps with generated in-between frames" loading="lazy"></div>
+  </section>
+
+  <section class="huelle">
+    <div class="kopfzeile"><span class="mono">02 · Brighter</span></div>
+    <h2>True 10-bit HDR<span class="punkt"></span></h2>
+    <p class="text">The Direct path takes the picture straight from your capture card. Up to 4K at 120 Hz, in real HDR.</p>
+    <div class="bild"><img src="bilder/hdr.svg" alt="HDR: 8-bit SDR banding versus smooth 10-bit HDR" loading="lazy"></div>
+  </section>
+
+  <section class="huelle">
+    <div class="kopfzeile"><span class="mono">03 · Wireless</span></div>
+    <h2>Remote Play<span class="punkt"></span></h2>
+    <p class="text">No capture card? Pair your PS5, PS4 or Xbox and play over your network.</p>
+    <div class="bild"><img src="bilder/remote-play.svg" alt="Remote Play: pair a PS5 or Xbox with your Mac" loading="lazy"></div>
+  </section>
+
+  <section class="huelle">
+    <div class="kopfzeile"><span class="mono">04 · Fast</span></div>
+    <h2>Almost no delay<span class="punkt"></span></h2>
+    <p class="text">From console to display, every step is built for speed.</p>
+    <div class="bild"><img src="bilder/latency.svg" alt="Latency pipeline: console to display" loading="lazy"></div>
+
+    <div class="raster">
+      <div class="zelle"><span class="mono">Sharper</span><b>MetalFX upscaling</b><p>Clean, sharp detail. Built in.</p></div>
+      <div class="zelle"><span class="mono">Yours</span><b>Picture styles</b><p>Tune color with styles and a 10-band equalizer.</p></div>
+      <div class="zelle"><span class="mono">Keep it</span><b>Clips and recordings</b><p>Screenshots, recordings and 30-second clips.</p></div>
+      <div class="zelle"><span class="mono">Open</span><b>Open source</b><p>Every line is on GitHub.</p></div>
+    </div>
+  </section>
+
+  <div class="huelle schluss">
+    <h2>Play it on your Mac<span class="punkt"></span></h2>
+    <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+      Download for Mac
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="huelle">
+    <div>Bypass is not affiliated with Sony or Microsoft.<br>PlayStation and Xbox are trademarks of their respective owners.<br>Bypass is open source under the <a href="https://github.com/bypassmac/bypass/blob/main/LICENSE">AGPL-3.0</a>.</div>
+    <div class="sozial">
+      <a href="https://www.youtube.com/@bypassmac">YouTube</a>
+      <a href="https://www.instagram.com/bypassmac/">Instagram</a>
+      <a href="https://www.tiktok.com/@bypassformac">TikTok</a>
+      <a href="https://x.com/rosterbtw">X</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Neueste Version direkt verlinken (Dateiname enthält die Versionsnummer); ohne Netz bleibt der Link auf „releases/latest“
+fetch('https://api.github.com/repos/bypassmac/bypass/releases/latest')
+  .then(r => r.ok ? r.json() : null)
+  .then(rel => {
+    if (!rel) return;
+    const zip = (rel.assets || []).find(a => /\.zip$/i.test(a.name));
+    if (zip) document.querySelectorAll('.js-download').forEach(a => a.href = zip.browser_download_url);
+    const v = (rel.tag_name || '').replace(/^v/i, '');
+    if (v) document.querySelectorAll('.js-version').forEach(e => e.textContent = 'Version ' + v);
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
