@@ -863,16 +863,18 @@ addEventListener('scroll', () => {
   function hdrSucher() {
     const r = sek.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const p = klemm(-r.top / (r.height - innerHeight)), W = buehne.clientWidth, H = buehne.clientHeight;
-    const basis = Math.min(W, H) * 0.34, auf = sanft(seg(p, 0.66, 0.86));
-    let [x, y] = pfad(seg(p, 0.05, 0.62));
-    if (mausDrin && maus && auf < 0.05) [x, y] = maus;
+    // wächst mit jedem Scrollschritt: klein → ganzes Bild
+    const wachs = seg(p, 0.04, 0.86), auf = wachs, mitte = Math.pow(wachs, 1.6);
+    const basis = Math.min(W, H) * 0.22;
+    let [x, y] = pfad(seg(p, 0.04, 0.62));
+    if (mausDrin && maus && wachs < 0.55) [x, y] = maus;
     const mw = basis * 0.7 + 12, mh = basis * 0.5 + 40;
-    x = klemm(x, mw, W - mw); y = klemm(y, mh, H - mh);
+    x = klemm(x, Math.min(mw, W / 2), Math.max(W - mw, W / 2)); y = klemm(y, Math.min(mh, H / 2), Math.max(H - mh, H / 2));
     const jetzt = performance.now(), dt = Math.min(0.1, (jetzt - (letzteZeit || jetzt)) / 1000); letzteZeit = jetzt;
     const k = ruhig ? 1 : 1 - Math.exp(-dt * 14);
     akt = akt ? [akt[0] + (x - akt[0]) * k, akt[1] + (y - akt[1]) * k] : [x, y];
     const w = basis * 1.4 + (W * 1.2 - basis * 1.4) * auf, h = basis + (H * 1.2 - basis) * auf;
-    const cx = akt[0] + (W / 2 - akt[0]) * auf, cy = akt[1] + (H / 2 - akt[1]) * auf;
+    const cx = akt[0] + (W / 2 - akt[0]) * mitte, cy = akt[1] + (H / 2 - akt[1]) * mitte;
     setze(cx, cy, w, h);
     sucher.style.opacity = 1 - seg(p, 0.78, 0.86);
     kopf.style.opacity = 1 - seg(p, 0.6, 0.7);
