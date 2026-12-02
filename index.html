@@ -154,19 +154,26 @@ footer a:hover{color:#fff}
   .abschnittkopf{margin-bottom:36px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ruhige Fassung */
+section.huelle.ruhig{border-top:0;margin-top:150px;padding-top:0}
+.mitte{text-align:center}
+.mitte .lead{margin-left:auto;margin-right:auto}
+.drei{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.drei b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px}
+.drei p{color:#a1a1a6;font-size:16px;line-height:1.55}
+#film h2{margin-bottom:0}
+@media (max-width:760px){.drei{grid-template-columns:1fr;gap:40px} section.huelle.ruhig{margin-top:100px}}
 </style>
 </head>
 <body>
-
-<div class="leiste"><span class="live"></span>Bypass 1.1 is out. Free and open source. <a href="#download">Download →</a></div>
 
 <header>
   <div class="huelle">
     <a class="marke" href="#"><img src="bilder/icon-256.png" alt="">Bypass</a>
     <nav>
       <a href="#features">Features</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#faq">FAQ</a>
+      <a href="#film">Film</a>
       <a href="https://github.com/bypassmac/bypass">GitHub</a>
       <a class="knopf haupt klein js-download" href="https://github.com/bypassmac/bypass/releases/latest">Download</a>
     </nav>
@@ -192,88 +199,19 @@ footer a:hover{color:#fff}
       </video>
       <img class="rahmen" src="bilder/macbook.png" alt="">
     </div>
-    <p class="mono unterzeile">Your console · On your Mac · In real time</p>
-  </div>
-
-  <!-- 01 Frame generation -->
-  <section id="features" class="huelle">
-    <div class="abschnittkopf"><span class="mono">01 · Frame generation</span><span class="mono">Smoother</span></div>
-    <h2>Twice the frames on screen<span class="punkt"></span></h2>
-    <p class="lead">Between every two frames from your console, Bypass makes a new one on your Mac. A 30 fps game is shown at 60. A 60 fps game at 120.</p>
-    <div class="bild"><img src="bilder/frame-generation.svg" alt="Frame generation: game at 30 fps, Bypass at 60 fps with generated in-between frames" loading="lazy"></div>
-    <div class="raster">
-      <div class="zelle"><span class="mono">Honest</span><b>Smoother, not faster.</b><p>Generated frames raise the frame rate you see. Your console still renders at its own rate.</p></div>
-      <div class="zelle"><span class="mono">Trade-off</span><b>A little delay.</b><p>Each new frame needs the next real one. For competitive games, turn it off and use Lowest latency.</p></div>
-      <div class="zelle"><span class="mono">Two methods</span><b>Low latency or Built-in.</b><p>Apple's low-latency interpolation for 1080p. Bypass's own Built-in method for 4K HDR.</p></div>
-      <div class="zelle"><span class="mono">Automatic</span><b>Finds its own target.</b><p>Bypass measures the game and picks 60 or 120. When the frame rate is uneven, it shows the real frames.</p></div>
-    </div>
-  </section>
-
-  <!-- 02 Zwei Wege -->
-  <section class="huelle">
-    <div class="abschnittkopf"><span class="mono">02 · Your Mac is the screen</span><span class="mono">Two ways</span></div>
-    <h2>No TV needed<span class="punkt"></span></h2>
-    <p class="lead">Play on your Mac's display. With a USB capture card for the best picture, or over your network with Remote Play.</p>
-    <div class="wege">
-      <div class="weg">
-        <span class="mono">Capture card</span>
-        <h3>HDMI, straight in.</h3>
-        <p>On the Direct path, Bypass reads your capture card over USB itself and skips the macOS camera stack. No buffer. No copy.</p>
-        <div class="kette"><span>Console</span><i></i><span>HDMI</span><i></i><span>Card</span><i></i><span class="an">Bypass</span></div>
-        <ul class="liste">
-          <li>True 10-bit HDR, up to 4K120 where your card supports it</li>
-          <li>Game sound straight over USB</li>
-          <li>Automatic switch between HDR and SDR</li>
-        </ul>
-        <p class="fuss">A USB-C to HDMI adapter won't work. It sends video out of your Mac. To bring console video in, you need a capture card.</p>
       </div>
-      <div class="weg">
-        <span class="mono">Remote Play</span>
-        <h3>No extra hardware.</h3>
-        <p>Sign in, pair once with the code from your console, and play with your controller over your network.</p>
-        <div class="kette"><span>PS5 · PS4 · Xbox</span><i></i><span>Network</span><i></i><span class="an">Bypass</span></div>
-        <ul class="liste">
-          <li>PS5 and PS4, with HDR on PS5</li>
-          <li>Xbox, experimental and SDR only</li>
-          <li>Vibration, adaptive triggers and microphone</li>
-        </ul>
-        <p class="fuss">Picture quality depends on the stream. A wired connection gives the best result.</p>
-      </div>
-    </div>
-    <div class="bild"><img src="bilder/latency.svg" alt="Latency pipeline: console, capture card, Direct path, Metal, display" loading="lazy"></div>
-  </section>
 
-  <!-- 03 HDR -->
-  <section class="huelle">
-    <div class="abschnittkopf"><span class="mono">03 · HDR</span><span class="mono">Brighter</span></div>
-    <h2>Every shade of the sky<span class="punkt"></span></h2>
-    <p class="lead">True 10-bit HDR on the Direct path. When a game sends SDR, Bypass switches to 8-bit at full frame rate on its own, and back again.</p>
-    <div class="bild"><img src="bilder/hdr.svg" alt="HDR: 8-bit SDR banding versus smooth 10-bit HDR" loading="lazy"></div>
-  </section>
-
-  <!-- 04 Bild -->
-  <section class="huelle">
-    <div class="abschnittkopf"><span class="mono">04 · Picture</span><span class="mono">Yours</span></div>
-    <h2>Tune the picture<span class="punkt"></span></h2>
-    <p class="lead">Four picture styles, fine-tuning, color wheels and MetalFX upscaling up to 8K. All on your Mac's GPU, on every frame.</p>
-    <div class="stile" role="tablist" aria-label="Picture styles">
-      <button class="stil an" data-s="natural" role="tab"><img src="bilder/spiel.jpg" alt="" loading="lazy"><span>Natural</span></button>
-      <button class="stil" data-s="vivid" role="tab"><img src="bilder/spiel.jpg" alt="" loading="lazy"><span>Vivid</span></button>
-      <button class="stil" data-s="bright" role="tab"><img src="bilder/spiel.jpg" alt="" loading="lazy"><span>Bright</span></button>
-      <button class="stil" data-s="dark" role="tab"><img src="bilder/spiel.jpg" alt="" loading="lazy"><span>Dark</span></button>
-    </div>
-    <p class="fuss">Style previews are approximations. In the app every style runs on the GPU.</p>
-    <div class="raster">
-      <div class="zelle"><span class="mono">Sharper</span><b>MetalFX upscaling</b><p>Off, MetalFX or MetalFX + Sharpen. Target Auto, 1440p, 4K, 5K, 6K or 8K.</p></div>
-      <div class="zelle"><span class="mono">Fine-tuning</span><b>Five controls</b><p>Brightness, contrast, saturation, gamma and sharpness. Plus white balance and color wheels.</p></div>
-      <div class="zelle"><span class="mono">Sound</span><b>10-band equalizer</b><p>Presets for footsteps, bass, voice and night. Volume up to 400 %.</p></div>
-      <div class="zelle"><span class="mono">Keep it</span><b>Clips and recordings</b><p>Screenshots, HEVC recordings in 10-bit HDR, and the last 30 seconds with one key.</p></div>
+  <!-- 01 Drei Punkte -->
+  <section id="features" class="huelle ruhig">
+    <div class="drei">
+      <div><span class="mono">Smoother</span><b>Frame generation<span class="punkt"></span></b><p>30 fps becomes 60. 60 becomes 120. Made on your Mac, in real time.</p></div>
+      <div><span class="mono">Brighter</span><b>True 10-bit HDR<span class="punkt"></span></b><p>Straight from your capture card. Up to 4K at 120 Hz.</p></div>
+      <div><span class="mono">Wireless</span><b>Remote Play<span class="punkt"></span></b><p>No card? Play your PS5, PS4 or Xbox over your network.</p></div>
     </div>
   </section>
 
-  <!-- 05 Film -->
-  <section id="film" class="huelle">
-    <div class="abschnittkopf"><span class="mono">05 · The film</span><span class="mono">0:38</span></div>
+  <!-- 02 Film -->
+  <section id="film" class="huelle ruhig">
     <h2>See it in motion<span class="punkt"></span></h2>
     <div class="bild">
       <video controls playsinline preload="none" poster="bilder/film-poster.jpg" style="display:block;width:100%;height:auto">
@@ -282,92 +220,19 @@ footer a:hover{color:#fff}
     </div>
   </section>
 
-  <!-- 06 So geht's -->
-  <section id="how-it-works" class="huelle">
-    <div class="abschnittkopf"><span class="mono">06 · How it works</span><span class="mono">Three steps</span></div>
-    <h2>Three steps to play<span class="punkt"></span></h2>
-    <div class="schritte">
-      <div class="schritt"><span class="nr">01</span><b>Connect</b><p>Plug your console into a USB capture card, and the card into your Mac. Or turn on Remote Play on your console.</p></div>
-      <div class="schritt"><span class="nr">02</span><b>Open Bypass</b><p>Choose Capture Card, PlayStation or Xbox. Setup looks at your Mac and suggests the right settings.</p></div>
-      <div class="schritt"><span class="nr">03</span><b>Play</b><p>Go full screen with F. Turn on frame generation for smoother motion, or Lowest latency for the quickest response.</p></div>
+  <!-- 03 Download -->
+  <section id="download" class="huelle ruhig mitte">
+    <h2>Free. Open source<span class="punkt"></span></h2>
+    <p class="lead">Every feature. No account. No license key.</p>
+    <div class="knoepfe">
+      <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+        Download for Mac
+      </a>
+      <a class="knopf neben" href="https://github.com/bypassmac/bypass">View on GitHub</a>
     </div>
-  </section>
-
-  <!-- 07 Voraussetzungen -->
-  <section class="huelle">
-    <div class="abschnittkopf"><span class="mono">07 · Compatibility</span><span class="mono">What you need</span></div>
-    <h2>What you'll need<span class="punkt"></span></h2>
-    <div class="wege">
-      <div class="weg">
-        <span class="mono">Requirements</span>
-        <ul class="liste">
-          <li>A Mac with Apple silicon (M1 or later)</li>
-          <li>macOS 26 or later recommended</li>
-          <li>For a capture card: a USB card that works as a standard UVC device</li>
-          <li>For Remote Play: a PS5, PS4 or Xbox on your network</li>
-        </ul>
-      </div>
-      <div class="weg">
-        <span class="mono">Good to know</span>
-        <ul class="liste">
-          <li>On PS5, turn off HDCP (Settings › System › HDMI), or the card only sees a black screen</li>
-          <li>Low-latency frame generation needs macOS 26</li>
-          <li>For 4K, Bypass rates your Mac by its GPU and suggests the right settings</li>
-          <li>Intel Macs aren't supported</li>
-        </ul>
-      </div>
-    </div>
-    <p class="fuss">Tested with an AVerMedia Live Gamer Ultra 2.1, a PS5 Pro and an Xbox Series X. Other UVC capture cards should work. Got a different card? <a href="https://github.com/bypassmac/bypass/issues/new?template=hardware_report.yml" style="color:#cfcfcf;text-decoration:underline">Tell us how it runs</a>.</p>
-  </section>
-
-  <!-- 08 Download -->
-  <section id="download" class="huelle">
-    <div class="abschnittkopf"><span class="mono">08 · Download</span><span class="mono">Free</span></div>
-    <h2>Free. Open source.<br>Yours<span class="punkt"></span></h2>
-    <div class="download">
-      <div>
-        <span class="mono">Bypass</span>
-        <div class="preis">Free</div>
-        <ul class="liste">
-          <li>Every feature, on every Mac you own</li>
-          <li>No account, no license key, no time limit</li>
-          <li>Open source under the AGPL-3.0</li>
-        </ul>
-        <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-          Download Bypass
-        </a>
-        <a class="knopf neben" href="https://github.com/bypassmac/bypass">Source code on GitHub</a>
-        <p class="hinweis"><span class="js-version">Latest version</span> · Apple silicon · <a href="https://github.com/bypassmac/bypass/releases" style="text-decoration:underline">Release notes</a></p>
-      </div>
-      <div>
-        <span class="mono">First start</span>
-        <p class="lead" style="font-size:16px;margin-top:14px">Bypass isn't notarized by Apple yet, so macOS asks once before the first start.</p>
-        <ul class="liste">
-          <li>Unzip and move Bypass to Applications</li>
-          <li>Open it once</li>
-          <li>Go to System Settings › Privacy &amp; Security and click Open Anyway</li>
-        </ul>
-        <p class="fuss">Check your download with the SHA256SUMS.txt from the release:</p>
-        <pre>shasum -a 256 -c SHA256SUMS.txt</pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 FAQ -->
-  <section id="faq" class="huelle">
-    <div class="abschnittkopf"><span class="mono">09 · FAQ</span><span class="mono">Questions</span></div>
-    <h2>Questions<span class="punkt"></span></h2>
-    <div style="margin-top:44px">
-      <details><summary>Can I use my Mac as a monitor for my PS5 or Xbox?</summary><p>Yes. Connect your console to a USB capture card and the card to your Mac. Bypass shows the picture on your Mac's display, with game sound. Without a card, use Remote Play over your network.</p></details>
-      <details><summary>Does frame generation make my console run at 60 or 120 fps?</summary><p>No. Your console still renders at its own frame rate. Bypass adds generated frames in between, so motion looks smoother. 30 fps becomes 60, and 60 becomes 120.</p></details>
-      <details><summary>Does frame generation add delay?</summary><p>A little. Each generated frame needs the next real frame. For competitive games, turn frame generation off and use Lowest latency.</p></details>
-      <details><summary>Which capture cards work?</summary><p>Any USB capture card that works as a standard UVC device should work on the macOS path. The Direct path is tested with the AVerMedia Live Gamer Ultra 2.1 and is experimental on other cards.</p></details>
-      <details><summary>Why do I get a black screen with my PS5?</summary><p>The PS5 protects its picture with HDCP. Turn it off under Settings › System › HDMI. Bypass shows this tip for your console when there is no picture.</p></details>
-      <details><summary>Is Bypass really free?</summary><p>Yes. Every feature, no account, no license key. The full source code is on GitHub under the AGPL-3.0.</p></details>
-      <details><summary>Does Xbox Remote Play work?</summary><p>Yes, but it is experimental and unofficial. It talks to the same service as the official Xbox app, but Microsoft does not support it and may change it at any time. Xbox streams are SDR only.</p></details>
-    </div>
-    <p class="fuss" style="margin-top:28px">Something else? <a href="https://github.com/bypassmac/bypass/issues" style="color:#cfcfcf;text-decoration:underline">Ask on GitHub</a>.</p>
+    <p class="hinweis"><span class="js-version">Latest version</span> · Mac with Apple silicon · macOS 26 or later recommended</p>
+    <p class="hinweis">First start: open Bypass once, then System Settings › Privacy &amp; Security › Open Anyway.</p>
   </section>
 </main>
 
