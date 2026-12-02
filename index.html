@@ -313,28 +313,39 @@ footer a:hover{color:var(--gruen)}
 .hl-pause:hover{background:#141414}
 .hl-pause svg{width:14px;height:14px}
 
-/* ===== HDR: TV gegen MacBook ===== */
-#hdrflug{height:300vh;position:relative}
-#hdrflug .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
-.hdr-kopf{position:absolute;left:0;right:0;top:12vh;text-align:center;pointer-events:none}
-.hdr-kopf b{display:block;font-size:clamp(34px,5vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:12px}
-.geraet{position:absolute;left:50%;top:56%;will-change:transform}
-.geraet img{user-select:none;-webkit-user-select:none}
-.tv{width:var(--gb);aspect-ratio:16/9.6}
-.tv-schirm{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;border:max(6px,.9vw) solid #0c0c0c;outline:1px solid #2a2a2a;background:#000;overflow:hidden}
-.tv-schirm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
-.tv-aus{position:absolute;left:50%;top:50%;width:0;height:2px;background:#fff;transform:translate(-50%,-50%);opacity:0}
-.tv-fuss{position:absolute;left:50%;bottom:-2%;width:24%;height:5%;transform:translateX(-50%);background:linear-gradient(#1a1a1a,#0c0c0c);border:1px solid #2a2a2a}
-.mb{width:var(--gb);aspect-ratio:1400/813}
-.mb-schirm{position:absolute;left:10.643%;top:1.968%;width:78.714%;height:86.593%;overflow:hidden;background:#000}
-.mb-schirm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mb-glow{mix-blend-mode:screen;opacity:0}
-.mb-rahmen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.geraet-etikett{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);white-space:nowrap;color:#8a8a8a}
-.geraet-etikett.gruen{color:var(--gruen)}
-#hdrflug .unten{position:absolute;left:0;right:0;bottom:0;padding:18vh 20px 9vh;text-align:center;opacity:0;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
-#hdrflug .unten b{display:block;font-size:clamp(30px,4.6vw,58px);font-weight:600;letter-spacing:-.035em}
-#hdrflug .unten span{display:block;color:#d0d0d0;margin-top:10px;font-size:clamp(16px,1.6vw,19px)}
+/* ===== Geräte ===== */
+.geraete-buehne{position:relative;height:clamp(300px,42vw,520px);margin-top:56px;display:flex;align-items:flex-end;justify-content:center;gap:2.4%;border-bottom:1px solid var(--linie);padding-bottom:28px}
+.ger{position:relative;flex:1 1 0;display:flex;align-items:flex-end;justify-content:center;gap:6%;cursor:pointer;opacity:.38;filter:grayscale(.6);transition:flex-grow .7s var(--kurve),opacity .5s,filter .5s}
+.ger:hover{opacity:.7}
+.ger.an{flex-grow:3.2;opacity:1;filter:none}
+.ger img{display:block;width:100%;height:100%;object-fit:cover}
+.g-schirm{position:relative;width:100%;aspect-ratio:16/10;border:2px solid #d8d8d8;background:#000;overflow:hidden}
+.g-schirm::after{content:"";position:absolute;inset:0;border:clamp(3px,.6vw,8px) solid #000}
+.g-mb{width:100%;max-width:100%}
+.g-mb .g-schirm{border-radius:0;border-bottom:0}
+.g-basis{height:clamp(5px,.9vw,12px);margin:0 -7%;border:2px solid #d8d8d8;background:#0c0c0c}
+.g-mb.pro .g-schirm{border-color:#9a9a9a}
+.g-mb.pro .g-basis{border-color:#9a9a9a}
+.g-imac{width:100%}
+.g-imac .g-schirm{aspect-ratio:16/9}
+.g-kinn{height:clamp(14px,2.6vw,34px);border:2px solid #d8d8d8;border-top:0;background:linear-gradient(#1b1b1b,#101010)}
+.g-hals{width:16%;height:clamp(16px,3vw,42px);margin:0 auto;border:2px solid #d8d8d8;border-top:0;border-bottom:0}
+.g-standfuss{width:42%;height:clamp(3px,.5vw,6px);margin:0 auto;border:2px solid #d8d8d8;background:#0c0c0c}
+.g-display{flex:0 0 74%}
+.g-display .g-schirm{aspect-ratio:16/9}
+.g-box{flex:0 0 18%;border:2px solid #d8d8d8;background:#0c0c0c;position:relative}
+.g-box.mini{aspect-ratio:1/.36}
+.g-box.studio{aspect-ratio:1/.48}
+.g-box::after{content:"";position:absolute;left:12%;top:40%;width:5%;aspect-ratio:1;background:var(--gruen);box-shadow:0 0 8px var(--gruen);opacity:0;transition:opacity .4s}
+.ger.an .g-box::after{opacity:1}
+.ger-leiste{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
+.ger-text{font-size:clamp(17px,1.8vw,21px);color:#d0d0d0;max-width:560px;min-height:2.6em;line-height:1.35}
+.ger-text b{color:#fff}
+@media (max-width:760px){
+  .geraete-buehne{height:auto;flex-wrap:wrap;justify-content:center;align-items:flex-end;row-gap:26px}
+  .ger{flex:0 0 28%}
+  .ger.an{flex:0 0 100%;order:-1}
+}
 
 
 /* ===== Neu: Zahlen ===== */
@@ -431,6 +442,7 @@ footer a:hover{color:var(--gruen)}
     </div>
     <div class="hl-spur" id="hlSpur">
       <div class="hl-karte"><img src="bilder/hl/stile.jpg" alt="One scene in four picture styles" loading="lazy"><div class="hl-text">Make it yours. <span>Natural, Vivid, Bright or Dark.</span></div><div class="hl-stile"><span>Natural</span><span>Vivid</span><span>Bright</span><span>Dark</span></div></div>
+      <div class="hl-karte"><img src="bilder/hl/hdr.jpg" alt="The same night scene in SDR and in HDR" loading="lazy"><div class="hl-text">True 10-bit HDR. <span>Deep blacks. Bright lights. No banding.</span></div><div class="hl-stile zwei"><span>SDR</span><span>HDR · Bypass</span></div></div>
       <div class="hl-karte"><img src="bilder/hl/upscaling.jpg" alt="Upscaling: soft on the left, sharp on the right" loading="lazy"><div class="hl-text">Sharper than the source. <span>MetalFX upscaling, up to 8K.</span></div><div class="hl-stile zwei"><span>Source</span><span>MetalFX</span></div></div>
       <div class="hl-karte"><img src="bilder/hl/aufnahme.jpg" alt="Car crash in GTA, being recorded" loading="lazy"><span class="rec-ov"><span class="rec"></span>REC</span><div class="hl-text">Never miss it. <span>Press ⇧R to keep the last 30 seconds.</span></div></div>
       <div class="hl-karte"><img src="bilder/hl/ton.jpg" alt="Close fight in Fortnite" loading="lazy"><div class="hl-text">Hear every step. <span>A 10-band equalizer with a Footsteps preset.</span></div></div>
@@ -438,7 +450,7 @@ footer a:hover{color:var(--gruen)}
     </div>
     <div class="hl-leiste huelle">
       <div class="hl-reiter" role="tablist" aria-label="Highlights" id="hlReiter">
-        <button role="tab" class="an">Picture<i></i></button><button role="tab">Upscaling<i></i></button><button role="tab">Clips<i></i></button><button role="tab">Sound<i></i></button><button role="tab">Latency<i></i></button>
+        <button role="tab" class="an">Picture<i></i></button><button role="tab">HDR<i></i></button><button role="tab">Upscaling<i></i></button><button role="tab">Clips<i></i></button><button role="tab">Sound<i></i></button><button role="tab">Latency<i></i></button>
       </div>
       <button class="hl-pause" id="hlPause" aria-label="Pause"><svg viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button>
     </div>
@@ -494,21 +506,25 @@ footer a:hover{color:var(--gruen)}
     </div>
   </section>
 
-  <!-- HDR: TV gegen MacBook -->
-  <section id="hdrflug" aria-label="HDR: TV versus Mac">
-    <div class="klebt" id="hdrBuehne">
-      <div class="hdr-kopf" id="hdrKopf"><span class="mono">HDR</span><b>Your TV, or your Mac<span class="punkt"></span></b></div>
-      <div class="geraet tv" id="hdrTv">
-        <div class="tv-schirm"><img src="bilder/hdr-sdr.jpg" alt="Night scene on a TV in SDR" loading="lazy" draggable="false"><span class="tv-aus" id="tvAus"></span></div>
-        <div class="tv-fuss"></div>
-        <span class="geraet-etikett mono">TV · SDR</span>
+  <!-- Geräte: läuft auf jedem Mac -->
+  <section id="geraete" class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">Every Mac</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">Plays on your Mac<span class="punkt"></span></h2>
+      <p class="lead von-unten v2">Any Mac with Apple silicon. Pick yours.</p>
+    </div>
+    <div class="geraete-buehne zoom" id="gerBuehne">
+      <div class="ger" data-g="air"><div class="g-mb"><div class="g-schirm"><img src="bilder/hl/ton.jpg" alt="" loading="lazy"></div><div class="g-basis"></div></div></div>
+      <div class="ger" data-g="pro"><div class="g-mb pro"><div class="g-schirm"><img src="bilder/strand.jpg" alt="" loading="lazy"></div><div class="g-basis"></div></div></div>
+      <div class="ger" data-g="imac"><div class="g-imac"><div class="g-schirm"><img src="bilder/hl/aufnahme.jpg" alt="" loading="lazy"></div><div class="g-kinn"></div><div class="g-hals"></div><div class="g-standfuss"></div></div></div>
+      <div class="ger" data-g="mini"><div class="g-display"><div class="g-schirm"><img src="bilder/hdr-hdr.jpg" alt="" loading="lazy"></div><div class="g-hals"></div><div class="g-standfuss"></div></div><div class="g-box mini"></div></div>
+      <div class="ger" data-g="studio"><div class="g-display"><div class="g-schirm"><img src="bilder/hl/upscaling.jpg" alt="" loading="lazy"></div><div class="g-hals"></div><div class="g-standfuss"></div></div><div class="g-box studio"></div></div>
+    </div>
+    <div class="ger-leiste">
+      <div class="wahl" role="tablist" aria-label="Mac" id="gerWahl">
+        <button role="tab" class="an" data-g="air" aria-selected="true">MacBook Air</button><button role="tab" data-g="pro" aria-selected="false">MacBook Pro</button><button role="tab" data-g="imac" aria-selected="false">iMac</button><button role="tab" data-g="mini" aria-selected="false">Mac mini</button><button role="tab" data-g="studio" aria-selected="false">Mac Studio</button>
       </div>
-      <div class="geraet mb" id="hdrMac">
-        <div class="mb-schirm"><img src="bilder/hdr-hdr.jpg" alt="Night scene on a Mac in HDR" loading="lazy" draggable="false"><img class="mb-glow" id="hdrGlow" src="bilder/hdr-glow.jpg" alt="" loading="lazy" draggable="false"></div>
-        <img class="mb-rahmen" src="bilder/macbook.png" alt="" draggable="false">
-        <span class="geraet-etikett mono gruen" id="macEtikett">Mac · Bypass · HDR</span>
-      </div>
-      <div class="unten" id="hdrUnten"><b>Every light. Every shadow<span class="punkt"></span></b><span>True 10-bit HDR on the Direct path.</span></div>
+      <p class="ger-text" id="gerText" aria-live="polite"></p>
     </div>
   </section>
 
@@ -850,43 +866,24 @@ addEventListener('scroll', () => {
   zeige(0, false);
 })();
 
-/* ---------- HDR: TV gegen MacBook ---------- */
+/* ---------- Geräte: Auswahl ---------- */
 (() => {
-  const sek = document.getElementById('hdrflug'), buehne = document.getElementById('hdrBuehne'), tv = document.getElementById('hdrTv'), mac = document.getElementById('hdrMac'), tvBild = tv.querySelector('.tv-schirm img'), tvAus = document.getElementById('tvAus'), glow = document.getElementById('hdrGlow'), kopf = document.getElementById('hdrKopf'), unten = document.getElementById('hdrUnten'), macEt = document.getElementById('macEtikett'), tvEt = tv.querySelector('.geraet-etikett');
-  function hdrTv() {
-    const r = sek.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = klemm(-r.top / (r.height - innerHeight)), W = buehne.clientWidth, H = buehne.clientHeight, hoch = W < H * 0.9;
-    const gb = hoch ? W * 0.78 : Math.min(W * 0.38, H * 0.62 * 1.72);
-    buehne.style.setProperty('--gb', gb + 'px');
-    // 1) Auftritt von links und rechts
-    const rein = sanft(seg(p, 0, 0.18));
-    const abst = hoch ? H * 0.22 : W * 0.23;
-    const tvX = hoch ? 0 : -abst, tvY = hoch ? -abst : 0, mX = hoch ? 0 : abst, mY = hoch ? abst * 0.95 : 0;
-    // 2) TV geht aus (Bild zur Linie, dann zum Punkt), Mac leuchtet auf
-    const aus1 = sanft(seg(p, 0.28, 0.36)), aus2 = sanft(seg(p, 0.36, 0.42));
-    tvBild.style.transform = `scale(${1 - aus2 * 0.98}, ${Math.max(0.004, 1 - aus1 * 0.996)})`;
-    tvBild.style.filter = `brightness(${1 + aus1 * 2})`;
-    tvBild.style.opacity = 1 - seg(p, 0.41, 0.44);
-    tvAus.style.opacity = seg(p, 0.34, 0.37) * (1 - seg(p, 0.42, 0.46)); tvAus.style.width = (1 - aus2) * 60 + '%';
-    const leucht = sanft(seg(p, 0.3, 0.48));
-    glow.style.opacity = leucht * (0.45 + 0.12 * Math.sin(performance.now() / 700));
-    // 3) TV geht weg, Mac in die Mitte, Zoom ins Display
-    const weg = sanft(seg(p, 0.46, 0.58)), zoom = sanft(seg(p, 0.56, 0.86));
-    const s = 1 + zoom * ((W * 1.04) / (gb * 0.78714) - 1);   // Schirmbreite füllt den Bildschirm
-    const schirmY = (0.45261 - 0.5) * gb * 813 / 1400;          // Schirmmitte relativ zur Gerätemitte
-    const tx = tvX - (1 - rein) * W * 0.6 - weg * W * 0.35, ty = tvY - (hoch ? weg * H * 0.4 : 0);
-    tv.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${1 - weg * 0.15})`;
-    tv.style.opacity = rein * (1 - weg);
-    const mx = mX * (1 - weg) + (1 - rein) * W * 0.6, my = mY * (1 - weg) - schirmY * s * zoom;
-    mac.style.transform = `translate(calc(-50% + ${mx}px), calc(-50% + ${my}px)) scale(${s})`;
-    mac.style.opacity = rein;
-    tvEt.style.opacity = 1 - seg(p, 0.4, 0.46); macEt.style.opacity = 1 - seg(p, 0.5, 0.58);
-    kopf.style.opacity = rein * (1 - seg(p, 0.5, 0.58));
-    unten.style.opacity = sanft(seg(p, 0.86, 0.93)); unten.style.transform = `translateY(${(1 - sanft(seg(p, 0.86, 0.93))) * 30}px)`;
-    buehne.style.opacity = 1 - sanft(seg(p, 0.96, 1));
-  }
-  beimScrollen.push(hdrTv);
-  (function lauf() { const r = sek.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) hdrTv(); requestAnimationFrame(lauf); })();
+  const TEXT = {
+    air: '<b>MacBook Air.</b> Play anywhere at home. Remote Play over your network, or a capture card over USB.',
+    pro: '<b>MacBook Pro.</b> ProMotion and Metal VRR for smooth frame pacing, up to 120 Hz.',
+    imac: '<b>iMac.</b> The big screen that is already on your desk.',
+    mini: '<b>Mac mini.</b> Plug in any display. Bypass looks at your Mac and suggests the right settings.',
+    studio: '<b>Mac Studio.</b> Room for 4K HDR and MetalFX upscaling to 8K.'
+  };
+  const geraete = [...document.querySelectorAll('#gerBuehne .ger')], knoepfe = [...document.querySelectorAll('#gerWahl button')], text = document.getElementById('gerText');
+  let akt = 'air', hand = false, t;
+  function zeige(g) { akt = g; geraete.forEach(e => e.classList.toggle('an', e.dataset.g === g)); knoepfe.forEach(b => { b.classList.toggle('an', b.dataset.g === g); b.setAttribute('aria-selected', b.dataset.g === g); }); text.innerHTML = TEXT[g]; }
+  knoepfe.forEach(b => b.addEventListener('click', () => { hand = true; zeige(b.dataset.g); }));
+  geraete.forEach(e => e.addEventListener('click', () => { hand = true; zeige(e.dataset.g); }));
+  // läuft von selbst durch, bis jemand klickt
+  const reihe = knoepfe.map(b => b.dataset.g);
+  new IntersectionObserver(es => es.forEach(e => { clearInterval(t); if (e.isIntersecting && !ruhig) t = setInterval(() => { if (!hand) zeige(reihe[(reihe.indexOf(akt) + 1) % reihe.length]); }, 3200); }), { threshold: .4 }).observe(document.getElementById('gerBuehne'));
+  zeige('air');
 })();
 
 /* ---------- Zahlen zählen hoch ---------- */
