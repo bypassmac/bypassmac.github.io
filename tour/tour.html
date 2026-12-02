@@ -1,0 +1,86 @@
+<!-- Bypass · App-Tour (Simulator). Einbinden: dieses Fragment ans Seitenende (vor </main> oder vor <footer>),
+     dazu <link rel="stylesheet" href="tour/tour.css"> im <head> und <script src="tour/tour.js" defer></script> vor </body>.
+     Pfade zu Bild/Video sind relativ zur Seite (bilder/strand.jpg, bilder/strand-120.mp4). -->
+<section id="tour" class="abschnitt huelle" aria-labelledby="tour-titel">
+  <div class="tour-intro">
+    <div class="tour-text">
+      <span class="mono">Simulator</span>
+      <h2 class="gross" id="tour-titel" style="margin-top:18px">Try the real menu<span class="punkt"></span></h2>
+      <p class="tour-satz">Every switch works. Right here in your browser.</p>
+      <button class="knopf haupt tour-launch" id="tour-launch" type="button" aria-haspopup="dialog" aria-controls="tour-app">Launch Bypass</button>
+    </div>
+    <button class="tour-vorschau" type="button" tabindex="-1" aria-hidden="true" data-tour-launch>
+      <img src="bilder/strand.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+      <span class="tour-vorschau-menue">
+        <span class="tour-vm-kopf">Back to game<i>Esc</i></span>
+        <span class="tour-vm-zeile"><b>01</b>Source</span>
+        <span class="tour-vm-zeile"><b>02</b>Picture</span>
+        <span class="tour-vm-zeile an"><b>03</b>Smoothness</span>
+        <span class="tour-vm-zeile"><b>04</b>Sound</span>
+        <span class="tour-vm-zeile"><b>05</b>Display</span>
+        <span class="tour-vm-fuss"><i></i>4K · 60 Hz · HDR</span>
+      </span>
+      <span class="tour-vorschau-start"><i></i>Launch</span>
+    </button>
+  </div>
+</section>
+
+<div id="tour-app" hidden role="dialog" aria-modal="true" aria-label="Bypass simulator">
+  <!-- Spielbild -->
+  <div class="tour-spiel" data-groesse="0">
+    <div class="tour-rahmen">
+      <video class="tour-video" muted loop playsinline preload="none" poster="bilder/strand.jpg" aria-hidden="true"></video>
+      <video class="tour-video-orig" muted loop playsinline preload="none" poster="bilder/strand.jpg" aria-hidden="true"></video>
+      <div class="tour-tonung" aria-hidden="true"></div>
+      <div class="tour-vergleich-lab" aria-hidden="true"><span>Original</span><span>Yours</span></div>
+    </div>
+  </div>
+  <div class="tour-blitz" aria-hidden="true"></div>
+
+  <!-- Bild-Anzeigen -->
+  <div class="tour-stats" aria-live="off"></div>
+  <div class="tour-rec" hidden><i></i><span>0:00</span></div>
+  <div class="tour-hinweis" role="status" aria-live="polite"></div>
+
+  <!-- Leiste oben: im Spiel -->
+  <div class="tour-leiste">
+    <button type="button" class="tour-lk" data-aktion="menue" aria-expanded="true">Menu<i>Tab</i></button>
+    <button type="button" class="tour-lk" data-aktion="quelle">Source<i>Q</i></button>
+    <button type="button" class="tour-lk tour-nurgross" data-aktion="voll">Full screen<i>F</i></button>
+    <button type="button" class="tour-zu" data-aktion="schliessen" aria-label="Close simulator"><span aria-hidden="true"></span></button>
+  </div>
+
+  <!-- Einstellungen -->
+  <div class="tour-menue" id="tour-menue">
+    <nav class="tour-seite-leiste" aria-label="Settings">
+      <button type="button" class="tour-zurueck" data-aktion="menue-zu"><span>‹&nbsp; Back to game</span><i>Esc</i></button>
+      <span class="tour-mono tour-index">Index</span>
+      <div class="tour-tabs" role="tablist" aria-orientation="vertical"></div>
+      <div class="tour-fuss tour-mono"><i></i><span></span></div>
+    </nav>
+    <div class="tour-tafel" role="tabpanel" tabindex="-1">
+      <div class="tour-tafel-kopf">
+        <div><span class="tour-mono tour-nr">01</span><span class="tour-titel">Source</span></div>
+        <button type="button" class="tour-knopf neben tour-reset" data-aktion="reset">Reset</button>
+      </div>
+      <div class="tour-tafel-inhalt"></div>
+    </div>
+  </div>
+
+  <!-- Startbildschirm (Q) -->
+  <div class="tour-start" hidden role="group" aria-labelledby="tour-start-frage">
+    <div class="tour-start-panel">
+      <span class="tour-mono">Fig. 01</span>
+      <canvas class="tour-start-b" width="96" height="96" aria-hidden="true"></canvas>
+      <h3 id="tour-start-frage">What are you playing on?</h3>
+      <p>Switch anytime with Q.</p>
+      <div class="tour-start-liste" role="radiogroup" aria-label="Source"></div>
+      <button type="button" class="tour-knopf haupt tour-start-los" data-aktion="start">Start</button>
+      <span class="tour-mono tour-zuletzt-t">Recently played</span>
+      <p class="tour-zuletzt">Nothing played yet.</p>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <canvas class="tour-intro-flaeche" aria-hidden="true"></canvas>
+</div>

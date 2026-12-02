@@ -69,7 +69,7 @@ nav a.l:hover::after{transform:scaleX(1)}
 @keyframes hopsen{0%,100%{transform:none}50%{transform:translateY(3px)}}
 
 /* ---------- Bühne: MacBook klappt beim Scrollen auf ---------- */
-#buehne{position:relative;height:520vh}
+#buehne{position:relative;height:380vh}
 #buehne .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #mbcanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #schirmvideo{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;object-fit:cover;pointer-events:none;background:#000;clip-path:polygon(0 0,44.9% 0,44.9% 2.3%,55.1% 2.3%,55.1% 0,100% 0,100% 100%,0 100%)}
@@ -107,7 +107,10 @@ h2.gross{font-size:clamp(40px,6.4vw,80px);font-weight:600;letter-spacing:-.045em
 .v1{transition-delay:.08s}.v2{transition-delay:.16s}.v3{transition-delay:.24s}
 
 /* 01 Frame generation */
-#fg{height:260vh;position:relative}
+#fg{height:170vh;position:relative}
+.fgzeile.dicht .bild{width:30px}
+.fg-an .fgzeile.dicht .bild.neu{width:30px;margin-left:5px}
+.fgzeile.dicht .bild.neu+.bild.echt{margin-left:5px}
 #fg .klebt{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
 .fgzeile{display:flex;align-items:center;justify-content:center;margin-top:48px;height:120px}
 .bild{width:64px;height:96px;border:1px solid var(--text);background:#141414;flex:none;position:relative;transition:width .5s var(--kurve),margin .5s var(--kurve),opacity .5s,transform .5s var(--kurve)}
@@ -266,6 +269,9 @@ footer a:hover{color:var(--gruen)}
   .bild{width:34px;height:54px}
   .fg-an .bild.neu{width:34px;margin-left:5px}
   .bild.neu+.bild.echt{margin-left:5px}
+  .fgzeile.dicht .bild{width:15px}
+  .fg-an .fgzeile.dicht .bild.neu{width:15px;margin-left:3px}
+  .fgzeile.dicht .bild.neu+.bild.echt{margin-left:3px}
   .seite.links{top:14vh}.seite.rechts{top:auto;bottom:22vh}
 }
 @media (max-width:560px){
@@ -282,6 +288,90 @@ footer a:hover{color:var(--gruen)}
   .sozial a{padding:8px 0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.von-links,.von-rechts,.von-unten,.zoom{opacity:1;transform:none}}
+
+/* ===== Neu: Highlights-Karussell ===== */
+.hl-kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hl-spur{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:44px;padding:0 max(24px,calc((100vw - 1072px)/2));scroll-padding:0 max(24px,calc((100vw - 1072px)/2))}
+.hl-spur::-webkit-scrollbar{display:none}
+.hl-karte{flex:none;width:min(84vw,980px);aspect-ratio:16/10;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--linie);background:#060606}
+.hl-karte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s var(--kurve)}
+.hl-karte.aktiv img{transform:none}
+.hl-karte .hl-text{position:absolute;left:0;top:0;padding:30px 32px;max-width:520px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);right:0}
+.hl-karte .hl-text span{color:var(--leise)}
+.hl-stile{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.hl-stile.zwei{grid-template-columns:1fr 1fr}
+.hl-stile span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.hl-karte .rec-ov{position:absolute;top:22px;right:24px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;background:rgba(0,0,0,.6);padding:7px 10px}
+.hl-leiste{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.hl-reiter{display:flex;border:1px solid var(--linie2);background:#0a0a0a;overflow-x:auto;max-width:calc(100vw - 100px);scrollbar-width:none}
+.hl-reiter button{position:relative;padding:11px 16px;font-size:13px;white-space:nowrap;color:#bdbdbd;transition:color .25s,background .25s}
+.hl-reiter button+button{border-left:1px solid var(--linie)}
+.hl-reiter button:hover{color:#fff;background:#141414}
+.hl-reiter button.an{color:#000;background:var(--text)}
+.hl-reiter button i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gruen)}
+.hl-pause{width:42px;height:42px;border:1px solid var(--linie2);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.hl-pause:hover{background:#141414}
+.hl-pause svg{width:14px;height:14px}
+
+/* ===== Neu: HDR-Flug durch die Buchstaben ===== */
+#hdrflug{height:320vh;position:relative}
+#hdrflug .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+#hdrflug .bildhdr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hdrflug .glowhdr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:0}
+#hdrflug svg.maske{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+#hdrflug .unten{position:absolute;left:0;right:0;bottom:0;padding:18vh 20px 9vh;text-align:center;opacity:0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+#hdrflug .unten b{display:block;font-size:clamp(30px,4.6vw,58px);font-weight:600;letter-spacing:-.035em}
+#hdrflug .unten span{display:block;color:#d0d0d0;margin-top:10px;font-size:clamp(16px,1.6vw,19px)}
+#hdrflug .etikett{position:absolute;left:24px;top:76px;opacity:0}
+
+/* ===== Neu: Zahlen ===== */
+.zahlen{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--linie);border-left:1px solid var(--linie);margin-top:56px}
+.zahl{border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:30px 24px 32px}
+.zahl small{display:block;font-size:13px;color:var(--leise)}
+.zahl b{display:block;font-size:clamp(46px,5.6vw,72px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:8px 0 10px;font-variant-numeric:tabular-nums}
+.zahl b em{font-style:normal;color:var(--gruen)}
+.zahl p{font-size:14.5px;color:var(--leise);line-height:1.45}
+
+/* ===== Neu: Made for Mac ===== */
+.mac-reihe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--linie)}
+.mac-reihe div{padding:26px 22px 8px 0}
+.mac-reihe b{display:block;font-size:19px;margin:16px 0 6px}
+.mac-reihe p{font-size:14.5px;color:var(--leise);line-height:1.5}
+.ico{width:34px;height:34px;display:block;color:var(--gruen)}
+
+/* ===== Neu: Zusammenfassung (Raster) ===== */
+.zus{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.kachel{background:#0b0b0b;border:1px solid var(--linie);min-height:260px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,transform .4s var(--kurve),background .3s}
+.kachel:hover{border-color:var(--gruen);transform:translateY(-4px);background:#0f0f0f}
+.kachel .ico{width:38px;height:38px;transition:transform .5s var(--kurve)}
+.kachel:hover .ico{transform:scale(1.15) rotate(-6deg)}
+.kachel p{font-size:18px;line-height:1.35;font-weight:500;color:#cfcfcf}
+.kachel p b{color:#fff}
+.kachel.gross{grid-column:span 2}
+.kachel.gross p{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em}
+.kachel .wert{font-size:clamp(56px,6vw,84px);font-weight:600;letter-spacing:-.05em;line-height:1;color:var(--gruen)}
+
+@media (max-width:860px){
+  .zahlen{grid-template-columns:repeat(2,1fr)}
+  .mac-reihe{grid-template-columns:repeat(2,1fr)}
+  .zus{grid-template-columns:repeat(2,1fr)}
+  .hl-karte{aspect-ratio:4/5}
+}
+@media (max-width:560px){
+  .zus{grid-template-columns:1fr}
+  .kachel.gross{grid-column:auto}
+  .mac-reihe{grid-template-columns:1fr}
+  .hl-karte .hl-text{padding:22px 20px}
+}
+
+/* ===== Frame Gen: zwei Bilder nebeneinander ===== */
+.fgdemo{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:56px;background:var(--gruen);border:1px solid var(--linie)}
+.fgdemo figure{position:relative;background:#000}
+.fgdemo canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#050505}
+.fgdemo figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:16px 18px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.fgdemo figcaption b{font-size:clamp(22px,3vw,38px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.fgdemo .rechts figcaption b{color:var(--gruen)}
+@media (max-width:760px){.fgdemo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -290,9 +380,9 @@ footer a:hover{color:var(--gruen)}
   <div class="huelle">
     <a class="marke" href="#"><img src="bilder/icon-256.png" alt="">Bypass</a>
     <nav>
-      <a class="l" href="#fg">Frame gen</a>
-      <a class="l" href="#wege">How to connect</a>
-      <a class="l" href="#bild">Picture</a>
+      <a class="l" href="#highlights">Highlights</a>
+      <a class="l" href="#alles">Features</a>
+      <a class="l" href="#tour">Try it</a>
       <a class="l" href="#fragen">FAQ</a>
       <a class="knopf haupt klein js-download" href="https://github.com/bypassmac/bypass/releases/latest">Download</a>
     </nav>
@@ -316,197 +406,244 @@ footer a:hover{color:var(--gruen)}
     </div>
   </section>
 
-  <!-- Was ist Bypass -->
+    <!-- Einstieg -->
   <section class="abschnitt huelle">
-    <span class="mono von-unten">What is Bypass</span>
-    <p class="von-unten v1" style="font-size:clamp(26px,3.6vw,42px);font-weight:500;letter-spacing:-.025em;line-height:1.25;margin-top:22px;max-width:960px">Bypass turns your Mac into the screen for your PlayStation or Xbox. Plug in a capture card, or skip the card and use Remote Play. <span class="leise">Then play on your Mac's display, with frame generation, HDR, upscaling and recording built in.</span></p>
+    <p class="von-unten" style="font-size:clamp(30px,4.4vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1.1;max-width:900px">Your console. Your Mac.<br><span class="leise">Nothing in between.</span></p>
   </section>
 
-  <!-- 01 Frame generation: scrollgesteuert -->
-  <section id="fg">
-    <div class="klebt huelle">
-      <span class="mono">01 · Frame generation</span>
-      <h2 class="gross" style="margin-top:18px">Twice the frames<span class="punkt"></span></h2>
-      <p class="lead">Between every two frames from your console, Bypass makes a new one. Motion looks smoother. Your console still renders at its own rate.</p>
-      <div class="fgzeile" id="fgzeile" aria-hidden="true"></div>
-      <div class="fgunten">
-        <div class="fps"><span id="fgZahl">30</span><small>fps on screen</small></div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-          <div class="wahl" role="group" aria-label="Game frame rate">
-            <button class="an" data-basis="30" aria-pressed="true">30 → 60</button><button data-basis="60" aria-pressed="false">60 → 120</button>
-          </div>
-          <button class="schalter" id="fgSchalter" aria-pressed="false"><span class="bahn"></span>Frame gen</button>
-        </div>
+  <!-- Highlights -->
+  <section class="abschnitt" id="highlights">
+    <div class="huelle hl-kopf">
+      <h2 class="gross von-unten">The highlights<span class="punkt"></span></h2>
+    </div>
+    <div class="hl-spur" id="hlSpur">
+      <div class="hl-karte"><img src="bilder/hl/stile.jpg" alt="One scene in four picture styles" loading="lazy"><div class="hl-text">Make it yours. <span>Natural, Vivid, Bright or Dark.</span></div><div class="hl-stile"><span>Natural</span><span>Vivid</span><span>Bright</span><span>Dark</span></div></div>
+      <div class="hl-karte"><img src="bilder/hl/upscaling.jpg" alt="Upscaling: soft on the left, sharp on the right" loading="lazy"><div class="hl-text">Sharper than the source. <span>MetalFX upscaling, up to 8K.</span></div><div class="hl-stile zwei"><span>Source</span><span>MetalFX</span></div></div>
+      <div class="hl-karte"><img src="bilder/hl/aufnahme.jpg" alt="Car crash in GTA, being recorded" loading="lazy"><span class="rec-ov"><span class="rec"></span>REC</span><div class="hl-text">Never miss it. <span>Press ⇧R to keep the last 30 seconds.</span></div></div>
+      <div class="hl-karte"><img src="bilder/hl/ton.jpg" alt="Close fight in Fortnite" loading="lazy"><div class="hl-text">Hear every step. <span>A 10-band equalizer with a Footsteps preset.</span></div></div>
+      <div class="hl-karte"><img src="bilder/hl/latenz.jpg" alt="Fortnite gameplay" loading="lazy"><div class="hl-text">Lowest latency. <span>One click sets everything for speed.</span></div></div>
+    </div>
+    <div class="hl-leiste huelle">
+      <div class="hl-reiter" role="tablist" aria-label="Highlights" id="hlReiter">
+        <button role="tab" class="an">Picture<i></i></button><button role="tab">Upscaling<i></i></button><button role="tab">Clips<i></i></button><button role="tab">Sound<i></i></button><button role="tab">Latency<i></i></button>
       </div>
-      <p class="hinweis">Smoother, not faster: each new frame needs the next real one, so frame generation adds a little delay. For competitive games, use Lowest latency instead.</p>
+      <button class="hl-pause" id="hlPause" aria-label="Pause"><svg viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button>
     </div>
   </section>
 
-  <!-- 02 Zwei Wege -->
+  <!-- Frame generation -->
+  <section id="fg" class="abschnitt huelle">
+    <div class="kopf">
+      <span class="mono von-unten">Frame generation</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">See the difference<span class="punkt"></span></h2>
+      <p class="lead von-unten v2">Same game. Same moment. Bypass adds a new frame between every two.</p>
+    </div>
+    <div class="fgdemo zoom" id="fgDemo">
+      <figure><canvas id="fgL" width="1280" height="720"></canvas><figcaption><span class="mono">Console</span><b><span id="fgLz">30</span> fps</b></figcaption></figure>
+      <figure class="rechts"><canvas id="fgR" width="1280" height="720"></canvas><figcaption><span class="mono">Bypass</span><b><span id="fgRz">60</span> fps</b></figcaption></figure>
+      <video id="fgVid" muted loop playsinline preload="none" src="bilder/fahrt-60.mp4" style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none" aria-hidden="true"></video>
+    </div>
+    <div class="leiste">
+      <div class="wahl" role="group" aria-label="Frame rate">
+        <button class="an" data-basis="30" aria-pressed="true">30 → 60</button><button data-basis="60" aria-pressed="false">60 → 120</button>
+      </div>
+      <span class="hinweis" id="fgHinweis" style="margin:0;align-self:center">Smoother, not faster. For competitive games, use Lowest latency.</span>
+    </div>
+  </section>
+
+  <!-- Zwei Wege -->
   <section id="wege" class="abschnitt huelle">
     <div class="kopf">
-      <span class="mono von-unten">02 · Two ways to connect</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">No TV needed<span class="punkt"></span></h2>
-      <p class="lead von-unten v2">Play on your Mac's display. With a USB capture card for the best picture, or over your network with Remote Play.</p>
+      <span class="mono von-unten">Connect</span>
+      <h2 class="gross von-unten v1" style="margin-top:18px">Two ways in<span class="punkt"></span></h2>
     </div>
     <div class="wege">
       <div class="weg von-links">
         <span class="mono">Capture card</span>
         <h3>HDMI, straight in.</h3>
-        <p>On the Direct path, Bypass reads your capture card over USB itself and skips the macOS camera stack. No buffer. No copy.</p>
         <div class="kette"><span>Console</span><i></i><span>Card</span><i></i><span>USB</span><i></i><span class="ziel">Bypass</span></div>
         <ul class="liste">
-          <li>True 10-bit HDR, up to 4K120 where your card supports it</li>
-          <li>Game sound straight over USB</li>
-          <li>Switches between HDR and SDR on its own</li>
+          <li>10-bit HDR, up to 4K120 where your card supports it</li>
+          <li>Game sound over USB</li>
+          <li>No buffer. Late frames are dropped</li>
         </ul>
       </div>
       <div class="weg von-rechts">
         <span class="mono">Remote Play</span>
         <h3>No extra hardware.</h3>
-        <p>Sign in, pair once with the code from your console, and play with your controller over your network.</p>
         <div class="kette"><span>PlayStation · Xbox</span><i></i><span>Network</span><i></i><span>Mac</span><i></i><span class="ziel">Bypass</span></div>
         <ul class="liste">
-          <li>PS5 and PS4, with HDR on PS5</li>
-          <li>Xbox, experimental and SDR only</li>
-          <li>Vibration and microphone. Adaptive triggers on DualSense</li>
+          <li>PS5 and PS4, HDR on PS5</li>
+          <li>Xbox, experimental</li>
+          <li>Pair once with a code</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 03 HDR -->
+  <!-- HDR: Flug durch die Buchstaben -->
+  <section id="hdrflug" aria-label="HDR">
+    <div class="klebt">
+      <img class="bildhdr" id="hdrBild" src="bilder/hdr-hdr.jpg" alt="Night scene in HDR" loading="lazy">
+      <img class="glowhdr" id="hdrGlow" src="bilder/hdr-glow.jpg" alt="" loading="lazy">
+      <svg class="maske" id="hdrMaske" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><mask id="buchstaben"><rect width="1600" height="900" fill="#fff"/><text id="hdrText" x="800" y="560" text-anchor="middle" font-family="-apple-system,'SF Pro Display','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="360" letter-spacing="-14" fill="#000">HDR</text></mask></defs>
+        <rect width="1600" height="900" fill="#000" mask="url(#buchstaben)"/>
+      </svg>
+      <span class="mono etikett" id="hdrEtikett">HDR · 10-bit</span>
+      <div class="unten" id="hdrUnten"><b>Every light. Every shadow<span class="punkt"></span></b><span>True 10-bit HDR on the Direct path.</span></div>
+    </div>
+  </section>
+
+  <!-- Zahlen -->
+  <section class="abschnitt huelle" id="zahlen">
+    <div class="kopf"><h2 class="gross von-unten">In numbers<span class="punkt"></span></h2></div>
+    <div class="zahlen">
+      <div class="zahl von-unten"><small>Frame generation</small><b><span data-zahl="2">0</span><em>×</em></b><p>the frames on screen</p></div>
+      <div class="zahl von-unten v1"><small>HDR</small><b><span data-zahl="10">0</span>-bit</b><p>color on the Direct path</p></div>
+      <div class="zahl von-unten v2"><small>Capture</small><b><span data-zahl="4">0</span>K</b><p>up to 120 Hz, where your card supports it</p></div>
+      <div class="zahl von-unten v3"><small>Buffer</small><b><span data-zahl="0" data-von="3">3</span></b><p>frames waiting. Late ones are dropped</p></div>
+      <div class="zahl von-unten"><small>Upscaling</small><b><span data-zahl="8">0</span>K</b><p>MetalFX target</p></div>
+      <div class="zahl von-unten v1"><small>Clips</small><b><span data-zahl="30">0</span> s</b><p>kept with one key</p></div>
+      <div class="zahl von-unten v2"><small>Equalizer</small><b><span data-zahl="10">0</span></b><p>bands, with presets</p></div>
+      <div class="zahl von-unten v3"><small>Price</small><b><em>Free</em></b><p>and open source</p></div>
+    </div>
+  </section>
+
+  <!-- Made for Mac -->
   <section class="abschnitt huelle">
-    <div class="kopf">
-      <span class="mono von-unten">03 · HDR</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">Every shade of the sky<span class="punkt"></span></h2>
-      <p class="lead von-unten v2">Deep blacks. Bright lights. No banding in the sky. True 10-bit HDR on the Direct path. Scroll, or drag the line.</p>
+    <div class="kopf"><span class="mono von-unten">Made for Mac</span><h2 class="gross von-unten v1" style="margin-top:18px">Feels at home<span class="punkt"></span></h2></div>
+    <div class="mac-reihe">
+      <div class="von-unten"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="26" height="15"/><path d="M10 13v7M6.5 16.5h7"/><circle cx="21" cy="15" r="1.2" fill="currentColor"/><circle cx="24" cy="18" r="1.2" fill="currentColor"/></svg><b>Controller first</b><p>Menus work with your controller.</p></div>
+      <div class="von-unten v1"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="26" height="17"/><path d="M11 28h10M16 23v5M8 18l4-5 3 3 5-6 4 8"/></svg><b>ProMotion</b><p>Metal VRR for smooth frame pacing.</p></div>
+      <div class="von-unten v2"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3v6M16 23v6M3 16h6M23 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4"/><circle cx="16" cy="16" r="4"/></svg><b>Set up for you</b><p>Bypass looks at your Mac and suggests the right settings.</p></div>
+      <div class="von-unten v3"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg><b>Native</b><p>Swift and Metal. Built for Apple silicon.</p></div>
     </div>
-    <div class="feld zoom">
-      <div class="hdr" id="hdr" role="slider" aria-label="Compare SDR and HDR" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-        <img class="lage" src="bilder/hdr-sdr.jpg" alt="" draggable="false">
-        <div class="lage hdrseite"><img src="bilder/hdr-hdr.jpg" alt="" draggable="false"><img class="glow" src="bilder/hdr-glow.jpg" alt="" draggable="false"><span class="licht"></span></div>
-        <div class="griff"><span></span></div>
-        <span class="marke-l">SDR · 8-bit</span><span class="marke-r">HDR · 10-bit</span>
+  </section>
+
+  <!-- Zusammenfassung -->
+  <section class="abschnitt huelle" id="alles">
+    <div class="kopf"><h2 class="gross von-unten">Everything it does better<span class="punkt"></span></h2></div>
+    <div class="zus">
+      <div class="kachel gross zoom"><span class="mono">Bypass</span><p><b>Your PlayStation and Xbox,</b> on your Mac's display. Capture card or Remote Play.</p></div>
+      <div class="kachel zoom v1"><span class="wert">2×</span><p><b>Frame generation.</b> 30 to 60, 60 to 120.</p></div>
+      <div class="kachel zoom v2"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M7 7l3 3M22 22l3 3M25 7l-3 3M10 22l-3 3"/></svg><p><b>10-bit HDR</b> on the Direct path.</p></div>
+      <div class="kachel zoom"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a17 17 0 0124 0M8 17a11 11 0 0116 0M12 22a5 5 0 018 0"/><rect x="15" y="25" width="2" height="2" fill="currentColor"/></svg><p><b>Remote Play</b> for PS5, PS4 and Xbox.</p></div>
+      <div class="kachel zoom v1"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 3L7 18h8l-2 11 12-16h-8z"/></svg><p><b>No frame buffer.</b> Late frames are dropped.</p></div>
+      <div class="kachel zoom v2"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12V4h8M28 20v8h-8M4 4l9 9M28 28l-9-9"/></svg><p><b>MetalFX upscaling</b> up to 8K.</p></div>
+      <div class="kachel zoom v3"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="5" fill="currentColor"/></svg><p><b>Record</b> in HEVC. Keep the last 30 seconds.</p></div>
+      <div class="kachel zoom"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V10M9 26V6M14 20v-8M19 24V8M24 18v-4M28 21v-10"/></svg><p><b>10-band EQ</b> with presets for footsteps and voice.</p></div>
+      <div class="kachel zoom"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="26" height="15"/><path d="M10 13v7M6.5 16.5h7"/><circle cx="21" cy="15" r="1.2" fill="currentColor"/><circle cx="24" cy="18" r="1.2" fill="currentColor"/></svg><p><b>Controller</b> works in every menu.</p></div>
+      <div class="kachel gross zoom v1"><span class="wert">Free</span><p><b>Open source.</b> No account. No license key.</p></div>
+    </div>
+  </section>
+
+  <!-- Bypass · App-Tour (Simulator). Einbinden: dieses Fragment ans Seitenende (vor </main> oder vor <footer>),
+     dazu im <head> und vor </body>.
+     Pfade zu Bild/Video sind relativ zur Seite (bilder/strand.jpg, bilder/strand-120.mp4). -->
+<section id="tour" class="abschnitt huelle" aria-labelledby="tour-titel">
+  <div class="tour-intro">
+    <div class="tour-text">
+      <span class="mono">Simulator</span>
+      <h2 class="gross" id="tour-titel" style="margin-top:18px">Try the real menu<span class="punkt"></span></h2>
+      <p class="tour-satz">Every switch works. Right here in your browser.</p>
+      <button class="knopf haupt tour-launch" id="tour-launch" type="button" aria-haspopup="dialog" aria-controls="tour-app">Launch Bypass</button>
+    </div>
+    <button class="tour-vorschau" type="button" tabindex="-1" aria-hidden="true" data-tour-launch>
+      <img src="bilder/strand.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+      <span class="tour-vorschau-menue">
+        <span class="tour-vm-kopf">Back to game<i>Esc</i></span>
+        <span class="tour-vm-zeile"><b>01</b>Source</span>
+        <span class="tour-vm-zeile"><b>02</b>Picture</span>
+        <span class="tour-vm-zeile an"><b>03</b>Smoothness</span>
+        <span class="tour-vm-zeile"><b>04</b>Sound</span>
+        <span class="tour-vm-zeile"><b>05</b>Display</span>
+        <span class="tour-vm-fuss"><i></i>4K · 60 Hz · HDR</span>
+      </span>
+      <span class="tour-vorschau-start"><i></i>Launch</span>
+    </button>
+  </div>
+</section>
+
+<div id="tour-app" hidden role="dialog" aria-modal="true" aria-label="Bypass simulator">
+  <!-- Spielbild -->
+  <div class="tour-spiel" data-groesse="0">
+    <div class="tour-rahmen">
+      <video class="tour-video" muted loop playsinline preload="none" poster="bilder/strand.jpg" aria-hidden="true"></video>
+      <video class="tour-video-orig" muted loop playsinline preload="none" poster="bilder/strand.jpg" aria-hidden="true"></video>
+      <div class="tour-tonung" aria-hidden="true"></div>
+      <div class="tour-vergleich-lab" aria-hidden="true"><span>Original</span><span>Yours</span></div>
+    </div>
+  </div>
+  <div class="tour-blitz" aria-hidden="true"></div>
+
+  <!-- Bild-Anzeigen -->
+  <div class="tour-stats" aria-live="off"></div>
+  <div class="tour-rec" hidden><i></i><span>0:00</span></div>
+  <div class="tour-hinweis" role="status" aria-live="polite"></div>
+
+  <!-- Leiste oben: im Spiel -->
+  <div class="tour-leiste">
+    <button type="button" class="tour-lk" data-aktion="menue" aria-expanded="true">Menu<i>Tab</i></button>
+    <button type="button" class="tour-lk" data-aktion="quelle">Source<i>Q</i></button>
+    <button type="button" class="tour-lk tour-nurgross" data-aktion="voll">Full screen<i>F</i></button>
+    <button type="button" class="tour-zu" data-aktion="schliessen" aria-label="Close simulator"><span aria-hidden="true"></span></button>
+  </div>
+
+  <!-- Einstellungen -->
+  <div class="tour-menue" id="tour-menue">
+    <nav class="tour-seite-leiste" aria-label="Settings">
+      <button type="button" class="tour-zurueck" data-aktion="menue-zu"><span>‹&nbsp; Back to game</span><i>Esc</i></button>
+      <span class="tour-mono tour-index">Index</span>
+      <div class="tour-tabs" role="tablist" aria-orientation="vertical"></div>
+      <div class="tour-fuss tour-mono"><i></i><span></span></div>
+    </nav>
+    <div class="tour-tafel" role="tabpanel" tabindex="-1">
+      <div class="tour-tafel-kopf">
+        <div><span class="tour-mono tour-nr">01</span><span class="tour-titel">Source</span></div>
+        <button type="button" class="tour-knopf neben tour-reset" data-aktion="reset">Reset</button>
       </div>
+      <div class="tour-tafel-inhalt"></div>
     </div>
-    <p class="hinweis">Illustration from a real game capture. The SDR side is processed to show what banding and grey blacks look like.</p>
-  </section>
+  </div>
 
-  <!-- 04 Latenz -->
-  <section class="abschnitt huelle" id="latenz">
-    <div class="kopf">
-      <span class="mono von-unten">04 · Latency</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">Almost no delay<span class="punkt"></span></h2>
+  <!-- Startbildschirm (Q) -->
+  <div class="tour-start" hidden role="group" aria-labelledby="tour-start-frage">
+    <div class="tour-start-panel">
+      <span class="tour-mono">Fig. 01</span>
+      <canvas class="tour-start-b" width="96" height="96" aria-hidden="true"></canvas>
+      <h3 id="tour-start-frage">What are you playing on?</h3>
+      <p>Switch anytime with Q.</p>
+      <div class="tour-start-liste" role="radiogroup" aria-label="Source"></div>
+      <button type="button" class="tour-knopf haupt tour-start-los" data-aktion="start">Start</button>
+      <span class="tour-mono tour-zuletzt-t">Recently played</span>
+      <p class="tour-zuletzt">Nothing played yet.</p>
     </div>
-    <div class="latenz">
-      <div class="ms von-links"><span id="msZahl">3</span><small>frames buffered</small></div>
-      <div class="strecke von-rechts" id="strecke">
-        <div><span>Console</span><span>HDMI</span></div>
-        <div><span>Capture card</span><span>USB</span></div>
-        <div><span>Direct path</span><span>No buffer</span></div>
-        <div><span>Metal</span><span>No copy</span></div>
-        <div><span>Your display</span><span>Card to screen</span></div>
-      </div>
-    </div>
-    <p class="hinweis">On the Direct path, Bypass keeps no frame buffer: late frames are dropped instead of queued. Your card-to-screen latency is shown live in Bypass's on-screen stats.</p>
-  </section>
+  </div>
 
-  <!-- 05 Bild -->
-  <section id="bild" class="abschnitt huelle">
-    <div class="kopf">
-      <span class="mono von-unten">05 · Picture</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">Make it yours<span class="punkt"></span></h2>
-      <p class="lead von-unten v2">Picture styles, fine-tuning, color wheels and MetalFX upscaling up to 8K. All on your Mac's GPU, on every frame.</p>
-    </div>
-    <div class="feld zoom">
-      <div class="stilbild" id="stilbild" data-stil="natural">
-        <video muted loop playsinline preload="none" class="js-lazyvideo" poster="bilder/strand.jpg"><source data-src="bilder/strand-120.mp4" type="video/mp4"></video>
-        <span class="mono etikett" id="stilName">Natural</span>
-      </div>
-    </div>
-    <div class="leiste">
-      <div class="wahl" role="group" aria-label="Picture style" id="stilWahl">
-        <button class="an" data-stil="natural" aria-pressed="true">Natural</button><button data-stil="vivid" aria-pressed="false">Vivid</button><button data-stil="bright" aria-pressed="false">Bright</button><button data-stil="dark" aria-pressed="false">Dark</button>
-      </div>
-      <button class="knopf neben klein" id="vergleich">Hold to see the original</button>
-    </div>
-    <p class="hinweis">Previews here are approximations. In the app every style runs on the GPU.</p>
-  </section>
+  <!-- Intro -->
+  <canvas class="tour-intro-flaeche" aria-hidden="true"></canvas>
+</div>
 
-  <!-- 06 Ton -->
-  <section class="abschnitt huelle">
-    <div class="kopf">
-      <span class="mono von-unten">06 · Sound</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">Hear every step<span class="punkt"></span></h2>
-      <p class="lead von-unten v2">A 10-band equalizer with presets, and a live spectrum. Volume up to 400 % with the + key.</p>
-    </div>
-    <div class="feld zoom"><div class="eq" id="eq"></div></div>
-    <div class="leiste">
-      <div class="wahl" role="group" aria-label="Equalizer preset" id="eqWahl">
-        <button class="an" data-eq="flat" aria-pressed="true">Flat</button><button data-eq="fps" aria-pressed="false">Footsteps / FPS</button><button data-eq="bass" aria-pressed="false">Bass boost</button><button data-eq="voice" aria-pressed="false">Voice / Dialog</button><button data-eq="night" aria-pressed="false">Night mode</button><button data-eq="phones" aria-pressed="false">Headphones</button>
-      </div>
-    </div>
-  </section>
 
-  <!-- 07 Aufnahme -->
-  <section class="abschnitt huelle">
-    <div class="kopf">
-      <span class="mono von-unten">07 · Keep it</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">One key. Saved<span class="punkt"></span></h2>
-      <p class="lead von-unten v2">Try the keys. On your keyboard too.</p>
-    </div>
-    <div class="tasten" id="tasten"><span id="ansage" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></span>
-      <button class="taste von-unten" data-taste="p"><span class="blitz"></span><span class="status" aria-hidden="true">Saved</span><kbd>P</kbd><b>Screenshot</b><span class="txt">A PNG in your Pictures folder, and on your clipboard.</span></button>
-      <button class="taste von-unten v1" data-taste="r"><span class="status" id="recStatus" aria-hidden="true"><span class="rec"></span><span>REC 00:00</span></span><kbd>R</kbd><b>Record</b><span class="txt">HEVC with game sound. 10-bit HDR when the game is in HDR.</span></button>
-      <button class="taste von-unten v2" data-taste="R"><span class="status" aria-hidden="true">Last 30 s saved</span><kbd>⇧ R</kbd><b>Keep the last 30 s</b><span class="txt">Missed the moment? Bypass kept it.</span></button>
-    </div>
-  </section>
-
-  <!-- 08 Schritte -->
-  <section class="abschnitt huelle">
-    <div class="kopf">
-      <span class="mono von-unten">08 · How it works</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">Three steps to play<span class="punkt"></span></h2>
-    </div>
-    <div class="schritte">
-      <div class="schritt von-links"><span class="nr">01</span><b>Connect</b><p>Plug your console into a USB capture card, and the card into your Mac. Or turn on Remote Play on your console.</p></div>
-      <div class="schritt von-unten v1"><span class="nr">02</span><b>Open Bypass</b><p>Choose Capture Card, PlayStation or Xbox. Setup looks at your Mac and suggests the right settings.</p></div>
-      <div class="schritt von-rechts v2"><span class="nr">03</span><b>Play</b><p>Go full screen and play. Turn on frame generation for smoother motion.</p></div>
-    </div>
-  </section>
-
-  <!-- 09 Film -->
-  <section id="film" class="abschnitt huelle">
-    <div class="kopf">
-      <span class="mono von-unten">09 · The film</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">See it in motion<span class="punkt"></span></h2>
-    </div>
-    <div class="feld film zoom">
-      <video controls playsinline preload="none" poster="bilder/film-poster.jpg"><source src="bilder/film.mp4" type="video/mp4"></video>
-    </div>
-  </section>
-
-  <!-- 10 Download -->
+  <!-- Download -->
   <section id="download" class="download huelle">
-    <h2 class="von-unten">Free. Open source.<br>Yours<span class="punkt"></span></h2>
-    <p class="lead von-unten v1" style="margin-left:auto;margin-right:auto">Every feature. No account. No license key.</p>
-    <div class="knoepfe von-unten v2" style="margin-top:34px">
+    <h2 class="von-unten">Play it on your Mac<span class="punkt"></span></h2>
+    <div class="knoepfe von-unten v1" style="margin-top:34px">
       <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest"><svg class="pfeil runter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a>
       <a class="knopf neben" href="https://github.com/bypassmac/bypass">Source on GitHub<svg class="pfeil rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <p class="klein-info von-unten v3"><span class="js-version">Latest version</span> · Mac with Apple silicon (M1 or later) · macOS 26 or later recommended<br>First start: unzip, move Bypass to Applications and open it once. Then go to System Settings › Privacy &amp; Security and click Open Anyway.</p>
+    <p class="klein-info von-unten v2"><span class="js-version">Latest version</span> · Apple silicon · macOS 26 or later recommended<br>First start: open Bypass once, then System Settings › Privacy &amp; Security › Open Anyway.</p>
   </section>
 
-  <!-- 11 Fragen -->
+  <!-- Fragen -->
   <section id="fragen" class="abschnitt huelle">
-    <div class="kopf"><span class="mono von-unten">FAQ</span><h2 class="gross von-unten v1" style="margin-top:18px">Questions<span class="punkt"></span></h2></div>
-    <div style="margin-top:44px" class="von-unten v2">
-      <details><summary>What do I need?</summary><p>A Mac with Apple silicon (M1 or later), macOS 26 or later recommended. For the best picture, a USB capture card that works as a standard UVC device. For Remote Play, just your PS5, PS4 or Xbox on your network. Upscaling to 8K needs at least 32 GB of memory.</p></details>
-      <details><summary>Does frame generation make my console faster?</summary><p>No. Your console still renders at its own frame rate. Bypass adds generated frames in between, so motion looks smoother: 30 fps becomes 60, and 60 becomes 120.</p></details>
-      <details><summary>Does it add delay?</summary><p>Frame generation adds a little, because each new frame needs the next real one. For competitive games, turn it off and use Lowest latency.</p></details>
-      <details><summary>Why is my PS5 picture black?</summary><p>Turn off HDCP on the PS5 under Settings › System › HDMI. Bypass shows this tip when there is no picture.</p></details>
-      <details><summary>Is it really free?</summary><p>Yes. Every feature, no account, no license key. The source code is on GitHub under the AGPL-3.0.</p></details>
+    <div class="kopf"><h2 class="gross von-unten">Questions<span class="punkt"></span></h2></div>
+    <div style="margin-top:44px" class="von-unten v1">
+      <details><summary>What do I need?</summary><p>A Mac with Apple silicon. A USB capture card (UVC), or a PS5, PS4 or Xbox for Remote Play. 8K upscaling needs 32 GB of memory.</p></details>
+      <details><summary>Does frame generation make my console faster?</summary><p>No. It makes motion smoother on screen and adds a little delay. Turn it off for competitive games.</p></details>
+      <details><summary>Why is my PS5 picture black?</summary><p>Turn off HDCP on the PS5: Settings › System › HDMI.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. Every feature. Open source under the AGPL-3.0.</p></details>
     </div>
   </section>
 </main>
@@ -530,6 +667,7 @@ const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const klemm = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (v, a, b) => klemm((v - a) / (b - a));
 const sanft = u => u * u * (3 - 2 * u);
+const beimScrollen = [];
 
 /* Download-Link: neueste Version */
 fetch('https://api.github.com/repos/bypassmac/bypass/releases/latest').then(r => r.ok ? r.json() : null).then(rel => {
@@ -611,7 +749,7 @@ function male(erzwingen, pVor) {
   const p = pVor !== undefined ? pVor : pAnz;
   if (!erzwingen && Math.abs(p - letzterP) < 0.0003) { if ((r.bottom <= 0 || r.top >= innerHeight) && !vid.paused) vid.pause(); return; }
   letzterP = p;
-  const f = Math.round(seg(p, 0.03, 0.7) * (N - 1));
+  const f = Math.round(seg(p, 0.03, 0.8) * (N - 1));
   aktBild = f;
   let i = f; while (i > 0 && !(bilder[i] && bilder[i].bereit)) i--;
   const im = bilder[i];
@@ -625,9 +763,9 @@ function male(erzwingen, pVor) {
     for (const [a, b] of [[y1, y1 - rand], [y0, y0 + rand]]) { const g = cx.createLinearGradient(0, a, 0, b); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(0, Math.min(a, b) - 1, W, rand + 2); }
   } titel.style.opacity = 1 - t; titel.style.transform = `translateY(${-t * 80}px) scale(${1 - t * 0.06})`;
   hinweis.style.opacity = 1 - seg(p, 0, 0.04);
-  if (p > 0.4 && !vid.dataset.geladen) { vid.dataset.geladen = 1; vid.preload = 'auto'; vid.load(); }
+  if (p > 0.45 && !vid.dataset.geladen) { vid.dataset.geladen = 1; vid.preload = 'auto'; vid.load(); }
   const sichtbar = r.bottom > 0 && r.top < innerHeight;
-  const v = seg(p, 0.7, 0.74);
+  const v = seg(p, 0.8, 0.84);
   if (v > 0 && sichtbar) { setzeVideo(); if (vid.paused && !ruhig) vid.play().catch(() => {}); } else if (!vid.paused) vid.pause();
   vid.style.opacity = (vid.readyState >= 2 || vid.poster) ? v : 0;
 }
@@ -635,116 +773,108 @@ addEventListener('resize', groesse);
 let wartet = false;
 addEventListener('scroll', () => {
   const y = scrollY; if (Math.abs(y - letzteY) > 8) { kopf.classList.toggle('weg', y > letzteY && y > 200); letzteY = y; }
-  anstossen(); if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; fgMale(); hdrScroll(); }); }
+  anstossen(); if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; beimScrollen.forEach(f => f()); }); }
 }, { passive: true });
 
-/* ---------- Frame generation ---------- */
-const fg = document.getElementById('fg'), zeile = document.getElementById('fgzeile'), fgZahl = document.getElementById('fgZahl'), schalter = document.getElementById('fgSchalter');
-let basis = 30, handAn = null;
-const anzahl = innerWidth < 560 ? 5 : 8;
-for (let i = 0; i < anzahl; i++) {
-  const a = document.createElement('div'); a.className = 'bild echt'; a.style.setProperty('--x', (i * 2.6 - 9) + 'px'); zeile.appendChild(a);
-  if (i < anzahl - 1) { const n = document.createElement('div'); n.className = 'bild neu'; n.style.setProperty('--x', (i * 2.6 - 7.7) + 'px'); zeile.appendChild(n); }
-}
-function zaehle(el, ziel) {
-  const von = +el.textContent || 0, t0 = performance.now(), d = ruhig ? 1 : 600;
-  (function s(t) { const u = klemm((t - t0) / d); el.textContent = Math.round(von + (ziel - von) * sanft(u)); if (u < 1) requestAnimationFrame(s); })(t0);
-}
-function fgSetze(an) { fg.classList.toggle('fg-an', an); schalter.setAttribute('aria-pressed', an); zaehle(fgZahl, an ? basis * 2 : basis); }
-function fgMale() {
-  if (handAn !== null) return;
-  const r = fg.getBoundingClientRect(), p = klemm(-r.top / (r.height - innerHeight));
-  const an = p > 0.35; if (an !== fg.classList.contains('fg-an')) fgSetze(an);
-}
-schalter.addEventListener('click', () => { handAn = !fg.classList.contains('fg-an'); fgSetze(handAn); });
-document.querySelectorAll('[data-basis]').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('[data-basis]').forEach(x => { x.classList.toggle('an', x === b); x.setAttribute('aria-pressed', x === b); });
-  basis = +b.dataset.basis; fgSetze(fg.classList.contains('fg-an'));
-}));
-
-/* ---------- HDR: Scroll wischt HDR herein, Ziehen übernimmt ---------- */
-const hdr = document.getElementById('hdr'); let ziehen = false, gezogen = false, startX = 0, startY = 0, touch = false;
-function hdrSetze(x) { const p = klemm(x) * 100; hdr.style.setProperty('--teil', p + '%'); hdr.setAttribute('aria-valuenow', Math.round(100 - p)); hdr.setAttribute('aria-valuetext', Math.round(100 - p) + ' % HDR'); }
-function hdrScroll() {
-  if (gezogen) return;
-  const r = hdr.getBoundingClientRect(), u = klemm((innerHeight - r.top) / (innerHeight + r.height * 0.6));
-  hdrSetze(0.92 - 0.84 * sanft(seg(u, 0.25, 0.85)));
-}
-const hdrPos = e => { const r = hdr.getBoundingClientRect(); hdrSetze((e.clientX - r.left) / r.width); };
-hdr.addEventListener('pointermove', e => {
-  const r = hdr.getBoundingClientRect(); hdr.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hdr.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  if (!ziehen) return;
-  if (touch && !gezogen) { if (Math.abs(e.clientX - startX) > 6 && Math.abs(e.clientX - startX) > Math.abs(e.clientY - startY)) { gezogen = true; hdr.setPointerCapture(e.pointerId); } else return; }
-  hdrPos(e);
-});
-hdr.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; startX = e.clientX; startY = e.clientY; ziehen = true; if (!touch) { gezogen = true; hdr.setPointerCapture(e.pointerId); hdrPos(e); } });
-['pointerup', 'pointercancel'].forEach(ev => hdr.addEventListener(ev, () => ziehen = false));
-hdr.addEventListener('keydown', e => { const v = parseFloat(hdr.style.getPropertyValue('--teil')) || 50, z = { ArrowLeft: v - 5, ArrowDown: v - 5, ArrowRight: v + 5, ArrowUp: v + 5, Home: 0, End: 100 }[e.key]; if (z !== undefined) { gezogen = true; hdrSetze(z / 100); e.preventDefault(); } });
-
-/* ---------- Latenz zählt runter ---------- */
-const msZahl = document.getElementById('msZahl'), strecke = document.querySelectorAll('#strecke div');
-new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
-  strecke.forEach((d, i) => setTimeout(() => d.classList.add('an'), ruhig ? 0 : 250 + i * 260));
-  const t0 = performance.now(), dauer = ruhig ? 1 : 1500;
-  (function s(t) { const u = klemm((t - t0) / dauer); msZahl.textContent = Math.round(3 - 3 * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(s); })(t0);
-}), { threshold: .4 }).observe(document.getElementById('latenz'));
-
-/* ---------- Bildstile ---------- */
-const stilbild = document.getElementById('stilbild'), stilName = document.getElementById('stilName');
-document.querySelectorAll('#stilWahl button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('#stilWahl button').forEach(x => { x.classList.toggle('an', x === b); x.setAttribute('aria-pressed', x === b); });
-  stilbild.dataset.stil = b.dataset.stil; stilName.textContent = b.textContent;
-}));
-const vergleich = document.getElementById('vergleich');
-const orig = an => { stilbild.classList.toggle('original', an); stilName.textContent = an ? 'Original' : document.querySelector('#stilWahl .an').textContent; };
-vergleich.addEventListener('pointerdown', () => orig(true));
-vergleich.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); orig(true); } });
-vergleich.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') orig(false); });
-vergleich.addEventListener('contextmenu', e => e.preventDefault());
-['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => vergleich.addEventListener(ev, () => orig(false)));
-document.querySelectorAll('.js-lazyvideo').forEach(v => new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { const s = v.querySelector('source'); if (s.dataset.src) { s.src = s.dataset.src; delete s.dataset.src; v.load(); } if (!ruhig) v.play().catch(() => {}); } else v.pause();
-}), { rootMargin: '200px' }).observe(v));
-
-/* Endlos-Animationen nur, wenn sichtbar */
-document.querySelectorAll('.kette, .eq').forEach(el => new IntersectionObserver(es => es.forEach(e => el.classList.toggle('pause', !e.isIntersecting))).observe(el));
-/* ---------- Equalizer ---------- */
-const eq = document.getElementById('eq'), HZ = ['31', '62', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
-// Werte wie in der App (tonweg.swift)
-const VOR = { flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], fps: [-4, -3, -2, -1, 0, 1, 3, 4, 2, 0], bass: [6, 5, 3, 1, 0, 0, 0, 0, 0, 0], voice: [-3, -2, -1, 0, 1, 2, 3, 2, 0, -1], night: [-3, -2, -1, 0, 0, 0, 1, 1, 0, 0], phones: [2, 2, 1, 0, 0, 0, -1, -2, -1, 0] };
-HZ.forEach((h, i) => { const b = document.createElement('div'); b.className = 'band'; b.innerHTML = `<div class="saeule" style="--i:${i}"></div><span class="hz">${h}</span>`; eq.appendChild(b); });
-const saeulen = eq.querySelectorAll('.saeule');
-document.querySelectorAll('#eqWahl button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('#eqWahl button').forEach(x => { x.classList.toggle('an', x === b); x.setAttribute('aria-pressed', x === b); });
-  VOR[b.dataset.eq].forEach((db, i) => saeulen[i].style.setProperty('--db', db));
-}));
-
-/* ---------- Aufnahme-Tasten ---------- */
-const recText = document.querySelector('#recStatus span:last-child'); let recT = null, recS = 0;
-const ansage = document.getElementById('ansage');
-function taste(k) {
-  const el = document.querySelector(`.taste[data-taste="${k}"]`); if (!el) return;
-  el.classList.add('druck'); setTimeout(() => el.classList.remove('druck'), 140);
-  ansage.textContent = { p: 'Screenshot saved', R: 'Last 30 seconds saved', r: recT ? 'Recording stopped' : 'Recording' }[k];
-  if (k === 'p') { el.classList.remove('blitzt'); void el.offsetWidth; el.classList.add('blitzt', 'aktiv'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('aktiv'), 1600); }
-  if (k === 'R') { el.classList.add('aktiv'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('aktiv'), 1800); }
-  if (k === 'r') {
-    if (recT) { clearInterval(recT); recT = null; el.classList.remove('aktiv'); }
-    else { recS = 0; el.classList.add('aktiv'); const z = () => recText.textContent = 'REC 00:' + String(recS).padStart(2, '0'); z(); recT = setInterval(() => { recS = (recS + 1) % 60; z(); }, 1000); }
+/* ---------- Frame generation: links Spiel-fps, rechts Bypass-fps ---------- */
+(() => {
+  const vid = document.getElementById('fgVid'), L = document.getElementById('fgL'), R = document.getElementById('fgR');
+  const lc = L.getContext('2d'), rc = R.getContext('2d'), lz = document.getElementById('fgLz'), rz = document.getElementById('fgRz'), demo = document.getElementById('fgDemo');
+  const QUELLE = { 30: 'bilder/fahrt-60.mp4', 60: 'bilder/strand-120.mp4' };
+  let basis = 30, letzterL = -1, sichtbar = false;
+  function setzeBasis(n) {
+    basis = n; lz.textContent = n; rz.textContent = n * 2; letzterL = -1;
+    const war = !vid.paused; vid.src = QUELLE[n]; if (war || sichtbar) vid.play().catch(() => {});
+    document.getElementById('fgHinweis').textContent = n === 60 ? 'You need a 120 Hz display, like ProMotion, to see 120 fps here.' : 'Smoother, not faster. For competitive games, use Lowest latency.';
   }
-}
-document.querySelectorAll('.taste').forEach(b => b.addEventListener('click', () => taste(b.dataset.taste)));
-let tastenSichtbar = false;
-new IntersectionObserver(es => es.forEach(e => tastenSichtbar = e.isIntersecting), { threshold: .3 }).observe(document.getElementById('tasten'));
-addEventListener('keydown', e => {
-  if (!tastenSichtbar || e.metaKey || e.ctrlKey || e.altKey || e.repeat || /input|textarea|select/i.test(e.target.tagName)) return;
-  if (e.code === 'KeyR') taste(e.shiftKey ? 'R' : 'r');
-  else if (e.code === 'KeyP') taste('p');
-});
+  document.querySelectorAll('[data-basis]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-basis]').forEach(x => { x.classList.toggle('an', x === b); x.setAttribute('aria-pressed', x === b); });
+    setzeBasis(+b.dataset.basis);
+  }));
+  new IntersectionObserver(es => es.forEach(e => { sichtbar = e.isIntersecting; if (sichtbar && !ruhig) { if (vid.preload === 'none') { vid.preload = 'auto'; } vid.play().catch(() => {}); } else vid.pause(); }), { threshold: .25 }).observe(demo);
+  let letzterVersuch = 0;
+  (function male(jetzt) {
+    if (sichtbar && vid.paused && !ruhig && jetzt - letzterVersuch > 1000) { letzterVersuch = jetzt; vid.play().catch(() => {}); }
+    if (sichtbar && vid.readyState >= 2) {
+      const t = vid.currentTime, schritt = Math.floor(t * basis);
+      if (schritt !== letzterL) { letzterL = schritt; lc.drawImage(vid, 0, 0, L.width, L.height); }   // nur jedes Spiel-Bild
+      rc.drawImage(vid, 0, 0, R.width, R.height);                                                       // jedes Bild
+    }
+    requestAnimationFrame(male);
+  })(0);
+})();
+/* ---------- Highlights: läuft von selbst, Reiter zeigen den Fortschritt ---------- */
+(() => {
+  const spur = document.getElementById('hlSpur'), karten = [...spur.children], reiter = [...document.querySelectorAll('#hlReiter button')], pauseKnopf = document.getElementById('hlPause');
+  const DAUER = 5000; let akt = 0, t0 = performance.now(), pausiert = false, sichtbar = false, gesperrtBis = 0;
+  function zeige(i, scrollen = true) {
+    akt = (i + karten.length) % karten.length; t0 = performance.now();
+    reiter.forEach((b, k) => { b.classList.toggle('an', k === akt); b.setAttribute('aria-selected', k === akt); b.querySelector('i').style.width = k < akt ? '100%' : '0'; });
+    karten.forEach((k, j) => k.classList.toggle('aktiv', j === akt));
+    if (scrollen) { gesperrtBis = performance.now() + 700; spur.scrollTo({ left: karten[akt].offsetLeft - spur.offsetLeft - parseFloat(getComputedStyle(spur).paddingLeft), behavior: ruhig ? 'auto' : 'smooth' }); }
+  }
+  reiter.forEach((b, i) => b.addEventListener('click', () => zeige(i)));
+  pauseKnopf.addEventListener('click', () => {
+    pausiert = !pausiert; pauseKnopf.setAttribute('aria-label', pausiert ? 'Play' : 'Pause');
+    pauseKnopf.innerHTML = pausiert ? '<svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>';
+    t0 = performance.now() - (parseFloat(reiter[akt].querySelector('i').style.width) || 0) / 100 * DAUER;
+  });
+  // Wischen von Hand: aktive Karte folgt
+  let wt; spur.addEventListener('scroll', () => { if (performance.now() < gesperrtBis) return; clearTimeout(wt); wt = setTimeout(() => {
+    const links = spur.scrollLeft; let best = 0; karten.forEach((k, i) => { if (Math.abs(k.offsetLeft - spur.offsetLeft - parseFloat(getComputedStyle(spur).paddingLeft) - links) < Math.abs(karten[best].offsetLeft - spur.offsetLeft - parseFloat(getComputedStyle(spur).paddingLeft) - links)) best = i; });
+    if (best !== akt) zeige(best, false);
+  }, 120); }, { passive: true });
+  new IntersectionObserver(es => es.forEach(e => sichtbar = e.isIntersecting), { threshold: .35 }).observe(spur);
+  (function lauf(t) {
+    if (sichtbar && !pausiert && !ruhig) { const u = (t - t0) / DAUER; reiter[akt].querySelector('i').style.width = Math.min(100, u * 100) + '%'; if (u >= 1) zeige(akt + 1); }
+    else if (!sichtbar || pausiert) t0 = t - (parseFloat(reiter[akt].querySelector('i').style.width) || 0) / 100 * DAUER;
+    requestAnimationFrame(lauf);
+  })(performance.now());
+  zeige(0, false);
+})();
 
+/* ---------- HDR: Flug durch die Buchstaben ---------- */
+(() => {
+  const sek = document.getElementById('hdrflug'), maske = document.getElementById('hdrMaske'), text = document.getElementById('hdrText'), bild = document.getElementById('hdrBild'), glow = document.getElementById('hdrGlow'), unten = document.getElementById('hdrUnten'), etikett = document.getElementById('hdrEtikett');
+  let ursprung = null;
+  function messe() {
+    try { const bb = text.getBBox(); // Mitte des Querbalkens vom H (Fenster ins Bild)
+      const vb = { x: bb.x + bb.width * 0.135, y: bb.y + bb.height * 0.56 };
+      const r = maske.getBoundingClientRect(), s = Math.max(r.width / 1600, r.height / 900), ox = (r.width - 1600 * s) / 2, oy = (r.height - 900 * s) / 2;
+      ursprung = { x: ox + vb.x * s, y: oy + vb.y * s };
+      maske.style.transformOrigin = ursprung.x + 'px ' + ursprung.y + 'px';
+    } catch (e) {}
+  }
+  function hdrFlug() {
+    const r = sek.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    if (!ursprung) messe();
+    const p = klemm(-r.top / (r.height - innerHeight));
+    const z = sanft(seg(p, 0.12, 0.62));
+    maske.style.transform = `scale(${1 + Math.pow(z, 2.2) * 60})`;
+    maske.style.opacity = 1 - seg(p, 0.55, 0.64);
+    const an = sanft(seg(p, 0.45, 0.75));
+    bild.style.filter = `brightness(${0.55 + 0.45 * an}) contrast(${0.85 + 0.2 * an}) saturate(${0.8 + 0.3 * an})`;
+    glow.style.opacity = an * (0.75 + 0.25 * Math.sin(performance.now() / 600));
+    unten.style.opacity = sanft(seg(p, 0.7, 0.82)); unten.style.transform = `translateY(${(1 - sanft(seg(p, 0.7, 0.82))) * 30}px)`;
+    etikett.style.opacity = sanft(seg(p, 0.62, 0.72));
+  }
+  addEventListener('resize', () => { ursprung = null; });
+  beimScrollen.push(hdrFlug);
+  // Leuchten atmet weiter, auch ohne Scrollen
+  (function atmen() { const r = sek.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) hdrFlug(); requestAnimationFrame(atmen); })();
+})();
+
+/* ---------- Zahlen zählen hoch ---------- */
+document.querySelectorAll('[data-zahl]').forEach(el => new IntersectionObserver((es, o) => es.forEach(e => {
+  if (!e.isIntersecting) return; o.disconnect();
+  const ziel = +el.dataset.zahl, von = +(el.dataset.von || 0), t0 = performance.now(), d = ruhig ? 1 : 1300;
+  (function s(t) { const u = klemm((t - t0) / d); el.textContent = Math.round(von + (ziel - von) * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(s); })(t0);
+}), { threshold: .6 }).observe(el));
 pAnz = klemm(-buehne.getBoundingClientRect().top / (buehne.offsetHeight - innerHeight));
-groesse(); hdrScroll();
+groesse(); beimScrollen.forEach(f => f());
 })();
 </script>
+<link rel="stylesheet" href="tour/tour.css">
+<script src="tour/tour.js" defer></script>
 </body>
 </html>
