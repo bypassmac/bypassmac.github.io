@@ -318,7 +318,7 @@ footer a:hover{color:var(--gruen)}
 #hdrflug .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
 #hdrflug .bildhdr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #hdrflug .glowhdr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;opacity:0}
-#hdrflug svg.maske{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+#hdrflug svg.maske{position:absolute;inset:0;width:100%;height:100%}
 #hdrflug .unten{position:absolute;left:0;right:0;bottom:0;padding:18vh 20px 9vh;text-align:center;opacity:0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 #hdrflug .unten b{display:block;font-size:clamp(30px,4.6vw,58px);font-weight:600;letter-spacing:-.035em}
 #hdrflug .unten span{display:block;color:#d0d0d0;margin-top:10px;font-size:clamp(16px,1.6vw,19px)}
@@ -838,10 +838,10 @@ addEventListener('scroll', () => {
   const sek = document.getElementById('hdrflug'), maske = document.getElementById('hdrMaske'), text = document.getElementById('hdrText'), bild = document.getElementById('hdrBild'), glow = document.getElementById('hdrGlow'), unten = document.getElementById('hdrUnten'), etikett = document.getElementById('hdrEtikett');
   let ursprung = null;
   function messe() {
-    try { const bb = text.getBBox(); // Mitte des Querbalkens vom H (Fenster ins Bild)
-      const vb = { x: bb.x + bb.width * 0.135, y: bb.y + bb.height * 0.56 };
-      const r = maske.getBoundingClientRect(), s = Math.max(r.width / 1600, r.height / 900), ox = (r.width - 1600 * s) / 2, oy = (r.height - 900 * s) / 2;
-      ursprung = { x: ox + vb.x * s, y: oy + vb.y * s };
+    try { const h = text.getExtentOfChar(0); // Mitte des Querbalkens vom H (Fenster ins Bild)
+      const vb = { x: h.x + h.width * 0.5, y: 560 - 360 * 0.355 };
+      const r = maske.getBoundingClientRect(), sk = Math.max(r.width / 1600, r.height / 900), ox = (r.width - 1600 * sk) / 2, oy = (r.height - 900 * sk) / 2;
+      ursprung = { x: ox + vb.x * sk, y: oy + vb.y * sk };
       maske.style.transformOrigin = ursprung.x + 'px ' + ursprung.y + 'px';
     } catch (e) {}
   }
@@ -854,7 +854,8 @@ addEventListener('scroll', () => {
     maske.style.opacity = 1 - seg(p, 0.55, 0.64);
     const an = sanft(seg(p, 0.45, 0.75));
     bild.style.filter = `brightness(${0.55 + 0.45 * an}) contrast(${0.85 + 0.2 * an}) saturate(${0.8 + 0.3 * an})`;
-    glow.style.opacity = an * (0.75 + 0.25 * Math.sin(performance.now() / 600));
+    glow.style.opacity = an * (0.45 + 0.15 * Math.sin(performance.now() / 700));
+    sek.querySelector('.klebt').style.opacity = 1 - sanft(seg(p, 0.9, 1));
     unten.style.opacity = sanft(seg(p, 0.7, 0.82)); unten.style.transform = `translateY(${(1 - sanft(seg(p, 0.7, 0.82))) * 30}px)`;
     etikett.style.opacity = sanft(seg(p, 0.62, 0.72));
   }
