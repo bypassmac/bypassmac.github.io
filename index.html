@@ -157,16 +157,25 @@ ul.liste li::before{content:"";flex:none;width:5px;height:5px;background:var(--g
 ul.liste li:hover{padding-left:6px;color:#fff}
 ul.liste li:hover::before{background:var(--gruen)}
 
-/* 03 HDR-Regler */
-.hdr{position:relative;height:340px;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize}
-.hdr .lage{position:absolute;inset:0}
-.hdr .glatt{background:linear-gradient(90deg,#0b0518 0%,#2a0b3d 14%,#6b1a4f 30%,#c2413a 48%,#f08a2e 64%,#ffd27a 80%,#fff6dc 100%)}
-.hdr .stufen{background:linear-gradient(90deg,#0b0518 0 7%,#1a0829 7% 14%,#2a0b3d 14% 21%,#4a1247 21% 28%,#6b1a4f 28% 35%,#97294a 35% 42%,#c2413a 42% 49%,#d9612f 49% 56%,#f08a2e 56% 63%,#f6ab4a 63% 70%,#ffd27a 70% 77%,#ffe4a8 77% 85%,#fff1cf 85% 92%,#fff6dc 92% 100%);clip-path:inset(0 calc(100% - var(--teil,50%)) 0 0)}
-.hdr .griff{position:absolute;top:0;bottom:0;left:var(--teil,50%);width:2px;background:var(--text);transform:translateX(-1px)}
-.hdr .griff::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--text);color:#000;font-family:var(--mono);font-size:13px;letter-spacing:.1em;transition:transform .2s}
-.hdr:active .griff::after{transform:translate(-50%,-50%) scale(1.12)}
-.hdr .marke-l,.hdr .marke-r{position:absolute;bottom:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.65);padding:6px 9px}
-.hdr .marke-l{left:14px}.hdr .marke-r{right:14px}
+/* 03 HDR-Vergleich: SDR links, HDR wischt beim Scrollen herein */
+.hdr{position:relative;aspect-ratio:16/9;user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:ew-resize;overflow:hidden;background:#000}
+.hdr .lage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hdr .hdrseite{clip-path:inset(0 0 0 var(--teil,50%));will-change:clip-path}
+.hdr .hdrseite img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hdr .glow{mix-blend-mode:screen;opacity:.9;animation:atmen 3.2s ease-in-out infinite}
+@keyframes atmen{0%,100%{opacity:.65}50%{opacity:1}}
+.hdr .licht{position:absolute;inset:0;background:radial-gradient(circle 220px at var(--mx,70%) var(--my,40%),rgba(190,220,255,.22),transparent 70%);mix-blend-mode:screen;pointer-events:none;transition:opacity .4s;opacity:0}
+.hdr:hover .licht{opacity:1}
+.hdr .griff{position:absolute;top:0;bottom:0;left:var(--teil,50%);width:2px;margin-left:-1px;background:var(--gruen);box-shadow:0 0 18px 2px rgba(137,245,42,.7)}
+.hdr .griff span{position:absolute;top:50%;left:50%;width:46px;height:46px;transform:translate(-50%,-50%);background:#000;border:1px solid var(--gruen);transition:transform .25s var(--kurve)}
+.hdr .griff span::before,.hdr .griff span::after{content:"";position:absolute;top:50%;width:0;height:0;border:6px solid transparent;margin-top:-6px}
+.hdr .griff span::before{left:8px;border-right-color:var(--gruen)}
+.hdr .griff span::after{right:8px;border-left-color:var(--gruen)}
+.hdr:hover .griff span,.hdr:active .griff span{transform:translate(-50%,-50%) scale(1.12) rotate(45deg)}
+.hdr:hover .griff span::before,.hdr:hover .griff span::after{opacity:0}
+.hdr .marke-l,.hdr .marke-r{position:absolute;top:16px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;transition:opacity .3s}
+.hdr .marke-l{left:16px;background:rgba(0,0,0,.6);color:#bbb}
+.hdr .marke-r{right:16px;background:var(--gruen);color:#000}
 
 /* 04 Latenz */
 .latenz{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;margin-top:56px}
@@ -303,15 +312,6 @@ footer a:hover{color:var(--gruen)}
         <h1>Bypass<span class="punkt"></span></h1>
         <p>Your console. Now on your Mac.</p>
       </div>
-      <div class="seite links" id="seiteL"><span class="mono">Frame generation</span><b><span class="zaehler" id="fpsZahl">60</span> fps</b><span class="leise">Doubled from 60. On your Mac.</span></div>
-      <div class="seite rechts" id="seiteR"><span class="mono">Capture card</span><b>4K · HDR</b><span class="leise">True 10-bit. Almost no delay.</span></div>
-      <div class="ende" id="ende">
-        <h2>Play it on your Mac<span class="punkt"></span></h2>
-        <div class="knoepfe">
-          <a class="knopf haupt js-download" href="https://github.com/bypassmac/bypass/releases/latest"><svg class="pfeil runter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a>
-          <a class="knopf neben" href="#film">Watch the film<svg class="pfeil rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </div>
       <div class="scrollhinweis" id="scrollhinweis"><span class="mono">Scroll</span><i></i></div>
     </div>
   </section>
@@ -380,17 +380,17 @@ footer a:hover{color:var(--gruen)}
     <div class="kopf">
       <span class="mono von-unten">03 · HDR</span>
       <h2 class="gross von-unten v1" style="margin-top:18px">Every shade of the sky<span class="punkt"></span></h2>
-      <p class="lead von-unten v2">True 10-bit HDR on the Direct path. Drag to compare.</p>
+      <p class="lead von-unten v2">Deep blacks. Bright lights. No banding in the sky. True 10-bit HDR on the Direct path. Scroll, or drag the line.</p>
     </div>
     <div class="feld zoom">
-      <div class="hdr" id="hdr" role="slider" aria-label="Compare 8-bit and 10-bit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-        <div class="lage glatt"></div>
-        <div class="lage stufen"></div>
-        <div class="griff"></div>
-        <span class="marke-l">8-bit SDR</span><span class="marke-r">10-bit HDR</span>
+      <div class="hdr" id="hdr" role="slider" aria-label="Compare SDR and HDR" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+        <img class="lage" src="bilder/hdr-sdr.jpg" alt="" draggable="false">
+        <div class="lage hdrseite"><img src="bilder/hdr-hdr.jpg" alt="" draggable="false"><img class="glow" src="bilder/hdr-glow.jpg" alt="" draggable="false"><span class="licht"></span></div>
+        <div class="griff"><span></span></div>
+        <span class="marke-l">SDR · 8-bit</span><span class="marke-r">HDR · 10-bit</span>
       </div>
     </div>
-    <p class="hinweis">Illustration. Banding is exaggerated so you can see it on any screen.</p>
+    <p class="hinweis">Illustration from a real game capture. The SDR side is processed to show what banding and grey blacks look like.</p>
   </section>
 
   <!-- 04 Latenz -->
@@ -596,10 +596,19 @@ function setzeVideo() {
   vid.style.width = '1600px'; vid.style.height = '1000px';
   vid.style.transform = homographie(1600, 1000, [P('ol'), P('or'), P('ul'), P('ur')]);
 }
-const titel = document.getElementById('titel'), seiteL = document.getElementById('seiteL'), seiteR = document.getElementById('seiteR'), ende = document.getElementById('ende'), hinweis = document.getElementById('scrollhinweis'), fpsZahl = document.getElementById('fpsZahl');
-function male(erzwingen) {
-  const r = buehne.getBoundingClientRect(), hoehe = r.height - innerHeight;
-  const p = klemm(-r.top / hoehe);
+const titel = document.getElementById('titel'), hinweis = document.getElementById('scrollhinweis');
+let pAnz = 0, laeuft = false;
+function bewege() {
+  const r = buehne.getBoundingClientRect(), ziel = klemm(-r.top / (r.height - innerHeight));
+  pAnz += (ziel - pAnz) * (ruhig ? 1 : 0.14);
+  if (Math.abs(ziel - pAnz) < 0.0005) pAnz = ziel;
+  male(false, pAnz);
+  if (pAnz !== ziel) requestAnimationFrame(bewege); else laeuft = false;
+}
+function anstossen() { if (!laeuft) { laeuft = true; requestAnimationFrame(bewege); } }
+function male(erzwingen, pVor) {
+  const r = buehne.getBoundingClientRect();
+  const p = pVor !== undefined ? pVor : pAnz;
   if (!erzwingen && Math.abs(p - letzterP) < 0.0003) { if ((r.bottom <= 0 || r.top >= innerHeight) && !vid.paused) vid.pause(); return; }
   letzterP = p;
   const f = Math.round(seg(p, 0.03, 0.7) * (N - 1));
@@ -621,17 +630,12 @@ function male(erzwingen) {
   const v = seg(p, 0.7, 0.74);
   if (v > 0 && sichtbar) { setzeVideo(); if (vid.paused && !ruhig) vid.play().catch(() => {}); } else if (!vid.paused) vid.pause();
   vid.style.opacity = (vid.readyState >= 2 || vid.poster) ? v : 0;
-  const l = sanft(seg(p, 0.74, 0.82)), rr = sanft(seg(p, 0.78, 0.86)), weg = seg(p, 0.89, 0.94);
-  seiteL.style.opacity = l * (1 - weg); seiteL.style.transform = `translateX(${(1 - l) * -120}px)`;
-  seiteR.style.opacity = rr * (1 - weg); seiteR.style.transform = `translateX(${(1 - rr) * 120}px)`;
-  fpsZahl.textContent = Math.round(60 + 60 * sanft(seg(p, 0.74, 0.86)));
-  const e = sanft(seg(p, 0.9, 0.97)); ende.style.opacity = e; ende.style.transform = `translateY(${(1 - e) * 40}px)`; ende.style.pointerEvents = e > 0.5 ? 'auto' : 'none'; ende.inert = e <= 0.5;
 }
 addEventListener('resize', groesse);
 let wartet = false;
 addEventListener('scroll', () => {
   const y = scrollY; if (Math.abs(y - letzteY) > 8) { kopf.classList.toggle('weg', y > letzteY && y > 200); letzteY = y; }
-  if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; male(); fgMale(); }); }
+  anstossen(); if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; fgMale(); hdrScroll(); }); }
 }, { passive: true });
 
 /* ---------- Frame generation ---------- */
@@ -658,22 +662,24 @@ document.querySelectorAll('[data-basis]').forEach(b => b.addEventListener('click
   basis = +b.dataset.basis; fgSetze(fg.classList.contains('fg-an'));
 }));
 
-/* ---------- HDR-Regler ---------- */
-const hdr = document.getElementById('hdr'); let ziehen = false, gezogen = false;
-function hdrSetze(x) { const p = klemm(x) * 100; hdr.style.setProperty('--teil', p + '%'); hdr.setAttribute('aria-valuenow', Math.round(p)); hdr.setAttribute('aria-valuetext', Math.round(p) + ' % shown in 8-bit'); }
+/* ---------- HDR: Scroll wischt HDR herein, Ziehen übernimmt ---------- */
+const hdr = document.getElementById('hdr'); let ziehen = false, gezogen = false, startX = 0, startY = 0, touch = false;
+function hdrSetze(x) { const p = klemm(x) * 100; hdr.style.setProperty('--teil', p + '%'); hdr.setAttribute('aria-valuenow', Math.round(100 - p)); hdr.setAttribute('aria-valuetext', Math.round(100 - p) + ' % HDR'); }
+function hdrScroll() {
+  if (gezogen) return;
+  const r = hdr.getBoundingClientRect(), u = klemm((innerHeight - r.top) / (innerHeight + r.height * 0.6));
+  hdrSetze(0.92 - 0.84 * sanft(seg(u, 0.25, 0.85)));
+}
 const hdrPos = e => { const r = hdr.getBoundingClientRect(); hdrSetze((e.clientX - r.left) / r.width); };
-let startX = 0, startY = 0, touch = false;
-hdr.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; startX = e.clientX; startY = e.clientY; ziehen = true; if (!touch) { gezogen = true; hdr.setPointerCapture(e.pointerId); hdrPos(e); } });
 hdr.addEventListener('pointermove', e => {
+  const r = hdr.getBoundingClientRect(); hdr.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hdr.style.setProperty('--my', (e.clientY - r.top) + 'px');
   if (!ziehen) return;
   if (touch && !gezogen) { if (Math.abs(e.clientX - startX) > 6 && Math.abs(e.clientX - startX) > Math.abs(e.clientY - startY)) { gezogen = true; hdr.setPointerCapture(e.pointerId); } else return; }
   hdrPos(e);
 });
+hdr.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; startX = e.clientX; startY = e.clientY; ziehen = true; if (!touch) { gezogen = true; hdr.setPointerCapture(e.pointerId); hdrPos(e); } });
 ['pointerup', 'pointercancel'].forEach(ev => hdr.addEventListener(ev, () => ziehen = false));
-hdr.addEventListener('keydown', e => { const v = +hdr.getAttribute('aria-valuenow'), z = { ArrowLeft: v - 5, ArrowDown: v - 5, ArrowRight: v + 5, ArrowUp: v + 5, Home: 0, End: 100 }[e.key]; if (z !== undefined) { gezogen = true; hdrSetze(z / 100); e.preventDefault(); } });
-new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); if (ruhig) return;
-  const t0 = performance.now(); (function s(t) { if (gezogen) return; const u = klemm((t - t0) / 1800); hdrSetze(0.5 + Math.sin(u * Math.PI * 2) * 0.28 * (1 - u)); if (u < 1) requestAnimationFrame(s); })(t0);
-}), { threshold: .5 }).observe(hdr);
+hdr.addEventListener('keydown', e => { const v = parseFloat(hdr.style.getPropertyValue('--teil')) || 50, z = { ArrowLeft: v - 5, ArrowDown: v - 5, ArrowRight: v + 5, ArrowUp: v + 5, Home: 0, End: 100 }[e.key]; if (z !== undefined) { gezogen = true; hdrSetze(z / 100); e.preventDefault(); } });
 
 /* ---------- Latenz zählt runter ---------- */
 const msZahl = document.getElementById('msZahl'), strecke = document.querySelectorAll('#strecke div');
@@ -736,7 +742,8 @@ addEventListener('keydown', e => {
   else if (e.code === 'KeyP') taste('p');
 });
 
-groesse();
+pAnz = klemm(-buehne.getBoundingClientRect().top / (buehne.offsetHeight - innerHeight));
+groesse(); hdrScroll();
 })();
 </script>
 </body>
