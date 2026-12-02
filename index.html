@@ -313,24 +313,25 @@ footer a:hover{color:var(--gruen)}
 .hl-pause:hover{background:#141414}
 .hl-pause svg{width:14px;height:14px}
 
-/* ===== HDR-Sucher ===== */
-#hdrflug{height:280vh;position:relative}
-#hdrflug .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000;cursor:crosshair;touch-action:pan-y}
-#hdrflug .lagebild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none}
-#hdrflug .hdrlage{position:absolute;inset:0;clip-path:inset(40% 40% 40% 40%)}
-#hdrflug .glowhdr{mix-blend-mode:screen;opacity:.5}
-.sucher{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
-.sucher i{position:absolute;width:26px;height:26px;border:2px solid var(--gruen);filter:drop-shadow(0 0 6px rgba(137,245,42,.7))}
-.sucher i:nth-child(1){left:-2px;top:-2px;border-right:0;border-bottom:0}
-.sucher i:nth-child(2){right:-2px;top:-2px;border-left:0;border-bottom:0}
-.sucher i:nth-child(3){left:-2px;bottom:-2px;border-right:0;border-top:0}
-.sucher i:nth-child(4){right:-2px;bottom:-2px;border-left:0;border-top:0}
-.sucher-etikett{position:absolute;left:0;top:-30px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;background:var(--gruen);color:#000;padding:5px 8px;white-space:nowrap}
-.sucher-sdr{display:none}
-.sucher.etikett-innen .sucher-etikett{top:10px;left:10px}
-.hdr-kopf{position:absolute;left:max(24px,calc((100vw - 1072px)/2));top:84px;max-width:520px;pointer-events:none}
+/* ===== HDR: TV gegen MacBook ===== */
+#hdrflug{height:300vh;position:relative}
+#hdrflug .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.hdr-kopf{position:absolute;left:0;right:0;top:12vh;text-align:center;pointer-events:none}
 .hdr-kopf b{display:block;font-size:clamp(34px,5vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:12px}
-.hdr-tipp{display:block;margin-top:12px;font-size:15px}
+.geraet{position:absolute;left:50%;top:56%;will-change:transform}
+.geraet img{user-select:none;-webkit-user-select:none}
+.tv{width:var(--gb);aspect-ratio:16/9.6}
+.tv-schirm{position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;border:max(6px,.9vw) solid #0c0c0c;outline:1px solid #2a2a2a;background:#000;overflow:hidden}
+.tv-schirm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.tv-aus{position:absolute;left:50%;top:50%;width:0;height:2px;background:#fff;transform:translate(-50%,-50%);opacity:0}
+.tv-fuss{position:absolute;left:50%;bottom:-2%;width:24%;height:5%;transform:translateX(-50%);background:linear-gradient(#1a1a1a,#0c0c0c);border:1px solid #2a2a2a}
+.mb{width:var(--gb);aspect-ratio:1400/813}
+.mb-schirm{position:absolute;left:10.643%;top:1.968%;width:78.714%;height:86.593%;overflow:hidden;background:#000}
+.mb-schirm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mb-glow{mix-blend-mode:screen;opacity:0}
+.mb-rahmen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.geraet-etikett{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);white-space:nowrap;color:#8a8a8a}
+.geraet-etikett.gruen{color:var(--gruen)}
 #hdrflug .unten{position:absolute;left:0;right:0;bottom:0;padding:18vh 20px 9vh;text-align:center;opacity:0;background:linear-gradient(transparent,rgba(0,0,0,.75));pointer-events:none}
 #hdrflug .unten b{display:block;font-size:clamp(30px,4.6vw,58px);font-weight:600;letter-spacing:-.035em}
 #hdrflug .unten span{display:block;color:#d0d0d0;margin-top:10px;font-size:clamp(16px,1.6vw,19px)}
@@ -493,13 +494,20 @@ footer a:hover{color:var(--gruen)}
     </div>
   </section>
 
-  <!-- HDR: Sucher -->
-  <section id="hdrflug" aria-label="HDR">
+  <!-- HDR: TV gegen MacBook -->
+  <section id="hdrflug" aria-label="HDR: TV versus Mac">
     <div class="klebt" id="hdrBuehne">
-      <img class="lagebild" src="bilder/hdr-sdr.jpg" alt="Night scene in SDR" loading="lazy" draggable="false">
-      <div class="hdrlage" id="hdrLage"><img class="lagebild" src="bilder/hdr-hdr.jpg" alt="Night scene in HDR" loading="lazy" draggable="false"><img class="lagebild glowhdr" id="hdrGlow" src="bilder/hdr-glow.jpg" alt="" loading="lazy" draggable="false"></div>
-      <div class="sucher" id="hdrSucher" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sucher-etikett">HDR · 10-bit</span><span class="sucher-sdr">SDR</span></div>
-      <div class="hdr-kopf" id="hdrKopf"><span class="mono">HDR</span><b>See what SDR hides<span class="punkt"></span></b><span class="leise hdr-tipp">Move the frame. Or just scroll.</span></div>
+      <div class="hdr-kopf" id="hdrKopf"><span class="mono">HDR</span><b>Your TV, or your Mac<span class="punkt"></span></b></div>
+      <div class="geraet tv" id="hdrTv">
+        <div class="tv-schirm"><img src="bilder/hdr-sdr.jpg" alt="Night scene on a TV in SDR" loading="lazy" draggable="false"><span class="tv-aus" id="tvAus"></span></div>
+        <div class="tv-fuss"></div>
+        <span class="geraet-etikett mono">TV · SDR</span>
+      </div>
+      <div class="geraet mb" id="hdrMac">
+        <div class="mb-schirm"><img src="bilder/hdr-hdr.jpg" alt="Night scene on a Mac in HDR" loading="lazy" draggable="false"><img class="mb-glow" id="hdrGlow" src="bilder/hdr-glow.jpg" alt="" loading="lazy" draggable="false"></div>
+        <img class="mb-rahmen" src="bilder/macbook.png" alt="" draggable="false">
+        <span class="geraet-etikett mono gruen" id="macEtikett">Mac · Bypass · HDR</span>
+      </div>
       <div class="unten" id="hdrUnten"><b>Every light. Every shadow<span class="punkt"></span></b><span>True 10-bit HDR on the Direct path.</span></div>
     </div>
   </section>
@@ -842,50 +850,43 @@ addEventListener('scroll', () => {
   zeige(0, false);
 })();
 
-/* ---------- HDR-Sucher: zeigt HDR im Rahmen, fährt beim Scrollen, folgt der Maus ---------- */
+/* ---------- HDR: TV gegen MacBook ---------- */
 (() => {
-  const sek = document.getElementById('hdrflug'), buehne = document.getElementById('hdrBuehne'), lage = document.getElementById('hdrLage'), sucher = document.getElementById('hdrSucher'), glow = document.getElementById('hdrGlow'), kopf = document.getElementById('hdrKopf'), unten = document.getElementById('hdrUnten');
-  // Pfad über die Szene (relativ zum Bild): Wolken → Mond → Figur → Haus mit Lichtern
-  const PFAD = [[0.3, 0.3], [0.1, 0.72], [0.44, 0.47], [0.8, 0.66]];
-  let maus = null, mausDrin = false, akt = null, letzteZeit = 0;
-  function bildPunkt(u, v) { // Bildkoordinaten → Bildschirm (object-fit: cover)
-    const W = buehne.clientWidth, H = buehne.clientHeight, s = Math.max(W / 2880, H / 1620), ox = (W - 2880 * s) / 2, oy = (H - 1620 * s) / 2;
-    return [ox + u * 2880 * s, oy + v * 1620 * s];
-  }
-  function pfad(t) { const n = PFAD.length - 1, i = Math.min(n - 1, Math.floor(t * n)), f = sanft(t * n - i); const a = bildPunkt(...PFAD[i]), b = bildPunkt(...PFAD[i + 1]); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
-  function setze(x, y, w, h) {
-    const W = buehne.clientWidth, H = buehne.clientHeight;
-    const l = Math.max(0, x - w / 2), o = Math.max(0, y - h / 2), r = Math.max(0, W - (x + w / 2)), u = Math.max(0, H - (y + h / 2));
-    lage.style.clipPath = `inset(${o}px ${r}px ${u}px ${l}px)`;
-    sucher.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px)`; sucher.style.width = w + 'px'; sucher.style.height = h + 'px';
-    sucher.classList.toggle('etikett-innen', y - h / 2 < 90);
-  }
-  function hdrSucher() {
+  const sek = document.getElementById('hdrflug'), buehne = document.getElementById('hdrBuehne'), tv = document.getElementById('hdrTv'), mac = document.getElementById('hdrMac'), tvBild = tv.querySelector('.tv-schirm img'), tvAus = document.getElementById('tvAus'), glow = document.getElementById('hdrGlow'), kopf = document.getElementById('hdrKopf'), unten = document.getElementById('hdrUnten'), macEt = document.getElementById('macEtikett'), tvEt = tv.querySelector('.geraet-etikett');
+  function hdrTv() {
     const r = sek.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = klemm(-r.top / (r.height - innerHeight)), W = buehne.clientWidth, H = buehne.clientHeight;
-    // wächst mit jedem Scrollschritt: klein → ganzes Bild
-    const wachs = seg(p, 0.04, 0.86), auf = wachs, mitte = Math.pow(wachs, 1.6);
-    const basis = Math.min(W, H) * 0.22;
-    let [x, y] = pfad(seg(p, 0.04, 0.62));
-    if (mausDrin && maus && wachs < 0.55) [x, y] = maus;
-    const mw = basis * 0.7 + 12, mh = basis * 0.5 + 40;
-    x = klemm(x, Math.min(mw, W / 2), Math.max(W - mw, W / 2)); y = klemm(y, Math.min(mh, H / 2), Math.max(H - mh, H / 2));
-    const jetzt = performance.now(), dt = Math.min(0.1, (jetzt - (letzteZeit || jetzt)) / 1000); letzteZeit = jetzt;
-    const k = ruhig ? 1 : 1 - Math.exp(-dt * 14);
-    akt = akt ? [akt[0] + (x - akt[0]) * k, akt[1] + (y - akt[1]) * k] : [x, y];
-    const w = basis * 1.4 + (W * 1.2 - basis * 1.4) * auf, h = basis + (H * 1.2 - basis) * auf;
-    const cx = akt[0] + (W / 2 - akt[0]) * mitte, cy = akt[1] + (H / 2 - akt[1]) * mitte;
-    setze(cx, cy, w, h);
-    sucher.style.opacity = 1 - seg(p, 0.78, 0.86);
-    kopf.style.opacity = 1 - seg(p, 0.6, 0.7);
-    glow.style.opacity = 0.4 + 0.15 * Math.sin(performance.now() / 700);
-    unten.style.opacity = sanft(seg(p, 0.84, 0.92)); unten.style.transform = `translateY(${(1 - sanft(seg(p, 0.84, 0.92))) * 30}px)`;
-    buehne.style.opacity = 1 - sanft(seg(p, 0.95, 1));
+    const p = klemm(-r.top / (r.height - innerHeight)), W = buehne.clientWidth, H = buehne.clientHeight, hoch = W < H * 0.9;
+    const gb = hoch ? W * 0.78 : Math.min(W * 0.38, H * 0.62 * 1.72);
+    buehne.style.setProperty('--gb', gb + 'px');
+    // 1) Auftritt von links und rechts
+    const rein = sanft(seg(p, 0, 0.18));
+    const abst = hoch ? H * 0.22 : W * 0.23;
+    const tvX = hoch ? 0 : -abst, tvY = hoch ? -abst : 0, mX = hoch ? 0 : abst, mY = hoch ? abst * 0.95 : 0;
+    // 2) TV geht aus (Bild zur Linie, dann zum Punkt), Mac leuchtet auf
+    const aus1 = sanft(seg(p, 0.28, 0.36)), aus2 = sanft(seg(p, 0.36, 0.42));
+    tvBild.style.transform = `scale(${1 - aus2 * 0.98}, ${Math.max(0.004, 1 - aus1 * 0.996)})`;
+    tvBild.style.filter = `brightness(${1 + aus1 * 2})`;
+    tvBild.style.opacity = 1 - seg(p, 0.41, 0.44);
+    tvAus.style.opacity = seg(p, 0.34, 0.37) * (1 - seg(p, 0.42, 0.46)); tvAus.style.width = (1 - aus2) * 60 + '%';
+    const leucht = sanft(seg(p, 0.3, 0.48));
+    glow.style.opacity = leucht * (0.45 + 0.12 * Math.sin(performance.now() / 700));
+    // 3) TV geht weg, Mac in die Mitte, Zoom ins Display
+    const weg = sanft(seg(p, 0.46, 0.58)), zoom = sanft(seg(p, 0.56, 0.86));
+    const s = 1 + zoom * ((W * 1.04) / (gb * 0.78714) - 1);   // Schirmbreite füllt den Bildschirm
+    const schirmY = (0.45261 - 0.5) * gb * 813 / 1400;          // Schirmmitte relativ zur Gerätemitte
+    const tx = tvX - (1 - rein) * W * 0.6 - weg * W * 0.35, ty = tvY - (hoch ? weg * H * 0.4 : 0);
+    tv.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${1 - weg * 0.15})`;
+    tv.style.opacity = rein * (1 - weg);
+    const mx = mX * (1 - weg) + (1 - rein) * W * 0.6, my = mY * (1 - weg) - schirmY * s * zoom;
+    mac.style.transform = `translate(calc(-50% + ${mx}px), calc(-50% + ${my}px)) scale(${s})`;
+    mac.style.opacity = rein;
+    tvEt.style.opacity = 1 - seg(p, 0.4, 0.46); macEt.style.opacity = 1 - seg(p, 0.5, 0.58);
+    kopf.style.opacity = rein * (1 - seg(p, 0.5, 0.58));
+    unten.style.opacity = sanft(seg(p, 0.86, 0.93)); unten.style.transform = `translateY(${(1 - sanft(seg(p, 0.86, 0.93))) * 30}px)`;
+    buehne.style.opacity = 1 - sanft(seg(p, 0.96, 1));
   }
-  buehne.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = buehne.getBoundingClientRect(); maus = [e.clientX - b.left, e.clientY - b.top]; mausDrin = true; });
-  buehne.addEventListener('pointerleave', () => { mausDrin = false; });
-  beimScrollen.push(hdrSucher);
-  (function lauf() { const r = sek.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) hdrSucher(); requestAnimationFrame(lauf); })();
+  beimScrollen.push(hdrTv);
+  (function lauf() { const r = sek.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) hdrTv(); requestAnimationFrame(lauf); })();
 })();
 
 /* ---------- Zahlen zählen hoch ---------- */
