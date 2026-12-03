@@ -939,7 +939,7 @@ groesse(); beimScrollen.forEach(f => f());
         const rand = Math.min(ix, iy, SP - 1 - ix, ZE - 1 - iy); // 0 = äußerste Reihe
         const z = h(x, y, 7);
         let an = false;
-        if (innen) an = rand === 0 ? z > 0.2 : rand === 1 ? z > 0.03 : true;
+        if (innen) an = rand === 0 ? z > 0.2 : rand === 1 ? z > 0.05 : z > 0.08;
         else an = Math.max(-ix - 1, -iy - 1, ix - SP, iy - ZE) === 0 && z > 0.95;
         const ecke = innen && (Math.min(ix, SP - 1 - ix) + Math.min(iy, ZE - 1 - iy)) < 1;
         if (ecke) an = false;
