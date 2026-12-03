@@ -81,8 +81,6 @@ nav a.l:hover::after{transform:scaleX(1)}
 .titel h1{font-size:clamp(56px,min(11vw,17vh),180px);font-weight:600;letter-spacing:-.055em;line-height:.9}
 .titel p{font-size:clamp(18px,min(2vw,3.2vh),27px);color:var(--leise);margin-top:clamp(18px,3.2vh,34px)}
 .titel .mono{display:block;margin-bottom:20px}
-.scrollhinweis{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
-.scrollhinweis i{display:block;width:1px;height:36px;background:linear-gradient(var(--text),transparent);animation:faden 1.8s ease-in-out infinite}
 @keyframes faden{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .seite{position:absolute;pointer-events:none;will-change:transform,opacity;opacity:0}
 .seite.links{left:4vw;top:20vh}
@@ -428,7 +426,6 @@ footer a:hover{color:var(--gruen)}
         <h1>Bypass<span class="punkt"></span></h1>
         <p>Your console. Now on your Mac.</p>
       </div>
-      <div class="scrollhinweis" id="scrollhinweis"><span class="mono">Scroll</span><i></i></div>
     </div>
   </section>
 
@@ -780,7 +777,7 @@ function setzeVideo() {
   vid.style.width = '1600px'; vid.style.height = '1000px';
   vid.style.transform = homographie(1600, 1000, [P('ol'), P('or'), P('ul'), P('ur')]);
 }
-const titel = document.getElementById('titel'), hinweis = document.getElementById('scrollhinweis');
+const titel = document.getElementById('titel');
 let pAnz = 0, laeuft = false;
 function bewege() {
   const r = buehne.getBoundingClientRect(), ziel = klemm(-r.top / (r.height - innerHeight));
@@ -812,7 +809,6 @@ function male(erzwingen, pVor) {
     // Bildränder weich ins Schwarz (sonst harte Kante am Bodenschein)
     for (const [a, b] of [[y1, y1 - rand], [y0, y0 + rand]]) { const g = cx.createLinearGradient(0, a, 0, b); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(0, Math.min(a, b) - 1, W, rand + 2); }
   }
-  hinweis.style.opacity = 1 - seg(p, 0, 0.04);
   if (p > 0.45 && !vid.dataset.geladen) { vid.dataset.geladen = 1; vid.preload = 'auto'; vid.load(); }
   const sichtbar = r.bottom > 0 && r.top < innerHeight;
   const v = seg(p, 0.8, 0.84);
