@@ -313,23 +313,20 @@ footer a:hover{color:var(--gruen)}
 .hl-pause:hover{background:#141414}
 .hl-pause svg{width:14px;height:14px}
 
-/* ===== Geräte (Produktbilder) ===== */
-.geraete-buehne{position:relative;height:clamp(280px,36vw,470px);margin-top:56px;display:flex;align-items:flex-end;justify-content:center;gap:3%;border-bottom:1px solid var(--linie);padding-bottom:26px}
-.ger{position:relative;flex:1 1 0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:4%;cursor:pointer;opacity:.35;filter:grayscale(.7) brightness(.7);transition:flex-grow .8s var(--kurve),opacity .5s,filter .5s}
-.ger:hover{opacity:.75;filter:grayscale(.3) brightness(.9)}
-.ger.an{flex-grow:3;opacity:1;filter:none}
-.ger .g-bild{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:bottom}
-.ger.paar .g-disp{max-width:76%}
-.ger.paar .g-box{max-width:22%;margin-bottom:0}
-.ger.paar .g-box.studio{max-width:20%}
-.ger-leiste{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
-.ger-text{font-size:clamp(17px,1.8vw,21px);color:#d0d0d0;max-width:560px;min-height:2.6em;line-height:1.35}
-.ger-text b{color:#fff}
-@media (max-width:760px){
-  .geraete-buehne{height:auto;flex-wrap:wrap;row-gap:26px}
-  .ger{flex:0 0 44%;height:120px}
-  .ger.an{flex:0 0 100%;height:260px;order:-1}
-}
+/* ===== Geräte (Gruppe wie bei Apple) ===== */
+.geraete-buehne{position:relative;margin-top:56px;aspect-ratio:16/7.2;overflow:hidden}
+.geraete-buehne .g{position:absolute;bottom:0;height:auto;transition:transform .6s var(--kurve),filter .4s}
+.g-disp{left:50%;width:48%;transform:translateX(-50%);z-index:1}
+.g-air{left:7%;width:31%;z-index:3}
+.g-pro{right:7%;width:31%;z-index:3}
+.g-mini{left:32.5%;width:8.5%;z-index:4}
+.g-studio{left:57.5%;width:12%;z-index:4}
+.geraete-buehne .g:hover{filter:brightness(1.12)}
+.g-air:hover,.g-pro:hover,.g-mini:hover,.g-studio:hover{transform:translateY(-6px)}
+.g-disp:hover{transform:translateX(-50%) translateY(-6px)}
+.g-name{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--gruen);color:#000;padding:6px 10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
+.ger-text{font-size:clamp(17px,1.8vw,21px);color:#d0d0d0;margin-top:26px;text-align:center}
+@media (max-width:760px){.geraete-buehne{aspect-ratio:16/9}}
 
 
 /* ===== Neu: Zahlen ===== */
@@ -495,20 +492,17 @@ footer a:hover{color:var(--gruen)}
     <div class="kopf">
       <span class="mono von-unten">Every Mac</span>
       <h2 class="gross von-unten v1" style="margin-top:18px">Plays on your Mac<span class="punkt"></span></h2>
-      <p class="lead von-unten v2">Any Mac with Apple silicon. Pick yours.</p>
+      <p class="lead von-unten v2">From MacBook Air to Mac Studio.</p>
     </div>
     <div class="geraete-buehne zoom" id="gerBuehne">
-      <div class="ger" data-g="air"><img class="g-bild" src="bilder/geraete/air.png" alt="MacBook Air with Fortnite" loading="lazy"></div>
-      <div class="ger" data-g="pro"><img class="g-bild" src="bilder/geraete/pro.png" alt="MacBook Pro with Fortnite" loading="lazy"></div>
-      <div class="ger paar" data-g="mini"><img class="g-bild g-disp" src="bilder/geraete/display-nacht.png" alt="Studio Display with a night scene" loading="lazy"><img class="g-bild g-box" src="bilder/geraete/mini.png" alt="Mac mini" loading="lazy"></div>
-      <div class="ger paar" data-g="studio"><img class="g-bild g-disp" src="bilder/geraete/display-stadt.png" alt="Studio Display with a city at night" loading="lazy"><img class="g-bild g-box studio" src="bilder/geraete/studio.png" alt="Mac Studio" loading="lazy"></div>
+      <img class="g g-disp" src="bilder/geraete/display-nacht.png" alt="Studio Display" data-name="Studio Display" loading="lazy">
+      <img class="g g-air" src="bilder/geraete/air.png" alt="MacBook Air" data-name="MacBook Air" loading="lazy">
+      <img class="g g-pro" src="bilder/geraete/pro.png" alt="MacBook Pro" data-name="MacBook Pro" loading="lazy">
+      <img class="g g-mini" src="bilder/geraete/mini.png" alt="Mac mini" data-name="Mac mini" loading="lazy">
+      <img class="g g-studio" src="bilder/geraete/studio.png" alt="Mac Studio" data-name="Mac Studio" loading="lazy">
+      <span class="g-name" id="gName"></span>
     </div>
-    <div class="ger-leiste">
-      <div class="wahl" role="tablist" aria-label="Mac" id="gerWahl">
-        <button role="tab" class="an" data-g="air" aria-selected="true">MacBook Air</button><button role="tab" data-g="pro" aria-selected="false">MacBook Pro</button><button role="tab" data-g="mini" aria-selected="false">Mac mini</button><button role="tab" data-g="studio" aria-selected="false">Mac Studio</button>
-      </div>
-      <p class="ger-text" id="gerText" aria-live="polite"></p>
-    </div>
+    <p class="ger-text">MacBook Air, MacBook Pro, Mac mini, Mac Studio. <span class="leise">Any Mac with Apple silicon.</span></p>
   </section>
 
   <!-- Zahlen -->
@@ -849,23 +843,13 @@ addEventListener('scroll', () => {
   zeige(0, false);
 })();
 
-/* ---------- Geräte: Auswahl ---------- */
+/* ---------- Geräte: Name beim Drüberfahren ---------- */
 (() => {
-  const TEXT = {
-    air: '<b>MacBook Air.</b> Play anywhere at home. Remote Play over your network, or a capture card over USB.',
-    pro: '<b>MacBook Pro.</b> ProMotion and Metal VRR for smooth frame pacing, up to 120 Hz.',
-    mini: '<b>Mac mini.</b> Plug in any display. Bypass looks at your Mac and suggests the right settings.',
-    studio: '<b>Mac Studio.</b> Room for 4K HDR and MetalFX upscaling to 8K.'
-  };
-  const geraete = [...document.querySelectorAll('#gerBuehne .ger')], knoepfe = [...document.querySelectorAll('#gerWahl button')], text = document.getElementById('gerText');
-  let akt = 'air', hand = false, t;
-  function zeige(g) { akt = g; geraete.forEach(e => e.classList.toggle('an', e.dataset.g === g)); knoepfe.forEach(b => { b.classList.toggle('an', b.dataset.g === g); b.setAttribute('aria-selected', b.dataset.g === g); }); text.innerHTML = TEXT[g]; }
-  knoepfe.forEach(b => b.addEventListener('click', () => { hand = true; zeige(b.dataset.g); }));
-  geraete.forEach(e => e.addEventListener('click', () => { hand = true; zeige(e.dataset.g); }));
-  // läuft von selbst durch, bis jemand klickt
-  const reihe = knoepfe.map(b => b.dataset.g);
-  new IntersectionObserver(es => es.forEach(e => { clearInterval(t); if (e.isIntersecting && !ruhig) t = setInterval(() => { if (!hand) zeige(reihe[(reihe.indexOf(akt) + 1) % reihe.length]); }, 3200); }), { threshold: .4 }).observe(document.getElementById('gerBuehne'));
-  zeige('air');
+  const b = document.getElementById('gerBuehne'), n = document.getElementById('gName');
+  b.querySelectorAll('.g').forEach(g => {
+    g.addEventListener('pointerenter', () => { n.textContent = g.dataset.name; const r = g.getBoundingClientRect(), br = b.getBoundingClientRect(); n.style.left = (r.left - br.left + r.width / 2) + 'px'; n.style.top = Math.max(0, r.top - br.top - 34) + 'px'; n.style.opacity = 1; });
+    g.addEventListener('pointerleave', () => n.style.opacity = 0);
+  });
 })();
 
 /* ---------- Zahlen zählen hoch ---------- */
