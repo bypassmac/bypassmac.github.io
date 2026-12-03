@@ -929,7 +929,7 @@ const titel = document.getElementById('titel');
 // ganz nach oben zurück lässt sie rückwärts laufen
 const DAUER = 2.6;                                   // Sekunden für den ganzen Ablauf (auf)
 let pAnz = 0, tAnz = 0, laeuft = false, tLetzt = 0, offenBleibt = false;
-const weich = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const weich = u => 1 - Math.pow(1 - u, 2.4);          // startet sofort mit Schwung, läuft weich aus
 function bewege(jetzt) {
   const r = buehne.getBoundingClientRect(), s = klemm(-r.top / Math.max(1, r.height - innerHeight));
   if (s > 0.004 || scrollY > 24) offenBleibt = true;          // einmal aufgeklappt → bleibt offen
@@ -946,7 +946,7 @@ function male(erzwingen, pVor) {
   const p = pVor !== undefined ? pVor : pAnz;
   if (!erzwingen && Math.abs(p - letzterP) < 0.0003) { if ((r.bottom <= 0 || r.top >= innerHeight) && !vid.paused) vid.pause(); return; }
   letzterP = p;
-  const f = Math.round(seg(p, 0.03, 0.8) * (N - 1));
+  const f = Math.round(seg(p, 0, 0.8) * (N - 1));
   aktBild = f;
   let i = f; while (i > 0 && !(bilder[i] && bilder[i].bereit)) i--;
   const im = bilder[i];
