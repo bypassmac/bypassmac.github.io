@@ -73,9 +73,9 @@ nav a.l:hover::after{transform:scaleX(1)}
 #buehne .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #mbcanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #schirmvideo{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;object-fit:cover;pointer-events:none;background:#000;clip-path:polygon(0 0,44.9% 0,44.9% 2.3%,55.1% 2.3%,55.1% 0,100% 0,100% 100%,0 100%)}
-.titel{position:absolute;left:0;right:0;top:15vh;text-align:center;pointer-events:none;will-change:transform,opacity}
-.titel h1{font-size:clamp(64px,13vw,170px);font-weight:600;letter-spacing:-.055em;line-height:.9}
-.titel p{font-size:clamp(19px,2.4vw,26px);color:var(--leise);margin-top:18px}
+.titel{position:absolute;left:0;right:0;top:11vh;text-align:center;pointer-events:none;will-change:transform,opacity}
+.titel h1{font-size:clamp(72px,min(15vw,24vh),240px);font-weight:600;letter-spacing:-.055em;line-height:.9}
+.titel p{font-size:clamp(20px,min(2.6vw,4vh),34px);color:var(--leise);margin-top:14px}
 .titel .mono{display:block;margin-bottom:20px}
 .scrollhinweis{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
 .scrollhinweis i{display:block;width:1px;height:36px;background:linear-gradient(var(--text),transparent);animation:faden 1.8s ease-in-out infinite}
@@ -795,10 +795,11 @@ function male(erzwingen, pVor) {
   const im = bilder[i];
   const t = seg(p, 0.02, 0.15);
   // am Anfang sitzt das MacBook tiefer (Platz für den Titel) und fährt beim Scrollen hoch
-  const runter = (1 - sanft(seg(p, 0, 0.2))) * cv.clientHeight * 0.2;
+  // Anfang: MacBook kleiner, unter dem Titel; wächst beim Scrollen auf volle Größe
+  const hochkant = cv.clientWidth / cv.clientHeight < 0.8, anf = 1 - sanft(seg(p, 0, 0.22)), sk = 1 - anf * (hochkant ? 0.06 : 0.34), runter = anf * cv.clientHeight * (hochkant ? -0.06 : 0.1);
   if (im && im.bereit) {
-    const W = cv.clientWidth, H = cv.clientHeight, y0 = rechteck.y + runter, y1 = y0 + rechteck.h, rand = rechteck.h * 0.16;
-    cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H); cx.drawImage(im, rechteck.x, y0, rechteck.w, rechteck.h);
+    const W = cv.clientWidth, H = cv.clientHeight, dw = rechteck.w * sk, dh = rechteck.h * sk, dx = (W - dw) / 2, y0 = rechteck.y + (rechteck.h - dh) * 0.62 + runter, y1 = y0 + dh, rand = dh * 0.16;
+    cx.fillStyle = '#000'; cx.fillRect(0, 0, W, H); cx.drawImage(im, dx, y0, dw, dh);
     // Bildränder weich ins Schwarz (sonst harte Kante am Bodenschein)
     for (const [a, b] of [[y1, y1 - rand], [y0, y0 + rand]]) { const g = cx.createLinearGradient(0, a, 0, b); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.fillRect(0, Math.min(a, b) - 1, W, rand + 2); }
   } titel.style.opacity = 1 - t; titel.style.transform = `translateY(${-t * 80}px) scale(${1 - t * 0.06})`;
