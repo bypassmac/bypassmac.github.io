@@ -350,10 +350,10 @@ footer a:hover{color:var(--gruen)}
 #geraete .ger-kopf h2{font-size:clamp(36px,5vw,64px)}
 #geraete .ger-kopf .lead{margin-top:10px}
 .ger-kopf .lead{margin-left:auto;margin-right:auto}
-.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:2400/1034;width:min(100%,max(280px,calc((100svh - 380px) * 2.321)));transform-origin:0 0}
+.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:2400/1056;width:min(100%,max(280px,calc((100svh - 380px) * 2.273)));transform-origin:0 0}
 @media (max-height:500px){#geraete .ger-kopf .lead{display:none}#geraete .ger-kopf h2{font-size:30px}}
 .g-disp img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}
-.g-disp video{position:absolute;left:29.39%;top:5.793%;width:38.027%;height:49.383%;object-fit:cover;background:#000}
+.g-disp video{position:absolute;left:25.923%;top:5.769%;width:43.077%;height:54.633%;object-fit:cover;background:#000}
 .geraete-buehne .g{position:absolute;bottom:0;height:auto;transition:filter .4s}
 .g-disp{left:0;width:100%;bottom:0;z-index:1}
 .g-air{left:5%;width:25%;z-index:3}
@@ -667,7 +667,7 @@ footer a:hover{color:var(--gruen)}
         <p class="lead">From MacBook Neo to Mac Studio.</p>
       </div>
       <div class="huelle"><div class="geraete-buehne" id="gerBuehne">
-        <div class="g g-disp"><img src="bilder/geraete/szene.jpg?v=4" alt="MacBook Neo, Mac mini, Studio Display, Mac Studio and MacBook Pro, each playing a game"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
+        <div class="g g-disp"><img src="bilder/geraete/szene.jpg?v=5" alt="MacBook Neo, Mac mini, Studio Display, Mac Studio and MacBook Pro, each playing a game"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
         <span class="g-name" id="gName"></span>
       </div></div>
       <div class="ger-liste huelle" id="gerText">
@@ -1127,9 +1127,9 @@ addEventListener('scroll', () => {
   function messen() {
     b.style.transform = 'none';
     const kl = klebt.getBoundingClientRect(), br = b.getBoundingClientRect(), dr = disp.getBoundingClientRect();
-    const sw = dr.width * 0.38027, sh = dr.height * 0.49383;
+    const sw = dr.width * 0.43077, sh = dr.height * 0.54633;
     if (!sw || !sh) { L = null; return; }
-    const sx = dr.left - br.left + dr.width * 0.29390, sy = dr.top - br.top + dr.height * 0.05793;
+    const sx = dr.left - br.left + dr.width * 0.25923, sy = dr.top - br.top + dr.height * 0.05769;
     L = { bx: br.left - kl.left, by: br.top - kl.top, kw: kl.width, kh: kl.height, mx: sx + sw / 2, my: sy + sh / 2, K: Math.max(kl.width / sw, kl.height / sh) * 1.01 };
   }
   function geraete() {
