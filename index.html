@@ -39,8 +39,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(0,0,0,.55);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--linie);transition:transform .5s var(--kurve)}
 header .huelle{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px}
 .kopf-rechts{display:flex;justify-content:flex-end}
-.dl-kopf{display:inline-flex;align-items:center;height:27px;width:97px;justify-content:center;background-color:#fff;color:#000;font-size:13px;font-weight:600;background-image:linear-gradient(#000 1px,transparent 1px),linear-gradient(90deg,#000 1px,transparent 1px);background-size:7px 7px;background-position:-1px -1px;clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px),0 6px,6px 6px);transition:background-color .25s,transform .15s}
-.dl-kopf:hover{background-color:var(--gruen)}
+.dl-kopf{position:relative;display:inline-flex;align-items:center;justify-content:center;height:27px;width:102px;color:#000;font-size:13px;font-weight:600;transition:transform .15s}
+.dl-kopf span{position:relative;z-index:1}
+.dl-kopf canvas{position:absolute;left:-6px;top:-6px;width:114px;height:39px;pointer-events:none}
 .dl-kopf:active{transform:scale(.96)}
 .dl-kopf:focus-visible{outline:2px solid var(--gruen);outline-offset:3px}
 .marke{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
@@ -411,7 +412,7 @@ footer a:hover{color:var(--gruen)}
       <a class="l" href="#tour">Try it</a>
       <a class="l" href="#fragen">FAQ</a>
     </nav>
-    <div class="kopf-rechts"><a class="dl-kopf js-download" href="https://github.com/bypassmac/bypass/releases/latest">Download</a></div>
+    <div class="kopf-rechts"><a class="dl-kopf js-download" href="https://github.com/bypassmac/bypass/releases/latest"><span>Download</span></a></div>
   </div>
 </header>
 
@@ -921,6 +922,35 @@ document.querySelectorAll('[data-zahl]').forEach(el => new IntersectionObserver(
 }), { threshold: .6 }).observe(el));
 pAnz = klemm(-buehne.getBoundingClientRect().top / (buehne.offsetHeight - innerHeight));
 groesse(); beimScrollen.forEach(f => f());
+})();
+
+/* ---------- Download-Kasten im Pixel-Stil des Logos ---------- */
+(() => {
+  const P = 3, RAND = 2, SP = 34, ZE = 9; // Rasterweite 2 px (wie das Logo), 2 Felder Rand außen
+  const h = (x, y, k) => { let n = (x * 374761393 + y * 668265263 + k * 1442695041) | 0; n = (n ^ (n >>> 13)) * 1274126177; n ^= n >>> 16; return ((n >>> 0) % 1000) / 1000; };
+  document.querySelectorAll('.dl-kopf').forEach(a => {
+    const c = document.createElement('canvas'); a.prepend(c);
+    const cols = SP + RAND * 2, rows = ZE + RAND * 2;
+    function male(farbe) {
+      const d = Math.max(2, Math.ceil(devicePixelRatio || 1)), q = P * d, g = c.getContext('2d');
+      c.width = cols * q; c.height = rows * q; g.clearRect(0, 0, c.width, c.height);
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const ix = x - RAND, iy = y - RAND, innen = ix >= 0 && ix < SP && iy >= 0 && iy < ZE;
+        const rand = Math.min(ix, iy, SP - 1 - ix, ZE - 1 - iy); // 0 = äußerste Reihe
+        const z = h(x, y, 7);
+        let an = false;
+        if (innen) an = rand === 0 ? z > 0.2 : rand === 1 ? z > 0.03 : true;
+        else an = Math.max(-ix - 1, -iy - 1, ix - SP, iy - ZE) === 0 && z > 0.95;
+        const ecke = innen && (Math.min(ix, SP - 1 - ix) + Math.min(iy, ZE - 1 - iy)) < 1;
+        if (ecke) an = false;
+        if (an) { g.fillStyle = farbe; g.fillRect(x * q, y * q, q - 1, q - 1); }
+        else if (h(x, y, 3) > 0.45) { g.fillStyle = '#2a2a2a'; const s = Math.max(1, d / 2); g.fillRect(x * q + q / 2 - s, y * q + q / 2 - s, s, s); }
+      }
+    }
+    male('#fff');
+    a.addEventListener('mouseenter', () => male('#89F52A'));
+    a.addEventListener('mouseleave', () => male('#fff'));
+  });
 })();
 </script>
 <link rel="stylesheet" href="tour/tour.css">
