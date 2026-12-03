@@ -316,15 +316,17 @@ footer a:hover{color:var(--gruen)}
 .hl-pause svg{width:14px;height:14px}
 
 /* ===== Geräte: Scroll-Animation aus Fotos ===== */
-#geraete{position:relative;height:280vh;margin-top:120px}
+#geraete{position:relative;height:340vh;margin-top:120px}
 #geraete .klebt{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .ger-kopf{text-align:center}
 #geraete .klebt > .huelle{width:100%}
 #geraete .ger-kopf h2{font-size:clamp(36px,5vw,64px)}
 #geraete .ger-kopf .lead{margin-top:10px}
 .ger-kopf .lead{margin-left:auto;margin-right:auto}
-.geraete-buehne{position:relative;margin:3vh auto 0;aspect-ratio:16/7.2;width:min(100%,calc((100svh - 400px) * 16 / 7.2));perspective:1600px;perspective-origin:50% 30%}
-.geraete-buehne .g{position:absolute;bottom:0;height:auto;will-change:transform,opacity;transform-origin:50% 50%;transition:filter .4s}
+.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:16/7.2;width:min(100%,calc((100svh - 400px) * 16 / 7.2));transform-origin:0 0}
+.g-disp img{display:block;width:100%;height:auto}
+.g-disp video{position:absolute;left:2.564%;top:2.857%;width:94.872%;height:62.707%;object-fit:cover;background:#000}
+.geraete-buehne .g{position:absolute;bottom:0;height:auto;transition:filter .4s}
 .g-disp{left:26%;width:48%;z-index:1}
 .g-air{left:7%;width:31%;z-index:3}
 .g-pro{right:7%;width:31%;z-index:3}
@@ -514,7 +516,7 @@ footer a:hover{color:var(--gruen)}
         <p class="lead">From MacBook Neo to Mac Studio.</p>
       </div>
       <div class="huelle"><div class="geraete-buehne" id="gerBuehne">
-        <img class="g g-disp" src="bilder/geraete/display-nacht.png" alt="Studio Display" data-name="Studio Display" loading="lazy">
+        <div class="g g-disp" data-name="Studio Display"><img src="bilder/geraete/display-nacht.png" alt="Studio Display"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
         <img class="g g-air" src="bilder/geraete/air.png" alt="MacBook Air" data-name="MacBook Air" loading="lazy">
         <img class="g g-pro" src="bilder/geraete/pro.png" alt="MacBook Pro" data-name="MacBook Pro" loading="lazy">
         <img class="g g-mini" src="bilder/geraete/mini.png" alt="Mac mini" data-name="Mac mini" loading="lazy">
@@ -879,41 +881,54 @@ addEventListener('scroll', () => {
   zeige(0, false);
 })();
 
-/* ---------- Geräte: fächern sich beim Scrollen auf und setzen sich zusammen ---------- */
+/* ---------- Geräte: Kamera zoomt aus dem Bildschirm heraus ---------- */
 (() => {
-  const sek = document.getElementById('geraete'), b = document.getElementById('gerBuehne'), n = document.getElementById('gName'), txt = document.getElementById('gerText');
-  // Fächer wie Karten in der Hand: Winkel je Gerät (links → rechts)
-  const G = [
-    { el: b.querySelector('.g-air'),    w: -44 },
-    { el: b.querySelector('.g-mini'),   w: -22 },
-    { el: b.querySelector('.g-disp'),   w: 0 },
-    { el: b.querySelector('.g-studio'), w: 22 },
-    { el: b.querySelector('.g-pro'),    w: 44 }
+  const sek = document.getElementById('geraete'), b = document.getElementById('gerBuehne'), n = document.getElementById('gName'), txt = document.getElementById('gerText'), kopf = document.getElementById('gerKopf');
+  const disp = b.querySelector('.g-disp'), vid = document.getElementById('gerVid'), klebt = sek.querySelector('.klebt');
+  // die anderen Macs kommen dazu, wenn die Kamera weit genug zurück ist (dx/dy = Startversatz in % der Bühne)
+  const R = [
+    { el: b.querySelector('.g-air'),    dx: -14, dy: 0,  t: [0.38, 0.62] },
+    { el: b.querySelector('.g-pro'),    dx: 14,  dy: 0,  t: [0.42, 0.66] },
+    { el: b.querySelector('.g-mini'),   dx: 0,   dy: 12, t: [0.5, 0.72] },
+    { el: b.querySelector('.g-studio'), dx: 0,   dy: 12, t: [0.54, 0.76] }
   ];
   const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-  function geraete() {
-    const r = sek.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = klemm(-r.top / (r.height - innerHeight)), bw = b.clientWidth, bh = b.clientHeight;
-    const auf = ruhig ? 1 : ease(seg(p, 0.04, 0.42));      // Fächer öffnet sich
-    const zu  = ruhig ? 1 : ease(seg(p, 0.5, 0.84));       // in die Reihe
-    const R = bh * 1.0, px = bw / 2, py = bh * 0.42 + R;   // Drehpunkt unter der Bühne
-    G.forEach(g => {
-      const el = g.el, ew = el.offsetWidth || 1, eh = el.offsetHeight || 1;
-      const cx = el.offsetLeft + ew / 2, cy = el.offsetTop + eh / 2;
-      const s = 0.78;                                       // im Fächer etwas kleiner
-      const th = g.w * auf * Math.PI / 180;
-      const fx = px + R * Math.sin(th), fy = py - R * Math.cos(th);
-      const v = 1 - zu;
-      el.style.transform = `translate(${(fx - cx) * v}px, ${(fy - cy) * v}px) rotate(${g.w * auf * v}deg) scale(${s + (1 - s) * zu})`;
-      el.style.opacity = ruhig ? 1 : Math.min(1, seg(p, 0, 0.08) * 1.2 + 0.0001);
-    });
-    txt.classList.toggle('da', p > 0.84 || ruhig);
+  const sanftAus = u => 1 - Math.pow(1 - u, 3);
+  let L = null;
+  function messen() {
+    b.style.transform = 'none';
+    const kl = klebt.getBoundingClientRect(), br = b.getBoundingClientRect(), dr = disp.getBoundingClientRect();
+    const sw = dr.width * 0.94872, sh = dr.height * 0.62707;
+    const sx = dr.left - br.left + dr.width * 0.02564, sy = dr.top - br.top + dr.height * 0.02857;
+    L = { bx: br.left - kl.left, by: br.top - kl.top, kw: kl.width, kh: kl.height, mx: sx + sw / 2, my: sy + sh / 2, K: Math.max(kl.width / sw, kl.height / sh) * 1.01 };
   }
+  function geraete() {
+    const r = sek.getBoundingClientRect(), sichtbar = r.bottom > 0 && r.top < innerHeight;
+    if (!sichtbar) { if (!vid.paused) vid.pause(); return; }
+    if (!L || !L.kw) messen();
+    const p = klemm(-r.top / (r.height - innerHeight)), bw = b.clientWidth, bh = b.clientHeight;
+    const u = ruhig ? 1 : ease(seg(p, 0.06, 0.6));
+    const k = Math.pow(L.K, 1 - u);
+    const cx = L.kw / 2 + (L.bx + L.mx - L.kw / 2) * u, cy = L.kh / 2 + (L.by + L.my - L.kh / 2) * u;
+    b.style.transform = `translate(${cx - L.bx - k * L.mx}px, ${cy - L.by - k * L.my}px) scale(${k})`;
+    R.forEach(g => {
+      const v = ruhig ? 1 : sanftAus(seg(p, g.t[0], g.t[1]));
+      g.el.style.opacity = v;
+      g.el.style.transform = `translate(${g.dx * bw / 100 * (1 - v)}px, ${g.dy * bh / 100 * (1 - v)}px)`;
+    });
+    const kv = ruhig ? 1 : sanftAus(seg(p, 0.5, 0.7));
+    kopf.style.opacity = kv; kopf.style.transform = `translateY(${(1 - kv) * 24}px)`;
+    txt.classList.toggle('da', p > 0.76 || ruhig);
+    if (vid.paused && !ruhig) vid.play().catch(() => {});
+  }
+  new IntersectionObserver(e => { if (e[0].isIntersecting && vid.preload !== 'auto') { vid.preload = 'auto'; vid.load(); } }, { rootMargin: '150% 0px' }).observe(sek);
+  disp.querySelector('img').addEventListener('load', () => { L = null; geraete(); });
+  addEventListener('resize', () => { L = null; geraete(); });
   b.querySelectorAll('.g').forEach(g => {
     g.addEventListener('pointerenter', () => { n.textContent = g.dataset.name; const r = g.getBoundingClientRect(), br = b.getBoundingClientRect(); n.style.left = (r.left - br.left + r.width / 2) + 'px'; n.style.top = Math.max(0, r.top - br.top - 34) + 'px'; n.style.opacity = 1; });
     g.addEventListener('pointerleave', () => n.style.opacity = 0);
   });
-  beimScrollen.push(geraete); addEventListener('resize', geraete);
+  beimScrollen.push(geraete);
   geraete();
 })();
 
