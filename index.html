@@ -352,7 +352,9 @@ footer a:hover{color:var(--gruen)}
 .ger-kopf .lead{margin-left:auto;margin-right:auto}
 .geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:5/3;width:min(100%,max(280px,calc((100svh - 380px) * 1.6667)));transform-origin:0 0}
 @media (max-height:500px){#geraete .ger-kopf .lead{display:none}#geraete .ger-kopf h2{font-size:30px}}
-.g-disp canvas{display:block;width:100%;aspect-ratio:5/3}
+#gerCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+#geraete .ger-kopf,#geraete .ger-liste{position:relative;z-index:2}
+.geraete-buehne .g.g-disp{left:0;top:0;width:100%;height:100%}
 .g-disp video{position:absolute;left:13.067%;top:3.066%;width:73.942%;height:68.304%;object-fit:cover;background:#000;opacity:0}
 .geraete-buehne .g{position:absolute;height:auto;transition:filter .4s}
 
@@ -656,13 +658,14 @@ footer a:hover{color:var(--gruen)}
   <!-- Geräte: setzen sich beim Scrollen zusammen -->
   <section id="geraete" aria-label="Plays on your Mac">
     <div class="klebt">
+      <canvas id="gerCanvas" role="img" aria-label="Mac Studio und Studio Display"></canvas>
       <div class="huelle ger-kopf" id="gerKopf">
         <span class="mono">Every Mac</span>
         <h2 class="gross" style="margin-top:18px">Plays on your Mac<span class="punkt"></span></h2>
         <p class="lead">From MacBook Neo to Mac Studio.</p>
       </div>
       <div class="huelle"><div class="geraete-buehne" id="gerBuehne">
-        <div class="g g-disp" style="left:0;top:0;width:100%;z-index:1"><canvas id="gerCanvas" role="img" aria-label="Mac Studio und Studio Display"></canvas><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
+        <div class="g g-disp"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
         <span class="g-name" id="gName"></span>
       </div></div>
       <div class="ger-liste huelle" id="gerText">
@@ -1114,7 +1117,11 @@ addEventListener('scroll', () => {
 (() => {
   const sek = document.getElementById('geraete'), txt = document.getElementById('gerText'), kopf = document.getElementById('gerKopf');
   const vid = document.getElementById('gerVid'), cv = document.getElementById('gerCanvas'), cx = cv.getContext('2d');
-  const N = 240, V = '?v=1', bilder = new Array(N + 1);
+  const buehne = document.getElementById('gerBuehne'), klebt = sek.querySelector('.klebt');
+  // Bilder sind 16:9 mit Rand; die Bühne (5:3) entspricht der Zone x 18,75–81,25 %, y 16,67–83,33 % des Bildes
+  const ZONE = { x: 0.1875, y: 1 / 6, w: 0.625, h: 2 / 3 };
+  let lage = null;
+  const N = 240, V = '?v=2', bilder = new Array(N + 1);
   const pfad = i => `bilder/geraete/anim/f${String(i).padStart(3, '0')}.webp${V}`;
   const aus = new Image(); aus.decoding = 'async';
   // Scrollweg → Bild: Drehung + Kran (bis 120), ruhiger Logo-Moment (120–142), Zug zurück (142–222), Ausrollen (–240)
@@ -1142,7 +1149,12 @@ addEventListener('scroll', () => {
   function groesse() {
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
     if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
-    male(true);
+    const k = klebt.getBoundingClientRect(), b = buehne.getBoundingClientRect();
+    if (b.width && b.height) {
+      const bw = b.width / ZONE.w, bh = b.height / ZONE.h;
+      lage = { x: (b.left - k.left - ZONE.x * bw) * dpr, y: (b.top - k.top - ZONE.y * bh) * dpr, w: bw * dpr, h: bh * dpr };
+    }
+    letzt = ''; male(true);
   }
   let pZiel = 0, pAnz = 0, lauf = false, letzt = '';
   function naechstes(f) {                                          // nächstes geladenes Bild (erst rückwärts, dann vorwärts)
@@ -1156,8 +1168,9 @@ addEventListener('scroll', () => {
     if (im && (erzwingen || key !== letzt)) {
       letzt = key;
       cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillRect(0, 0, cv.width, cv.height);
-      cx.drawImage(im, 0, 0, cv.width, cv.height);
-      if (licht > 0 && aus.complete && aus.naturalWidth) { cx.globalAlpha = licht; cx.drawImage(aus, 0, 0, cv.width, cv.height); cx.globalAlpha = 1; }
+      const L = lage || { x: 0, y: 0, w: cv.width, h: cv.height };
+      cx.drawImage(im, L.x, L.y, L.w, L.h);
+      if (licht > 0 && aus.complete && aus.naturalWidth) { cx.globalAlpha = licht; cx.drawImage(aus, L.x, L.y, L.w, L.h); cx.globalAlpha = 1; }
     }
     vid.style.opacity = (vid.readyState >= 2 || vid.poster) ? spiel : 0;
     const kv = ruhig ? 1 : sanftAus(seg(p, 0.86, 0.94));
