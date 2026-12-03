@@ -296,14 +296,57 @@ footer a:hover{color:var(--gruen)}
 .hl-spur{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:44px;padding:0 max(24px,calc((100vw - 1072px)/2));scroll-padding:0 max(24px,calc((100vw - 1072px)/2))}
 .hl-spur::-webkit-scrollbar{display:none}
 .hl-karte{flex:none;width:min(84vw,980px);aspect-ratio:16/10;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--linie);background:#060606}
-.hl-karte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s var(--kurve)}
-.hl-karte.aktiv img{transform:none}
-.hl-karte .hl-text{position:absolute;left:0;top:0;padding:30px 32px;max-width:520px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);right:0}
-.hl-karte .hl-text span{color:var(--leise)}
-.hl-stile{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr)}
-.hl-stile.zwei{grid-template-columns:1fr 1fr}
-.hl-stile span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.hl-karte .rec-ov{position:absolute;top:22px;right:24px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;background:rgba(0,0,0,.6);padding:7px 10px}
+.hl-karte video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.4s var(--kurve)}
+.hl-karte.aktiv video{transform:none}
+.hl-karte .hl-text{position:absolute;left:0;top:0;padding:30px 32px;max-width:560px;font-size:clamp(20px,2.4vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2;background:linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.42) 60%,transparent);right:0;max-width:none;padding-bottom:64px}
+.hl-karte .hl-text span{color:rgba(255,255,255,.66)}
+.hl-ui{position:absolute;opacity:0;transform:translateY(10px);transition:opacity .5s var(--kurve),transform .5s var(--kurve)}
+.hl-karte.aktiv .hl-ui{opacity:1;transform:none;transition-delay:.25s}
+.hl-chips{left:24px;right:24px;bottom:22px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hl-chips b{position:relative;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:13px 6px;color:#9a9a9a;transition:color .3s,background .3s}
+.hl-chips b+b{border-left:1px solid rgba(255,255,255,.14)}
+.hl-chips b.an{color:#000;background:#fff}
+.hl-panel{right:24px;bottom:22px;width:min(320px,calc(100% - 48px));padding:16px 16px 14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hp-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.hl-panel small{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.hp-kopf em{font-style:normal;font:500 12px/1 var(--mono);letter-spacing:.08em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hp-kopf em.gruen{color:var(--gruen)}
+.hp-leiste{display:flex;gap:3px;height:10px}
+.hp-leiste i{flex:1;background:rgba(255,255,255,.14);transition:background .25s}
+.hp-leiste i.an{background:#fff}.hp-leiste i.hoch{background:var(--gruen)}
+.up-leiste{position:relative;background:rgba(255,255,255,.14);gap:0}
+.up-leiste i{position:absolute;left:0;top:0;bottom:0;width:50%;flex:none;background:#fff}
+.hp-fuss{display:flex;justify-content:space-between;margin-top:9px}
+.clip-ui{inset:0;transform:none}
+.clip-puffer{position:absolute;left:24px;right:24px;bottom:22px;display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.clip-puffer small{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd;white-space:nowrap}
+.cp-spur{position:relative;flex:1;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,transparent 2px 7px);overflow:hidden}
+.cp-spur i{position:absolute;top:0;bottom:0;right:0;width:100%;background:linear-gradient(90deg,transparent,rgba(137,245,42,.25) 70%,rgba(137,245,42,.6));}
+.cp-spur.gespeichert i{background:var(--gruen)}
+.clip-taste{position:absolute;left:50%;top:50%;display:flex;gap:6px;transform:translate(-50%,-50%) scale(.8);opacity:0;transition:opacity .2s,transform .25s var(--kurve)}
+.clip-taste kbd{min-width:44px;height:44px;padding:0 10px;display:flex;align-items:center;justify-content:center;font:600 18px/1 var(--sans,inherit);color:#000;background:#fff;border-bottom:3px solid #bdbdbd}
+.clip-taste.zeigen{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.clip-taste.drueckt kbd{transform:translateY(2px);border-bottom-width:1px;background:var(--gruen)}
+.clip-toast{position:absolute;top:22px;right:24px;display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#000;background:#fff;padding:9px 12px;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .35s var(--kurve)}
+.clip-toast.zeigen{opacity:1;transform:none}
+.punkt-g{width:7px;height:7px;background:var(--gruen);outline:1px solid #000}
+.hl-karte .rec-ov{position:absolute;top:22px;right:24px;z-index:1;font-family:var(--mono);font-size:12px;letter-spacing:.12em;background:rgba(0,0,0,.6);padding:7px 10px}
+.hl-karte[data-art="clips"] .rec-ov{transition:opacity .3s}
+.hl-karte[data-art="clips"].gespeichert .rec-ov{opacity:0}
+.eq-baender{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;height:92px;align-items:stretch}
+.eq-band{position:relative;display:flex;flex-direction:column;align-items:center}
+.eq-band .eq-s{position:relative;flex:1;width:100%;background:linear-gradient(transparent calc(50% - .5px),rgba(255,255,255,.22) calc(50% - .5px),rgba(255,255,255,.22) calc(50% + .5px),transparent calc(50% + .5px))}
+.eq-band .eq-s::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.1)}
+.eq-band b{position:absolute;left:15%;right:15%;height:5px;margin-top:-2.5px;background:#fff;top:50%}
+.eq-band b.plus{background:var(--gruen)}
+.eq-band small{margin-top:7px;font-size:8.5px!important;letter-spacing:.04em!important}
+.lat-knopf{font:600 13px/1 inherit;text-align:center;padding:12px;border:1px solid rgba(255,255,255,.35);color:#fff;transition:background .25s,color .25s,transform .15s}
+.lat-knopf.an{background:var(--gruen);color:#000;border-color:var(--gruen)}
+.lat-knopf.drueckt{transform:scale(.96)}
+.lat-liste{list-style:none;margin-top:12px}
+.lat-liste li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#cfcfcf}
+.lat-liste li em{font-style:normal;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;transition:color .3s}
+.lat-liste li.fertig em{color:var(--gruen)}
 .hl-leiste{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
 .hl-reiter{display:flex;border:1px solid var(--linie2);background:#0a0a0a;overflow-x:auto;max-width:calc(100vw - 100px);scrollbar-width:none}
 .hl-reiter button{position:relative;padding:11px 16px;font-size:13px;white-space:nowrap;color:#bdbdbd;transition:color .25s,background .25s}
@@ -388,7 +431,11 @@ footer a:hover{color:var(--gruen)}
   .zus{grid-template-columns:1fr}
   .kachel.gross{grid-column:auto}
   .mac-reihe{grid-template-columns:1fr}
-  .hl-karte .hl-text{padding:22px 20px}
+  .hl-karte .hl-text{padding:22px 20px 50px}
+  .hl-chips,.clip-puffer{left:14px;right:14px;bottom:14px}
+  .hl-panel{right:14px;bottom:14px;width:calc(100% - 28px)}
+  .lat-liste li{padding:7px 0}
+  .clip-toast,.hl-karte .rec-ov{top:auto;bottom:68px;right:14px}
 }
 
 /* ===== Frame Gen: zwei Bilder nebeneinander ===== */
@@ -442,12 +489,18 @@ footer a:hover{color:var(--gruen)}
       <h2 class="gross von-unten">The highlights<span class="punkt"></span></h2>
     </div>
     <div class="hl-spur" id="hlSpur">
-      <div class="hl-karte"><img src="bilder/hl/stile.jpg" alt="One scene in four picture styles" loading="lazy"><div class="hl-text">Make it yours. <span>Natural, Vivid, Bright or Dark.</span></div><div class="hl-stile"><span>Natural</span><span>Vivid</span><span>Bright</span><span>Dark</span></div></div>
-      <div class="hl-karte"><img src="bilder/hl/hdr.jpg" alt="The same night scene in SDR and in HDR" loading="lazy"><div class="hl-text">True 10-bit HDR. <span>Deep blacks. Bright lights. No banding.</span></div><div class="hl-stile zwei"><span>SDR</span><span>HDR · Bypass</span></div></div>
-      <div class="hl-karte"><img src="bilder/hl/upscaling.jpg" alt="Upscaling: soft on the left, sharp on the right" loading="lazy"><div class="hl-text">Sharper than the source. <span>MetalFX upscaling, up to 8K.</span></div><div class="hl-stile zwei"><span>Source</span><span>MetalFX</span></div></div>
-      <div class="hl-karte"><img src="bilder/hl/aufnahme.jpg" alt="Car crash in GTA, being recorded" loading="lazy"><span class="rec-ov"><span class="rec"></span>REC</span><div class="hl-text">Never miss it. <span>Press ⇧R to keep the last 30 seconds.</span></div></div>
-      <div class="hl-karte"><img src="bilder/hl/ton.jpg" alt="Close fight in Fortnite" loading="lazy"><div class="hl-text">Hear every step. <span>A 10-band equalizer with a Footsteps preset.</span></div></div>
-      <div class="hl-karte"><img src="bilder/hl/latenz.jpg" alt="Fortnite gameplay" loading="lazy"><div class="hl-text">Lowest latency. <span>One click sets everything for speed.</span></div></div>
+      <div class="hl-karte" data-art="stile"><video muted playsinline preload="none" poster="bilder/hl/stile.jpg" aria-hidden="true"><source src="bilder/hl/stile.mp4" type="video/mp4"></video><div class="hl-text">Make it yours. <span>Four picture styles, switched live.</span></div>
+        <div class="hl-ui hl-chips" aria-hidden="true"><b>Natural</b><b>Vivid</b><b>Bright</b><b>Dark</b></div></div>
+      <div class="hl-karte" data-art="hdr"><video muted playsinline preload="none" poster="bilder/hl/hdr.jpg" aria-hidden="true"><source src="bilder/hl/hdr.mp4" type="video/mp4"></video><div class="hl-text">True 10-bit HDR. <span>Deep blacks. Bright lights. No banding.</span></div>
+        <div class="hl-ui hl-panel" aria-hidden="true"><div class="hp-kopf"><small>Signal</small><em class="hdr-wert">SDR · 8-bit</em></div><div class="hp-leiste hdr-leiste"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hp-fuss"><small>Shadows</small><small>Highlights</small></div></div></div>
+      <div class="hl-karte" data-art="upscaling"><video muted playsinline preload="none" poster="bilder/hl/upscaling.jpg" aria-hidden="true"><source src="bilder/hl/upscaling.mp4" type="video/mp4"></video><div class="hl-text">Sharper than the source. <span>MetalFX upscaling, up to 8K.</span></div>
+        <div class="hl-ui hl-panel" aria-hidden="true"><div class="hp-kopf"><small class="up-name">Source</small><em class="up-wert">1920 × 1080</em></div><div class="hp-leiste up-leiste"><i></i></div><div class="hp-fuss"><small>1080p</small><small>4K</small></div></div></div>
+      <div class="hl-karte" data-art="clips"><video muted playsinline preload="none" poster="bilder/hl/aufnahme.jpg" aria-hidden="true"><source src="bilder/hl/aufnahme.mp4" type="video/mp4"></video><span class="rec-ov"><span class="rec"></span>REC</span><div class="hl-text">Never miss it. <span>Press ⇧R to keep the last 30 seconds.</span></div>
+        <div class="hl-ui clip-ui" aria-hidden="true"><div class="clip-toast"><span class="punkt-g"></span>Clip saved · 30 s</div><div class="clip-taste"><kbd>⇧</kbd><kbd>R</kbd></div><div class="clip-puffer"><small>Last 30 s</small><div class="cp-spur"><i></i></div></div></div></div>
+      <div class="hl-karte" data-art="ton"><video muted playsinline preload="none" poster="bilder/hl/ton.jpg" aria-hidden="true"><source src="bilder/hl/ton.mp4" type="video/mp4"></video><div class="hl-text">Hear every step. <span>A 10-band equalizer with a Footsteps preset.</span></div>
+        <div class="hl-ui hl-panel eq-panel" aria-hidden="true"><div class="hp-kopf"><small>Equalizer</small><em class="eq-name">Flat</em></div><div class="eq-baender"></div></div></div>
+      <div class="hl-karte" data-art="latenz"><video muted playsinline preload="none" poster="bilder/hl/latenz.jpg" aria-hidden="true"><source src="bilder/hl/latenz.mp4" type="video/mp4"></video><div class="hl-text">Lowest latency. <span>One click sets everything for speed.</span></div>
+        <div class="hl-ui hl-panel lat-panel" aria-hidden="true"><div class="lat-knopf">Lowest latency</div><ul class="lat-liste"></ul></div></div>
     </div>
     <div class="hl-leiste huelle">
       <div class="hl-reiter" role="tablist" aria-label="Highlights" id="hlReiter">
@@ -851,31 +904,113 @@ addEventListener('scroll', () => {
     requestAnimationFrame(male);
   })(0);
 })();
-/* ---------- Highlights: läuft von selbst, Reiter zeigen den Fortschritt ---------- */
+/* ---------- Highlights: kurze Videos, die UI darüber läuft im Takt des Videos ---------- */
 (() => {
   const spur = document.getElementById('hlSpur'), karten = [...spur.children], reiter = [...document.querySelectorAll('#hlReiter button')], pauseKnopf = document.getElementById('hlPause');
-  const DAUER = 5000; let akt = 0, t0 = performance.now(), pausiert = false, sichtbar = false, gesperrtBis = 0;
+  const vids = karten.map(k => k.querySelector('video'));
+  const DAUER = 6000; let akt = 0, t0 = performance.now(), pausiert = false, sichtbar = false, gesperrtBis = 0;
+  const sanft = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
+  const q = (k, s) => karten[k].querySelector(s);
+
+  /* --- Aufbau der Panels --- */
+  const EQ_HZ = ['31', '62', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
+  const EQ_FPS = [-4, -3, -2, -1, 0, 1, 3, 4, 2, 0];                   // Footsteps / FPS aus der App
+  const eqBox = karten[4].querySelector('.eq-baender');
+  eqBox.innerHTML = EQ_HZ.map(h => `<div class="eq-band"><div class="eq-s"><b></b></div><small>${h}</small></div>`).join('');
+  const eqKnoepfe = [...eqBox.querySelectorAll('b')];
+  const LAT = [['Frame generation', 'On', 'Off'], ['Upscaling', '4K', 'Off'], ['Audio buffer', 'Normal', 'Fast'], ['Rendering', 'macOS', 'Automatic'], ['Direct path', 'Off', 'On']];
+  const latListe = karten[5].querySelector('.lat-liste');
+  latListe.innerHTML = LAT.map(r => `<li><span>${r[0]}</span><em>${r[1]}</em></li>`).join('');
+  const latZeilen = [...latListe.children];
+
+  /* --- Zustand der UI zur Zeit t (Sekunden im 6-s-Loop) --- */
+  const UI = [
+    t => { // Bildstile: Wechsel bei 1.2 / 2.7 / 4.2 / 5.55 (+ Wischdauer)
+      const g = [1.4, 2.9, 4.4, 5.75], i = g.filter(x => t >= x).length % 4;
+      q(0, '.hl-chips').querySelectorAll('b').forEach((b, k) => b.classList.toggle('an', k === i));
+    },
+    t => { // HDR
+      const u = sanft((t - 1.5) / 0.5) * (1 - sanft((t - 5.4) / 0.5)), hdr = u > 0.5;
+      const w = q(1, '.hdr-wert'); w.textContent = hdr ? 'HDR · 10-bit' : 'SDR · 8-bit'; w.classList.toggle('gruen', hdr);
+      const n = Math.round(7 + 5 * u);
+      q(1, '.hdr-leiste').querySelectorAll('i').forEach((el, k) => { el.className = k < n ? (k >= 7 ? 'hoch' : 'an') : ''; });
+    },
+    t => { // Upscaling
+      const u = sanft((t - 1.5) / 0.6) * (1 - sanft((t - 5.3) / 0.6));
+      const b = Math.round((1920 + 1920 * u) / 2) * 2, h = Math.round((1080 + 1080 * u) / 2) * 2;
+      q(2, '.up-wert').textContent = `${b} × ${h}`; q(2, '.up-wert').classList.toggle('gruen', u > 0.98);
+      q(2, '.up-name').textContent = u > 0.5 ? 'MetalFX' : 'Source';
+      q(2, '.up-leiste i').style.width = (50 + 50 * u) + '%';
+    },
+    t => { // Clips: ⇧R bei 4.75, Blitz im Video bei 4.9, danach gespeichert
+      q(3, '.clip-taste').classList.toggle('zeigen', t > 4.35 && t < 5.4);
+      q(3, '.clip-taste').classList.toggle('drueckt', t > 4.8 && t < 5.05);
+      const gesp = t > 4.95; karten[3].classList.toggle('gespeichert', gesp);
+      q(3, '.clip-toast').classList.toggle('zeigen', gesp);
+      q(3, '.cp-spur').classList.toggle('gespeichert', gesp);
+    },
+    t => { // Equalizer: Flat → Footsteps / FPS → Flat
+      const u = sanft((t - 1.2) / 0.7) * (1 - sanft((t - 5.3) / 0.5));
+      q(4, '.eq-name').textContent = u > 0.5 ? 'Footsteps / FPS' : 'Flat'; q(4, '.eq-name').classList.toggle('gruen', u > 0.5);
+      eqKnoepfe.forEach((b, k) => { const db = EQ_FPS[k] * u; b.style.top = (50 - db / 6 * 46) + '%'; b.classList.toggle('plus', db > 0.5); });
+    },
+    t => { // Lowest latency: Klick bei 1.0, Zeilen stellen sich nacheinander um
+      const an = t > 1.0 && t < 5.6;
+      q(5, '.lat-knopf').classList.toggle('an', an); q(5, '.lat-knopf').classList.toggle('drueckt', t > 0.9 && t < 1.1);
+      latZeilen.forEach((li, k) => { const f = an && t > 1.3 + k * 0.22; li.classList.toggle('fertig', f); li.querySelector('em').textContent = LAT[k][f ? 2 : 1]; });
+    }
+  ];
+
+  function zeit() {
+    const v = vids[akt];
+    if (v && v.readyState >= 2 && !v.paused) return v.currentTime;
+    return Math.min(DAUER, performance.now() - t0) / 1000;
+  }
+  function starte(i) {
+    vids.forEach((v, j) => { if (j !== i && !v.paused) v.pause(); });
+    const v = vids[i]; if (!v || ruhig) return;
+    if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); }
+    const nx = vids[(i + 1) % vids.length]; if (nx.preload !== 'auto') { nx.preload = 'auto'; nx.load(); }
+    try { v.currentTime = 0; } catch (e) {}
+    if (sichtbar && !pausiert) v.play().catch(() => {});
+  }
   function zeige(i, scrollen = true) {
     akt = (i + karten.length) % karten.length; t0 = performance.now();
     reiter.forEach((b, k) => { b.classList.toggle('an', k === akt); b.setAttribute('aria-selected', k === akt); b.querySelector('i').style.width = k < akt ? '100%' : '0'; });
     karten.forEach((k, j) => k.classList.toggle('aktiv', j === akt));
     if (scrollen) { gesperrtBis = performance.now() + 700; spur.scrollTo({ left: karten[akt].offsetLeft - spur.offsetLeft - parseFloat(getComputedStyle(spur).paddingLeft), behavior: ruhig ? 'auto' : 'smooth' }); }
+    starte(akt);
   }
+  vids.forEach((v, j) => v.addEventListener('ended', () => { if (j === akt && !pausiert) zeige(akt + 1); }));
   reiter.forEach((b, i) => b.addEventListener('click', () => zeige(i)));
   pauseKnopf.addEventListener('click', () => {
     pausiert = !pausiert; pauseKnopf.setAttribute('aria-label', pausiert ? 'Play' : 'Pause');
     pauseKnopf.innerHTML = pausiert ? '<svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>';
-    t0 = performance.now() - (parseFloat(reiter[akt].querySelector('i').style.width) || 0) / 100 * DAUER;
+    const v = vids[akt];
+    if (pausiert) v.pause(); else { t0 = performance.now() - v.currentTime * 1000; v.play().catch(() => {}); }
   });
   // Wischen von Hand: aktive Karte folgt
   let wt; spur.addEventListener('scroll', () => { if (performance.now() < gesperrtBis) return; clearTimeout(wt); wt = setTimeout(() => {
-    const links = spur.scrollLeft; let best = 0; karten.forEach((k, i) => { if (Math.abs(k.offsetLeft - spur.offsetLeft - parseFloat(getComputedStyle(spur).paddingLeft) - links) < Math.abs(karten[best].offsetLeft - spur.offsetLeft - parseFloat(getComputedStyle(spur).paddingLeft) - links)) best = i; });
+    const pl = parseFloat(getComputedStyle(spur).paddingLeft), links = spur.scrollLeft; let best = 0;
+    karten.forEach((k, i) => { if (Math.abs(k.offsetLeft - spur.offsetLeft - pl - links) < Math.abs(karten[best].offsetLeft - spur.offsetLeft - pl - links)) best = i; });
     if (best !== akt) zeige(best, false);
   }, 120); }, { passive: true });
-  new IntersectionObserver(es => es.forEach(e => sichtbar = e.isIntersecting), { threshold: .35 }).observe(spur);
-  (function lauf(t) {
-    if (sichtbar && !pausiert && !ruhig) { const u = (t - t0) / DAUER; reiter[akt].querySelector('i').style.width = Math.min(100, u * 100) + '%'; if (u >= 1) zeige(akt + 1); }
-    else if (!sichtbar || pausiert) t0 = t - (parseFloat(reiter[akt].querySelector('i').style.width) || 0) / 100 * DAUER;
+  new IntersectionObserver(es => es.forEach(e => {
+    sichtbar = e.isIntersecting; const v = vids[akt];
+    if (sichtbar && !pausiert && !ruhig) { if (v.preload !== 'auto') starte(akt); else v.play().catch(() => {}); } else if (!sichtbar) v.pause();
+  }), { threshold: .35 }).observe(spur);
+  (function lauf(now) {
+    const v = vids[akt];
+    if (ruhig) { UI[akt](3.2); reiter[akt].querySelector('i').style.width = '0'; }
+    else {
+      const t = zeit(); UI[akt](t);
+      const lauft = sichtbar && !pausiert;
+      if (lauft) {
+        const u = (v.readyState >= 2 && !v.paused) ? v.currentTime / (v.duration || 6) : (now - t0) / DAUER;
+        reiter[akt].querySelector('i').style.width = Math.min(100, u * 100) + '%';
+        if ((v.readyState < 2 || v.paused) && now - t0 >= DAUER + 400) zeige(akt + 1);   // falls das Video nicht läuft
+      } else t0 = now - (v.readyState >= 2 ? v.currentTime * 1000 : 0);
+    }
     requestAnimationFrame(lauf);
   })(performance.now());
   zeige(0, false);
