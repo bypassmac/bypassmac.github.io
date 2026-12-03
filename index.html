@@ -524,7 +524,7 @@ footer a:hover{color:var(--gruen)}
 /* App-Icons statt Strichzeichnung */
 #wege .w-art .w2-cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 #wege .w-art .w2-karte{width:min(100%,600px);aspect-ratio:400/138}
-#wege .w-art .w2-remote{height:96%;max-width:96%;aspect-ratio:300/257}
+#wege .w-art .w2-remote{height:100%;max-width:96%;aspect-ratio:330/507}
 </style>
 </head>
 <body>
@@ -1294,7 +1294,7 @@ groesse(); beimScrollen.forEach(f => f());
   const glocke = (x, m, b) => Math.max(0, 1 - Math.abs(x - m) / b);
   fetch('bilder/wege/ebenen.json').then(r => r.json()).then(info => haelften.forEach(h => {
     const cv = h.querySelector('.w2-cv'); if (!cv) return;
-    const sz = cv.dataset.szene, I = info[sz], namen = sz === 'karte' ? ['hdmi', 'usb', 'koerper', 'led', 'logo'] : ['konsole', 'router'];
+    const sz = cv.dataset.szene, I = info[sz], namen = sz === 'karte' ? ['hdmi', 'usb', 'koerper', 'led', 'logo'] : ['konsole', 'licht'];
     Promise.all(namen.map(n => lade(`bilder/wege/${sz}_${n}.png`))).then(bilder => {
       const E = {}; namen.forEach((n, i) => { if (bilder[i]) E[n] = punkte(bilder[i]); });
       let t0 = null, sichtbar = false, laeuft = false;
@@ -1332,23 +1332,25 @@ groesse(); beimScrollen.forEach(f => f());
             zeichne(E.led, '#89F52A', 1.01, ruck, oy, 0.35 + 0.65 * Math.max(leuchten, glocke(ph, 0.62, 0.1)));
           } else if (t > 1.5) zeichne(E.led, '#89F52A', 1.01, 0, oy, 1);
         } else {
-          const uc = ab(t, 0, 0.85), ur = ab(t, 0.3, 1.15);
+          // Konsole fällt rein; danach pulsiert das Licht, Funkwellen gehen oben raus
+          const uc = ab(t, 0, 0.9);
           const schwebe = t > 1.3 && offen && !ruhigW ? Math.sin((t - 1.3) * 1.5) * 2 * k : 0;
-          zeichne(E.konsole, '#f0f0f0', aus(uc) * 1.01, 0, (1 - feder(uc)) * -38 * k, 1);
-          zeichne(E.router, '#f0f0f0', aus(ur) * 1.01, 0, (1 - feder(ur)) * -38 * k + schwebe, 1);
+          const cy = (1 - feder(uc)) * -50 * k + schwebe;
+          zeichne(E.konsole, '#f0f0f0', aus(uc) * 1.01, 0, cy, 1);
+          const P = 1.8, ph = t > 1.2 ? ((t - 1.2) % P) / P : 0;
+          if (t > 1.0) {
+            const licht = ruhigW || !offen ? 1 : 0.45 + 0.55 * Math.pow(Math.sin(ph * Math.PI), 2);
+            zeichne(E.licht, '#89F52A', 1.01, 0, cy, licht);
+          }
           if (t > 1.2 && !ruhigW && offen) {
-            const ax = I.antenne[0] * W, ay = I.antenne[1] * H + schwebe, kx = I.konsole[0] * W, ky = I.konsole[1] * H;
-            const w0 = Math.atan2(ky - ay, kx - ax), len = Math.hypot(kx - ax, ky - ay), P = 1.8;
-            let ankunft = 0;
+            const ax = I.welle[0] * W, ay = I.welle[1] * H + cy, w0 = -0.7;           // Wellen nach oben rechts, Richtung Mac
             for (let n = 0; n < 3; n++) {
-              const ph = (((t - 1.2) / P) + n / 3) % 1, rad = 10 * k + ph * len * 0.9, al = Math.sin(ph * Math.PI);
-              ankunft = Math.max(ankunft, glocke(ph, 0.96, 0.08));
-              const anz = Math.round(rad * 0.95 / (2.2 * k)); g.fillStyle = `rgba(137,245,42,${al})`;
+              const q = (ph + n / 3) % 1, rad = 8 * k + q * W * 0.34, al = Math.sin(q * Math.PI);
+              const anz = Math.round(rad * 0.9 / (2.2 * k)); g.fillStyle = `rgba(137,245,42,${al})`;
               for (let ring = 0; ring < 2; ring++) for (let i = -anz; i <= anz; i++) {
-                const w = w0 + i / anz * 0.5, rr = rad + ring * 3 * k; g.fillRect(ax + Math.cos(w) * rr, ay + Math.sin(w) * rr, s * 1.25, s * 1.25);
+                const w = w0 + i / anz * 0.55, rr = rad + ring * 3 * k; g.fillRect(ax + Math.cos(w) * rr, ay + Math.sin(w) * rr, s * 1.25, s * 1.25);
               }
             }
-            if (ankunft > 0) zeichne(E.konsole, '#89F52A', 0.22, 0, 0, ankunft * 0.9);   // Konsole blitzt kurz grün
           }
         }
       }
