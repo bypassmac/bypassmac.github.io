@@ -318,8 +318,10 @@ footer a:hover{color:var(--gruen)}
 #geraete .klebt{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .ger-kopf{text-align:center}
 #geraete .klebt > .huelle{width:100%}
+#geraete .ger-kopf h2{font-size:clamp(36px,5vw,64px)}
+#geraete .ger-kopf .lead{margin-top:10px}
 .ger-kopf .lead{margin-left:auto;margin-right:auto}
-.geraete-buehne{position:relative;margin-top:4vh;aspect-ratio:16/7.2;perspective:1600px;perspective-origin:50% 30%}
+.geraete-buehne{position:relative;margin:3vh auto 0;aspect-ratio:16/7.2;width:min(100%,calc((100svh - 400px) * 16 / 7.2));perspective:1600px;perspective-origin:50% 30%}
 .geraete-buehne .g{position:absolute;bottom:0;height:auto;will-change:transform,opacity;transform-style:preserve-3d;transition:filter .4s}
 .g-disp{left:26%;width:48%;z-index:1}
 .g-air{left:7%;width:31%;z-index:3}
@@ -328,7 +330,20 @@ footer a:hover{color:var(--gruen)}
 .g-studio{left:57.5%;width:12%;z-index:4}
 .geraete-buehne .g:hover{filter:brightness(1.14)}
 .g-name{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--gruen);color:#000;padding:6px 10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
-.ger-text{font-size:clamp(17px,1.8vw,21px);color:#d0d0d0;margin-top:3vh;text-align:center;opacity:0}
+.ger-liste{margin-top:3.5vh;opacity:1}
+.ger-liste ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.ger-liste li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 14px;color:#9a9a9a;opacity:0;transform:translateY(14px);transition:opacity .6s var(--kurve),transform .6s var(--kurve),color .3s}
+.ger-liste li+li{border-left:1px solid var(--linie)}
+.ger-liste li svg{width:40px;height:27px;transition:color .3s,transform .4s var(--kurve)}
+.ger-liste li span{font-size:13px;font-weight:500;color:#d6d6d6;white-space:nowrap}
+.ger-liste li:hover{color:var(--gruen)}
+.ger-liste li:hover svg{transform:translateY(-3px)}
+.ger-liste.da li{opacity:1;transform:none}
+.ger-liste.da li:nth-child(2){transition-delay:.06s}.ger-liste.da li:nth-child(3){transition-delay:.12s}.ger-liste.da li:nth-child(4){transition-delay:.18s}.ger-liste.da li:nth-child(5){transition-delay:.24s}.ger-liste.da li:nth-child(6){transition-delay:.3s}
+.ger-liste p{text-align:center;margin-top:16px;font-size:15px;color:var(--leise);opacity:0;transition:opacity .6s .4s}
+.ger-liste.da p{opacity:1}
+@media (max-width:760px){.ger-liste ul{grid-template-columns:repeat(3,1fr)}.ger-liste li:nth-child(4){border-left:0}.ger-liste li:nth-child(n+4){border-top:1px solid var(--linie)}}
+
 @media (max-width:760px){.geraete-buehne{aspect-ratio:16/9}}
 
 
@@ -506,7 +521,17 @@ footer a:hover{color:var(--gruen)}
         <img class="g g-studio" src="bilder/geraete/studio.png" alt="Mac Studio" data-name="Mac Studio" loading="lazy">
         <span class="g-name" id="gName"></span>
       </div></div>
-      <p class="ger-text huelle" id="gerText">MacBook Neo, MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio. <span class="leise">Any Mac with Apple silicon.</span></p>
+      <div class="ger-liste huelle" id="gerText">
+        <ul>
+          <li><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="10" y="6" width="28" height="18"/><path d="M5 27h38M21 27h6"/></svg><span>MacBook Neo</span></li>
+          <li><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="5" width="30" height="19"/><path d="M4 27h40"/></svg><span>MacBook Air</span></li>
+          <li><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="34" height="21"/><path d="M2 27h44M22 3h4"/></svg><span>MacBook Pro</span></li>
+          <li><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="2" width="32" height="20"/><path d="M8 18h32M21 22v6M16 29h16"/></svg><span>iMac</span></li>
+          <li><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="12" y="17" width="24" height="8"/><path d="M16 21h2M20 21h2"/></svg><span>Mac mini</span></li>
+          <li><svg viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="13" y="11" width="22" height="14"/><path d="M17 21h2M21 21h2M25 21h5"/></svg><span>Mac Studio</span></li>
+        </ul>
+        <p>Any Mac with Apple silicon<span class="punkt"></span></p>
+      </div>
     </div>
   </section>
 
@@ -869,7 +894,7 @@ addEventListener('scroll', () => {
       g.el.style.opacity = Math.min(1, u * 1.6);
     });
     kopf.style.opacity = 1 - seg(p, 0.86, 0.95) * 0;   // Kopf bleibt stehen
-    txt.style.opacity = sanft(seg(p, 0.8, 0.9)); txt.style.transform = `translateY(${(1 - sanft(seg(p, 0.8, 0.9))) * 20}px)`;
+    txt.classList.toggle('da', p > 0.8 || ruhig);
   }
   b.querySelectorAll('.g').forEach(g => {
     g.addEventListener('pointerenter', () => { n.textContent = g.dataset.name; const r = g.getBoundingClientRect(), br = b.getBoundingClientRect(); n.style.left = (r.left - br.left + r.width / 2) + 'px'; n.style.top = Math.max(0, r.top - br.top - 34) + 'px'; n.style.opacity = 1; });
