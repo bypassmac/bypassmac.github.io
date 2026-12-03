@@ -350,12 +350,12 @@ footer a:hover{color:var(--gruen)}
 #geraete .ger-kopf h2{font-size:clamp(36px,5vw,64px)}
 #geraete .ger-kopf .lead{margin-top:10px}
 .ger-kopf .lead{margin-left:auto;margin-right:auto}
-.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:16/7.2;width:min(100%,max(280px,calc((100svh - 400px) * 16 / 7.2)));transform-origin:0 0}
+.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:2400/1043;width:min(100%,max(280px,calc((100svh - 380px) * 2.301)));transform-origin:0 0}
 @media (max-height:500px){#geraete .ger-kopf .lead{display:none}#geraete .ger-kopf h2{font-size:30px}}
-.g-disp img{display:block;width:100%;height:auto}
-.g-disp video{position:absolute;left:2.455%;top:2.91%;width:95.091%;height:68.219%;object-fit:cover;background:#000}
+.g-disp img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}
+.g-disp video{position:absolute;left:30.095%;top:5.682%;width:36.764%;height:47.443%;object-fit:cover;background:#000}
 .geraete-buehne .g{position:absolute;bottom:0;height:auto;transition:filter .4s}
-.g-disp{left:27%;width:46%;z-index:1}
+.g-disp{left:0;width:100%;bottom:0;z-index:1}
 .g-air{left:5%;width:25%;z-index:3}
 .g-pro{right:4%;width:29%;z-index:3}
 .g-mini{left:31.5%;width:10%;z-index:4}
@@ -376,7 +376,7 @@ footer a:hover{color:var(--gruen)}
 .ger-liste.da p{opacity:1}
 @media (max-width:760px){.ger-liste ul{grid-template-columns:repeat(3,1fr)}.ger-liste li:nth-child(4){border-left:0}.ger-liste li:nth-child(n+4){border-top:1px solid var(--linie)}}
 
-@media (max-width:760px){.geraete-buehne{aspect-ratio:16/9}}
+
 
 
 /* ===== Neu: Zahlen ===== */
@@ -667,11 +667,7 @@ footer a:hover{color:var(--gruen)}
         <p class="lead">From MacBook Neo to Mac Studio.</p>
       </div>
       <div class="huelle"><div class="geraete-buehne" id="gerBuehne">
-        <div class="g g-disp" data-name="Studio Display"><img src="bilder/geraete/display.png" alt="Studio Display"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
-        <img class="g g-air" src="bilder/geraete/neo.png" alt="MacBook Neo" data-name="MacBook Neo" loading="lazy">
-        <img class="g g-pro" src="bilder/geraete/pro.png" alt="MacBook Pro" data-name="MacBook Pro" loading="lazy">
-        <img class="g g-mini" src="bilder/geraete/mini.png" alt="Mac mini" data-name="Mac mini" loading="lazy">
-        <img class="g g-studio" src="bilder/geraete/studio.png" alt="Mac Studio" data-name="Mac Studio" loading="lazy">
+        <div class="g g-disp"><img src="bilder/geraete/szene.jpg?v=2" alt="MacBook Neo, Mac mini, Studio Display, Mac Studio and MacBook Pro, each playing a game"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
         <span class="g-name" id="gName"></span>
       </div></div>
       <div class="ger-liste huelle" id="gerText">
@@ -1124,21 +1120,16 @@ addEventListener('scroll', () => {
   const sek = document.getElementById('geraete'), b = document.getElementById('gerBuehne'), n = document.getElementById('gName'), txt = document.getElementById('gerText'), kopf = document.getElementById('gerKopf');
   const disp = b.querySelector('.g-disp'), vid = document.getElementById('gerVid'), klebt = sek.querySelector('.klebt');
   // die anderen Macs kommen dazu, wenn die Kamera weit genug zurück ist (dx/dy = Startversatz in % der Bühne)
-  const R = [
-    { el: b.querySelector('.g-air'),    dx: -14, dy: 0,  t: [0.38, 0.62] },
-    { el: b.querySelector('.g-pro'),    dx: 14,  dy: 0,  t: [0.42, 0.66] },
-    { el: b.querySelector('.g-mini'),   dx: 0,   dy: 12, t: [0.5, 0.72] },
-    { el: b.querySelector('.g-studio'), dx: 0,   dy: 12, t: [0.54, 0.76] }
-  ];
+  const R = [];                                                       // alle Geräte stecken im Gesamtbild
   const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   const sanftAus = u => 1 - Math.pow(1 - u, 3);
   let L = null;
   function messen() {
     b.style.transform = 'none';
     const kl = klebt.getBoundingClientRect(), br = b.getBoundingClientRect(), dr = disp.getBoundingClientRect();
-    const sw = dr.width * 0.95091, sh = dr.height * 0.68219;
+    const sw = dr.width * 0.36764, sh = dr.height * 0.47443;
     if (!sw || !sh) { L = null; return; }
-    const sx = dr.left - br.left + dr.width * 0.02455, sy = dr.top - br.top + dr.height * 0.02910;
+    const sx = dr.left - br.left + dr.width * 0.30095, sy = dr.top - br.top + dr.height * 0.05682;
     L = { bx: br.left - kl.left, by: br.top - kl.top, kw: kl.width, kh: kl.height, mx: sx + sw / 2, my: sy + sh / 2, K: Math.max(kl.width / sw, kl.height / sh) * 1.01 };
   }
   function geraete() {
@@ -1164,7 +1155,7 @@ addEventListener('scroll', () => {
   new IntersectionObserver(e => { if (e[0].isIntersecting && vid.preload !== 'auto') { vid.preload = 'auto'; vid.load(); } }, { rootMargin: '150% 0px' }).observe(sek);
   disp.querySelector('img').addEventListener('load', () => { L = null; geraete(); });
   addEventListener('resize', () => { L = null; geraete(); });
-  b.querySelectorAll('.g').forEach(g => {
+  [].forEach(g => {                                                   // keine Einzel-Geräte mehr
     g.addEventListener('pointerenter', () => { n.textContent = g.dataset.name; const r = g.getBoundingClientRect(), br = b.getBoundingClientRect(); n.style.left = (r.left - br.left + r.width / 2) + 'px'; n.style.top = Math.max(0, r.top - br.top - 34) + 'px'; n.style.opacity = 1; });
     g.addEventListener('pointerleave', () => n.style.opacity = 0);
   });
