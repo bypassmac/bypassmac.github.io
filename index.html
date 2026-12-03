@@ -343,19 +343,19 @@ footer a:hover{color:var(--gruen)}
 .hl-pause svg{width:14px;height:14px}
 
 /* ===== Geräte: Scroll-Animation aus Fotos ===== */
-#geraete{position:relative;height:340vh;margin-top:120px}
+#geraete{position:relative;height:560vh;margin-top:120px}
 #geraete .klebt{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .ger-kopf{text-align:center}
 #geraete .klebt > .huelle{width:100%}
 #geraete .ger-kopf h2{font-size:clamp(36px,5vw,64px)}
 #geraete .ger-kopf .lead{margin-top:10px}
 .ger-kopf .lead{margin-left:auto;margin-right:auto}
-.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:1303/782;width:min(100%,max(280px,calc((100svh - 380px) * 1.666)));transform-origin:0 0}
+.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:5/3;width:min(100%,max(280px,calc((100svh - 380px) * 1.6667)));transform-origin:0 0}
 @media (max-height:500px){#geraete .ger-kopf .lead{display:none}#geraete .ger-kopf h2{font-size:30px}}
-.g-disp img{display:block;width:100%;height:auto}
-.g-disp video{position:absolute;left:13.066%;top:3.077%;width:73.944%;height:68.288%;object-fit:cover;background:#000}
+.g-disp canvas{display:block;width:100%;aspect-ratio:5/3}
+.g-disp video{position:absolute;left:13.067%;top:3.066%;width:73.942%;height:68.304%;object-fit:cover;background:#000;opacity:0}
 .geraete-buehne .g{position:absolute;height:auto;transition:filter .4s}
-.geraete-buehne .g:hover{filter:brightness(1.14)}
+
 .g-name{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--gruen);color:#000;padding:6px 10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
 .ger-liste{margin-top:3.5vh;opacity:1}
 .ger-liste ul{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
@@ -662,7 +662,7 @@ footer a:hover{color:var(--gruen)}
         <p class="lead">From MacBook Neo to Mac Studio.</p>
       </div>
       <div class="huelle"><div class="geraete-buehne" id="gerBuehne">
-        <div class="g g-disp" style="left:0;top:0;width:100%;z-index:1"><img src="bilder/geraete/studio_set_cycles.webp?v=18" alt="Studio Display und Mac Studio"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
+        <div class="g g-disp" style="left:0;top:0;width:100%;z-index:1"><canvas id="gerCanvas" role="img" aria-label="Mac Studio und Studio Display"></canvas><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
         <span class="g-name" id="gName"></span>
       </div></div>
       <div class="ger-liste huelle" id="gerText">
@@ -1110,52 +1110,78 @@ addEventListener('scroll', () => {
   rafHl = requestAnimationFrame(lauf);
 })();
 
-/* ---------- Geräte: Kamera zoomt aus dem Bildschirm heraus ---------- */
+/* ---------- Geräte: Kamerafahrt als Bildfolge (Mac Studio → Logo → Monitor), am Ende Oberlicht aus + Spiel an ---------- */
 (() => {
-  const sek = document.getElementById('geraete'), b = document.getElementById('gerBuehne'), n = document.getElementById('gName'), txt = document.getElementById('gerText'), kopf = document.getElementById('gerKopf');
-  const disp = b.querySelector('.g-disp'), vid = document.getElementById('gerVid'), klebt = sek.querySelector('.klebt');
-  // die anderen Macs kommen dazu, wenn die Kamera weit genug zurück ist (dx/dy = Startversatz in % der Bühne)
-  const R = [];                                                     // ein Bild: Display + Mac Studio
-  const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const sek = document.getElementById('geraete'), txt = document.getElementById('gerText'), kopf = document.getElementById('gerKopf');
+  const vid = document.getElementById('gerVid'), cv = document.getElementById('gerCanvas'), cx = cv.getContext('2d');
+  const N = 240, V = '?v=1', bilder = new Array(N + 1);
+  const pfad = i => `bilder/geraete/anim/f${String(i).padStart(3, '0')}.webp${V}`;
+  const aus = new Image(); aus.decoding = 'async';
+  // Scrollweg → Bild: Drehung + Kran (bis 120), ruhiger Logo-Moment (120–142), Zug zurück (142–222), Ausrollen (–240)
+  const KURVE = [[0, 1], [0.44, 120], [0.56, 142], [0.86, 222], [0.9, 240]];
+  const bildVon = p => { for (let k = 1; k < KURVE.length; k++) { const [a0, f0] = KURVE[k - 1], [a1, f1] = KURVE[k]; if (p <= a1) return f0 + (f1 - f0) * seg(p, a0, a1); } return N; };
   const sanftAus = u => 1 - Math.pow(1 - u, 3);
-  let L = null;
-  function messen() {
-    b.style.transform = 'none';
-    const kl = klebt.getBoundingClientRect(), br = b.getBoundingClientRect(), dr = disp.getBoundingClientRect();
-    const sw = dr.width * 0.73944, sh = dr.height * 0.68288;
-    if (!sw || !sh) { L = null; return; }
-    const sx = dr.left - br.left + dr.width * 0.13066, sy = dr.top - br.top + dr.height * 0.03077;
-    L = { bx: br.left - kl.left, by: br.top - kl.top, kw: kl.width, kh: kl.height, mx: sx + sw / 2, my: sy + sh / 2, K: Math.max(kl.width / sw, kl.height / sh) * 1.01 };
+  function lade(i) {
+    if (bilder[i]) return bilder[i];
+    const im = new Image(); im.decoding = 'async'; im.bereit = false; im.src = pfad(i); bilder[i] = im;
+    const fertig = () => { if (!im.bereit) { im.bereit = true; male(true); } };
+    // Safari bricht decode() bei vielen Bildern manchmal ab → dann auf das normale Laden zurückfallen
+    const ersatz = () => { if (im.complete && im.naturalWidth) fertig(); else im.addEventListener('load', fertig, { once: true }); };
+    if (im.decode) im.decode().then(fertig, ersatz); else im.addEventListener('load', fertig, { once: true });
+    return im;
+  }
+  let geladen = false;
+  function alleLaden() {                                           // grob → fein, damit beim schnellen Scrollen schon Bilder da sind
+    if (geladen) return; geladen = true; aus.onload = () => { letzt = ''; male(true); }; aus.src = `bilder/geraete/anim/f240_aus.webp${V}`;
+    const reihe = []; for (let s = 32; s >= 1; s >>= 1) for (let i = 1; i <= N; i += s) if (!reihe.includes(i)) reihe.push(i);
+    if (!reihe.includes(N)) reihe.splice(1, 0, N);
+    let ri = 0; (function weiter() { reihe.slice(ri, ri + 8).forEach(lade); ri += 8; if (ri < reihe.length) setTimeout(weiter, 40); })();
+  }
+  lade(1);
+  new IntersectionObserver(e => { if (e[0].isIntersecting) { alleLaden(); if (vid.preload !== 'auto') { vid.preload = 'auto'; vid.load(); } } }, { rootMargin: '150% 0px' }).observe(sek);
+  function groesse() {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+    if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
+    male(true);
+  }
+  let pZiel = 0, pAnz = 0, lauf = false, letzt = '';
+  function naechstes(f) {                                          // nächstes geladenes Bild (erst rückwärts, dann vorwärts)
+    for (let d = 0; d < N; d++) { const a = bilder[f - d], b = bilder[f + d]; if (a && a.bereit) return a; if (b && b.bereit) return b; }
+    return null;
+  }
+  function male(erzwingen) {
+    const p = pAnz, f = Math.min(N, Math.max(1, Math.round(bildVon(p)))), im = naechstes(f);
+    const licht = ruhig ? 1 : seg(p, 0.92, 0.95), spiel = ruhig ? 1 : seg(p, 0.94, 0.98);
+    const key = `${im && im.src}|${licht.toFixed(3)}|${cv.width}`;
+    if (im && (erzwingen || key !== letzt)) {
+      letzt = key;
+      cx.globalAlpha = 1; cx.fillStyle = '#000'; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.drawImage(im, 0, 0, cv.width, cv.height);
+      if (licht > 0 && aus.complete && aus.naturalWidth) { cx.globalAlpha = licht; cx.drawImage(aus, 0, 0, cv.width, cv.height); cx.globalAlpha = 1; }
+    }
+    vid.style.opacity = (vid.readyState >= 2 || vid.poster) ? spiel : 0;
+    const kv = ruhig ? 1 : sanftAus(seg(p, 0.86, 0.94));
+    kopf.style.opacity = kv; kopf.style.transform = `translateY(${(1 - kv) * 24}px)`;
+    txt.classList.toggle('da', p > 0.95 || ruhig);
+    const r = sek.getBoundingClientRect(), sichtbar = r.bottom > 0 && r.top < innerHeight;
+    if (spiel > 0 && sichtbar && !ruhig) { if (vid.paused) vid.play().catch(() => {}); } else if (!vid.paused) vid.pause();
+  }
+  function tick() {
+    pAnz += (pZiel - pAnz) * 0.16;
+    if (Math.abs(pZiel - pAnz) < 0.0004) pAnz = pZiel;
+    male(false);
+    if (pAnz !== pZiel) requestAnimationFrame(tick); else lauf = false;
   }
   function geraete() {
-    const r = sek.getBoundingClientRect(), sichtbar = r.bottom > 0 && r.top < innerHeight;
-    if (!sichtbar) { if (!vid.paused) vid.pause(); return; }
-    if (!L || !L.kw) messen();
-    if (!L) return;
-    const p = klemm(-r.top / (r.height - innerHeight)), bw = b.clientWidth, bh = b.clientHeight;
-    const u = ruhig ? 1 : ease(seg(p, 0.06, 0.6));
-    const k = Math.pow(L.K, 1 - u);
-    const cx = L.kw / 2 + (L.bx + L.mx - L.kw / 2) * u, cy = L.kh / 2 + (L.by + L.my - L.kh / 2) * u;
-    b.style.transform = `translate(${cx - L.bx - k * L.mx}px, ${cy - L.by - k * L.my}px) scale(${k})`;
-    R.forEach(g => {
-      const v = ruhig ? 1 : sanftAus(seg(p, g.t[0], g.t[1]));
-      g.el.style.opacity = v;
-      g.el.style.transform = `translate(${g.dx * bw / 100 * (1 - v)}px, ${g.dy * bh / 100 * (1 - v)}px)`;
-    });
-    const kv = ruhig ? 1 : sanftAus(seg(p, 0.5, 0.7));
-    kopf.style.opacity = kv; kopf.style.transform = `translateY(${(1 - kv) * 24}px)`;
-    txt.classList.toggle('da', p > 0.76 || ruhig);
-    if (vid.paused && !ruhig) vid.play().catch(() => {});
+    const r = sek.getBoundingClientRect();
+    if (r.bottom < -innerHeight || r.top > innerHeight * 2) { if (!vid.paused) vid.pause(); return; }
+    pZiel = ruhig ? 1 : klemm(-r.top / (r.height - innerHeight));
+    if (ruhig) { pAnz = 1; male(true); return; }
+    if (!lauf) { lauf = true; requestAnimationFrame(tick); }
   }
-  new IntersectionObserver(e => { if (e[0].isIntersecting && vid.preload !== 'auto') { vid.preload = 'auto'; vid.load(); } }, { rootMargin: '150% 0px' }).observe(sek);
-  disp.querySelector('img').addEventListener('load', () => { L = null; geraete(); });
-  addEventListener('resize', () => { L = null; geraete(); });
-  [].forEach(g => {                                                   // keine Einzel-Geräte mehr
-    g.addEventListener('pointerenter', () => { n.textContent = g.dataset.name; const r = g.getBoundingClientRect(), br = b.getBoundingClientRect(); n.style.left = (r.left - br.left + r.width / 2) + 'px'; n.style.top = Math.max(0, r.top - br.top - 34) + 'px'; n.style.opacity = 1; });
-    g.addEventListener('pointerleave', () => n.style.opacity = 0);
-  });
+  addEventListener('resize', groesse);
   beimScrollen.push(geraete);
-  geraete();
+  groesse(); geraete();
 })();
 
 /* ---------- Zahlen zählen hoch ---------- */
