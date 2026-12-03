@@ -522,9 +522,7 @@ footer a:hover{color:var(--gruen)}
 }
 
 /* App-Icons statt Strichzeichnung */
-#wege .w-art .w2-cv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-#wege .w-art .w2-karte{width:min(100%,600px);aspect-ratio:400/138}
-#wege .w-art .w2-remote{height:100%;max-width:96%;aspect-ratio:330/450}
+#wege .w-art .w2-cv{position:absolute;left:0;top:0;image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -1281,10 +1279,19 @@ groesse(); beimScrollen.forEach(f => f());
   const haelften = [...document.querySelectorAll('#wege .w-half')]; if (!haelften.length) return;
   const ruhigW = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lade = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-  const punkte = im => {
-    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
-    const d = g.getImageData(0, 0, c.width, c.height).data, p = [];
-    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 128) p.push([x, y, Math.random()]);
+  // Graustufen-Vorlage → Punkt-Raster in genau der benötigten Größe (geordnetes Dithering wie in der App)
+  const BAYER = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,
+                 3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21].map(v => v / 64 + 1 / 128);
+  const MASKEN = ['led', 'logo', 'licht'];
+  const rastere = (im, gw, gh, maske) => {
+    const c = document.createElement('canvas'); c.width = gw; c.height = gh; const g = c.getContext('2d');
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, gw, gh);
+    const d = g.getImageData(0, 0, gw, gh).data, p = [];
+    for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+      const i = (y * gw + x) * 4, a = d[i + 3] / 255, v = d[i] / 255;
+      const an = maske ? a > 0.4 : (a > 0.25 && v > BAYER[(y & 7) * 8 + (x & 7)]);
+      if (an) { let hsh = (x * 374761393 + y * 668265263) | 0; hsh = (hsh ^ (hsh >>> 13)) * 1274126177; p.push([x, y, ((hsh ^ (hsh >>> 16)) >>> 0) / 4294967296]); }
+    }
     return p;
   };
   const klemm01 = u => Math.min(1, Math.max(0, u));
@@ -1296,16 +1303,27 @@ groesse(); beimScrollen.forEach(f => f());
     const cv = h.querySelector('.w2-cv'); if (!cv) return;
     const sz = cv.dataset.szene, I = info[sz], namen = sz === 'karte' ? ['hdmi', 'usb', 'koerper', 'led', 'logo'] : ['konsole', 'licht'];
     Promise.all(namen.map(n => lade(`bilder/wege/${sz}_${n}.png`))).then(bilder => {
-      const E = {}; namen.forEach((n, i) => { if (bilder[i]) E[n] = punkte(bilder[i]); });
+      let E = {}, rasterGroesse = '';
       let t0 = null, sichtbar = false, laeuft = false;
       function male(t) {
-        const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * k), H = Math.round(r.height * k);
-        if (!W || !H) return;
-        if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-        const g = cv.getContext('2d'), f = W / I.w, s = Math.max(1, f * 0.82);
+        // Punkt-Raster passend zur Fläche: Rasterweite = ganze Geräte-Pixel, Punkte werden für genau diese Größe erzeugt → keine Streifen
+        const box = cv.parentElement, k = devicePixelRatio || 1, bw = box.clientWidth, bh = box.clientHeight;
+        if (!bw || !bh) return;
+        const maxB = sz === 'karte' ? Math.min(bw, 600) : bw * 0.96;
+        const massstab = Math.min(maxB / I.w, bh / I.h), f = Math.round(k) + 1;
+        const gw = Math.max(20, Math.floor(I.w * massstab * k / f)), gh = Math.round(gw * I.h / I.w);
+        const W = gw * f, H = gh * f;
+        if (rasterGroesse !== gw + 'x' + gh) { rasterGroesse = gw + 'x' + gh; E = {}; namen.forEach((n, i) => { if (bilder[i]) E[n] = rastere(bilder[i], gw, gh, MASKEN.includes(n)); }); }
+        if (cv.width !== W || cv.height !== H) {
+          cv.width = W; cv.height = H; cv.style.width = W / k + 'px'; cv.style.height = H / k + 'px';
+        }
+        const lx = Math.round((bw - W / k) / 2 * k) / k, ly = Math.round((bh - H / k) / 2 * k) / k;
+        if (cv._lx !== lx || cv._ly !== ly) { cv._lx = lx; cv._ly = ly; cv.style.left = lx + 'px'; cv.style.top = ly + 'px'; }
+        const g = cv.getContext('2d'), s = f >= 3 ? f - 1 : f;
         g.clearRect(0, 0, W, H);
         const zeichne = (pts, farbe, anteil, dx, dy, alpha, filter) => {
           if (!pts || anteil <= 0 || alpha <= 0) return; g.globalAlpha = Math.min(1, alpha); g.fillStyle = farbe;
+          dx = Math.round(dx); dy = Math.round(dy);
           for (const p of pts) if (p[2] <= anteil && (!filter || filter(p))) g.fillRect(p[0] * f + dx, p[1] * f + dy, s, s);
           g.globalAlpha = 1;
         };
@@ -1348,7 +1366,7 @@ groesse(); beimScrollen.forEach(f => f());
               const q = (ph + n / 3) % 1, rad = 8 * k + q * W * 0.34, al = Math.sin(q * Math.PI);
               const anz = Math.round(rad * 0.9 / (2.2 * k)); g.fillStyle = `rgba(137,245,42,${al})`;
               for (let ring = 0; ring < 2; ring++) for (let i = -anz; i <= anz; i++) {
-                const w = w0 + i / anz * 0.55, rr = rad + ring * 3 * k; g.fillRect(ax + Math.cos(w) * rr, ay + Math.sin(w) * rr, s * 1.25, s * 1.25);
+                const w = w0 + i / anz * 0.55, rr = rad + ring * 3 * k; g.fillRect(Math.round(ax + Math.cos(w) * rr), Math.round(ay + Math.sin(w) * rr), s, s);
               }
             }
           }
@@ -1367,7 +1385,7 @@ groesse(); beimScrollen.forEach(f => f());
       new IntersectionObserver(es => es.forEach(e => { sichtbar = e.isIntersecting; if (sichtbar) start(t0 === null); }), { threshold: .2 }).observe(h);
       let war = h.classList.contains('w-on');
       new MutationObserver(() => { const an = h.classList.contains('w-on'); if (an && !war && sichtbar) start(true); else if (sichtbar) start(false); war = an; }).observe(h, { attributes: true, attributeFilter: ['class'] });
-      new ResizeObserver(() => { if (!laeuft && t0 !== null) male(99); }).observe(cv);
+      new ResizeObserver(() => { if (!laeuft && t0 !== null) male(99); }).observe(cv.parentElement);
     });
   }));
 })();
