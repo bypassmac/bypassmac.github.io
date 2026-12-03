@@ -818,7 +818,7 @@ function male(erzwingen, pVor) {
 addEventListener('resize', groesse);
 let wartet = false;
 addEventListener('scroll', () => {
-  const y = scrollY; if (Math.abs(y - letzteY) > 8) { kopf.classList.toggle('weg', y > letzteY && y > 200); letzteY = y; }
+  /* Kopfzeile bleibt immer sichtbar */
   anstossen(); if (!wartet) { wartet = true; requestAnimationFrame(() => { wartet = false; beimScrollen.forEach(f => f()); }); }
 }, { passive: true });
 
