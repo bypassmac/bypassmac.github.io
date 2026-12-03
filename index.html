@@ -927,14 +927,14 @@ function setzeVideo() {
 const titel = document.getElementById('titel');
 // Hero läuft automatisch: ein kleines Stück runterscrollen startet die Animation (Zeit statt Scrollweg),
 // ganz nach oben zurück lässt sie rückwärts laufen
-const DAUER = 3.4;                                   // Sekunden für den ganzen Ablauf
+const DAUER = 1.8;                                   // Sekunden für den ganzen Ablauf (auf)
 let pAnz = 0, tAnz = 0, laeuft = false, tLetzt = 0;
 const weich = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 function bewege(jetzt) {
   const r = buehne.getBoundingClientRect(), s = klemm(-r.top / Math.max(1, r.height - innerHeight));
   const ziel = (s > 0.004 || scrollY > 24) ? 1 : 0;
   const dt = tLetzt ? Math.min(0.05, (jetzt - tLetzt) / 1000) : 0; tLetzt = jetzt;
-  if (ruhig) tAnz = ziel; else tAnz = ziel > tAnz ? Math.min(ziel, tAnz + dt / DAUER) : Math.max(ziel, tAnz - dt / (DAUER * 0.7));
+  if (ruhig) tAnz = ziel; else tAnz = ziel > tAnz ? Math.min(ziel, tAnz + dt / DAUER) : Math.max(ziel, tAnz - dt / (DAUER * 0.6));
   pAnz = ruhig ? tAnz : weich(tAnz);
   male(false, pAnz);
   if (tAnz !== ziel) requestAnimationFrame(bewege); else { laeuft = false; tLetzt = 0; }
