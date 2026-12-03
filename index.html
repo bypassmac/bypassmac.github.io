@@ -624,7 +624,7 @@ footer a:hover{color:var(--gruen)}
         <span><span class="mono">Capture card</span><span class="w-name">HDMI, straight in.</span></span>
         <span class="w-plus" aria-hidden="true"></span>
       </button></h3>
-      <div class="w-art" aria-hidden="true"><canvas class="w2-cv w2-karte" data-quelle="bilder/wege/karte.png" data-schritt="1"></canvas></div>
+      <div class="w-art" aria-hidden="true"><canvas class="w2-cv w2-karte" data-szene="karte"></canvas></div>
       <div class="w-det" id="w-det-karte">
         <div class="w-det-in">
           <div class="w-chain"><span style="--i:0">Console</span><i style="--i:0"></i><span style="--i:1">Card</span><i style="--i:1"></i><span style="--i:2">USB</span><i style="--i:2"></i><span class="w-ziel" style="--i:3">Bypass</span></div>
@@ -643,7 +643,7 @@ footer a:hover{color:var(--gruen)}
         <span><span class="mono">Remote Play</span><span class="w-name">No extra hardware.</span></span>
         <span class="w-plus" aria-hidden="true"></span>
       </button></h3>
-      <div class="w-art" aria-hidden="true"><canvas class="w2-cv w2-remote" data-quelle="bilder/wege/remote.png" data-schritt="1"></canvas></div>
+      <div class="w-art" aria-hidden="true"><canvas class="w2-cv w2-remote" data-szene="remote"></canvas></div>
       <div class="w-det" id="w-det-remote">
         <div class="w-det-in">
           <div class="w-chain"><span style="--i:0">PlayStation · Xbox</span><i style="--i:0"></i><span style="--i:1">Network</span><i style="--i:1"></i><span style="--i:2">Mac</span><i style="--i:2"></i><span class="w-ziel" style="--i:3">Bypass</span></div>
@@ -1276,70 +1276,98 @@ groesse(); beimScrollen.forEach(f => f());
   });
   split.addEventListener('pointerleave', function () { tx = 0; ty = 0; nudge(); });
 })();
-/* ---------- Zwei Wege: App-Icons in Punkt-Optik (Karte baut sich auf, Radar dreht) ---------- */
+/* ---------- Zwei Wege: Punkt-Ebenen aus Blender – Karte fällt rein, Kabel rasten ein, Daten laufen durch ---------- */
 (() => {
   const haelften = [...document.querySelectorAll('#wege .w-half')]; if (!haelften.length) return;
-  const dpr = () => Math.min(2, devicePixelRatio || 1);
-  const zufall = (i => () => (i = (i * 16807) % 2147483647) / 2147483647)(7);
-  /* Capture Card: Punkte erscheinen in zufälliger Reihenfolge, dann kurzer Scan-Strich */
-  function karte(cv) {
-    const im = new Image(); im.src = cv.dataset.quelle; let pkt = null, start = 0;
-    im.onload = () => {
-      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
-      const d = g.getImageData(0, 0, c.width, c.height).data, S = +(cv.dataset.schritt || 3); pkt = [];
-      for (let y = 0; y < c.height; y += S) for (let x = 0; x < c.width; x += S) { const a = d[(y * c.width + x) * 4 + 3]; if (a > 40) pkt.push([x, y, a / 255, zufall()]); }
-      pkt.sort((a, b) => a[3] - b[3]); cv._w = c.width; cv._h = c.height; cv._S = S; male(0);
-    };
-    function male(u) {
-      if (!pkt) return; const r = cv.getBoundingClientRect(), k = dpr(); cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k);
-      const g = cv.getContext('2d'), f = cv.width / cv._w, n = Math.floor(pkt.length * Math.min(1, u)), s = Math.max(1, cv._S * f * 0.82);
-      g.clearRect(0, 0, cv.width, cv.height);
-      for (let i = 0; i < n; i++) { const p = pkt[i]; g.fillStyle = `rgba(240,240,240,${p[2]})`; g.fillRect(p[0] * f, p[1] * f, s, s); }
-    }
-    let laeuft = false;
-    cv._lauf = () => { laeuft = true; start = performance.now(); (function f(t) { const u = (t - start) / 1100; male(u); if (u < 1) requestAnimationFrame(f); else { laeuft = false; male(2); } })(start); };
-    new ResizeObserver(() => { if (!laeuft) male(2); }).observe(cv);
-    cv._fertig = () => male(2);
-  }
-  /* Radar: gepunktete Ringe, drehender Strahl aus Punkten, gefundene Konsolen als Quadrate */
-  function radar(cv) {
-    const ziele = [[0.62, -0.9], [0.4, 2.2], [0.78, 3.9]]; let a0 = performance.now(), sichtbar = false, gefunden = 0;
-    function male(t) {
-      const box = cv.parentElement, seite = Math.max(40, Math.min(box.clientWidth * 0.9, box.clientHeight * 0.92)), k = dpr();
-      if (cv._seite !== seite) { cv._seite = seite; cv.style.width = cv.style.height = seite + 'px'; cv.width = cv.height = Math.round(seite * k); }
-      const g = cv.getContext('2d'), W = cv.width, M = W / 2, R = W / 2 - 2 * k, P = 2.2 * k; g.clearRect(0, 0, W, W);
-      g.fillStyle = 'rgba(235,235,235,.85)';
-      [1, .72, .44].forEach(q => { const rr = R * q, n = Math.round(rr / (2.6 * k)); for (let i = 0; i < n; i++) { const w = i / n * Math.PI * 2; g.fillRect(M + Math.cos(w) * rr, M + Math.sin(w) * rr, k, k); } });
-      for (let i = -R; i <= R; i += 4 * k) { g.fillRect(M + i, M, k, k); g.fillRect(M, M + i, k, k); }
-      const w = ((t - a0) / 2600) * Math.PI * 2;                       // eine Umdrehung in 2,6 s
-      for (let yy = -R; yy <= R; yy += P) for (let xx = -R; xx <= R; xx += P) {
-        const d = Math.hypot(xx, yy); if (d > R) continue;
-        let h = w - Math.atan2(yy, xx); h = ((h % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        if (h < 1.1) { const dichte = 1 - h / 1.1; if (((xx / P + yy / P) & 1) === 0 || dichte > .55) { g.fillStyle = `rgba(240,240,240,${dichte * .85})`; g.fillRect(M + xx, M + yy, k, k); } }
-      }
-      g.fillStyle = '#f0f0f0';
-      g.save(); g.translate(M, M); g.rotate(w); g.fillRect(0, -k * .6, R, k * 1.2); g.restore();
-      ziele.forEach(([q, wz], i) => {
-        let h = w - wz; h = ((h % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-        if (w > wz && i >= gefunden) gefunden = i + 1;
-        if (i < gefunden) { const x = M + Math.cos(wz) * R * q, y = M + Math.sin(wz) * R * q, s = 7 * k, hell = Math.max(.35, 1 - h / 4);
-          g.fillStyle = i === 0 ? `rgba(137,245,42,${hell})` : `rgba(200,200,200,${hell * .8})`; g.fillRect(x - s / 2, y - s / 2, s, s); }
-      });
-    }
-    (function lauf(t) { if (sichtbar) male(t); requestAnimationFrame(lauf); })(performance.now());
-    cv._lauf = () => { a0 = performance.now(); gefunden = 0; };
-    cv._sichtbar = v => { sichtbar = v; };
-    cv._fertig = () => male(a0 + 1800);
-  }
   const ruhigW = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  haelften.forEach(h => {
-    const cv = h.querySelector('.w2-cv'); if (!cv) return; cv.dataset.radar ? radar(cv) : karte(cv);
-    if (ruhigW) { cv._fertig && setTimeout(cv._fertig, 300); return; }
-    let war = false;
-    const pruefe = () => { const an = h.classList.contains('w-on'); if (an && !war) cv._lauf(); war = an; };
-    new MutationObserver(pruefe).observe(h, { attributes: true, attributeFilter: ['class'] });
-    new IntersectionObserver(es => es.forEach(e => { if (cv._sichtbar) cv._sichtbar(e.isIntersecting); if (e.isIntersecting && !cv._einmal) { cv._einmal = 1; cv._lauf(); } }), { threshold: .2 }).observe(h);
-  });
+  const lade = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  const punkte = im => {
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data, p = [];
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 128) p.push([x, y, Math.random()]);
+    return p;
+  };
+  const klemm01 = u => Math.min(1, Math.max(0, u));
+  const aus = u => { u = klemm01(u); return 1 - Math.pow(1 - u, 3); };
+  const feder = u => { u = klemm01(u); const c = 1.9; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };  // leichtes Überschwingen
+  const ab = (t, a, b) => klemm01((t - a) / (b - a));
+  const glocke = (x, m, b) => Math.max(0, 1 - Math.abs(x - m) / b);
+  fetch('bilder/wege/ebenen.json').then(r => r.json()).then(info => haelften.forEach(h => {
+    const cv = h.querySelector('.w2-cv'); if (!cv) return;
+    const sz = cv.dataset.szene, I = info[sz], namen = sz === 'karte' ? ['hdmi', 'usb', 'koerper', 'led', 'logo'] : ['konsole', 'router'];
+    Promise.all(namen.map(n => lade(`bilder/wege/${sz}_${n}.png`))).then(bilder => {
+      const E = {}; namen.forEach((n, i) => { if (bilder[i]) E[n] = punkte(bilder[i]); });
+      let t0 = null, sichtbar = false, laeuft = false;
+      function male(t) {
+        const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * k), H = Math.round(r.height * k);
+        if (!W || !H) return;
+        if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+        const g = cv.getContext('2d'), f = W / I.w, s = Math.max(1, f * 0.82);
+        g.clearRect(0, 0, W, H);
+        const zeichne = (pts, farbe, anteil, dx, dy, alpha, filter) => {
+          if (!pts || anteil <= 0 || alpha <= 0) return; g.globalAlpha = Math.min(1, alpha); g.fillStyle = farbe;
+          for (const p of pts) if (p[2] <= anteil && (!filter || filter(p))) g.fillRect(p[0] * f + dx, p[1] * f + dy, s, s);
+          g.globalAlpha = 1;
+        };
+        const offen = h.classList.contains('w-on');
+        if (sz === 'karte') {
+          const uk = ab(t, 0, 0.85), fall = (1 - feder(uk)) * -42 * k;                 // Karte fällt mit Nachfedern rein
+          const uh = feder(ab(t, 0.7, 1.25)), uu = feder(ab(t, 1.0, 1.55));             // Kabel rasten mit Überschwingen ein
+          const ruck = (glocke(t, 1.2, 0.12) - glocke(t, 1.5, 0.12)) * 3 * k;          // kleiner Ruck beim Einstecken
+          const schwebe = t > 1.8 && offen && !ruhigW ? Math.sin((t - 1.8) * 1.7) * 2.2 * k : 0;
+          const weg = (a, b) => [(b[0] - a[0]) * W, (b[1] - a[1]) * H];
+          const dh = weg(I.hdmi_a, I.hdmi_b), du = weg(I.usb_a, I.usb_b);
+          const oy = fall + schwebe;
+          zeichne(E.hdmi, '#f0f0f0', 1.01, dh[0] * 1.3 * (1 - uh), dh[1] * 1.3 * (1 - uh) + schwebe, ab(t, 0.7, 0.95));
+          zeichne(E.usb, '#f0f0f0', 1.01, du[0] * 1.3 * (1 - uu), du[1] * 1.3 * (1 - uu) + schwebe, ab(t, 1.0, 1.25));
+          zeichne(E.koerper, '#f0f0f0', aus(uk) * 1.01, ruck, oy, 1);
+          // Datenpakete: HDMI rein → Logo + LED leuchten → USB raus (Takt 2,4 s)
+          if (t > 1.7 && !ruhigW) {
+            const P = 2.4, ph = ((t - 1.7) % P) / P, xa = I.hdmi_a[0] * W, xb = I.usb_a[0] * W;
+            const bH = 26 * k;
+            if (ph < 0.42) { const x = (ph / 0.42) * xa; zeichne(E.hdmi, '#89F52A', 1.01, 0, schwebe, 1, p => Math.abs(p[0] * f - x) < bH); }
+            const leuchten = glocke(ph, 0.5, 0.14);
+            if (leuchten > 0) { zeichne(E.logo, '#89F52A', 1.01, ruck, oy, leuchten); }
+            if (ph > 0.55) { const x = xb + ((ph - 0.55) / 0.45) * (W - xb); zeichne(E.usb, '#89F52A', 1.01, 0, schwebe, 1, p => Math.abs(p[0] * f - x) < bH); }
+            zeichne(E.led, '#89F52A', 1.01, ruck, oy, 0.35 + 0.65 * Math.max(leuchten, glocke(ph, 0.62, 0.1)));
+          } else if (t > 1.5) zeichne(E.led, '#89F52A', 1.01, 0, oy, 1);
+        } else {
+          const uc = ab(t, 0, 0.85), ur = ab(t, 0.3, 1.15);
+          const schwebe = t > 1.3 && offen && !ruhigW ? Math.sin((t - 1.3) * 1.5) * 2 * k : 0;
+          zeichne(E.konsole, '#f0f0f0', aus(uc) * 1.01, 0, (1 - feder(uc)) * -38 * k, 1);
+          zeichne(E.router, '#f0f0f0', aus(ur) * 1.01, 0, (1 - feder(ur)) * -38 * k + schwebe, 1);
+          if (t > 1.2 && !ruhigW && offen) {
+            const ax = I.antenne[0] * W, ay = I.antenne[1] * H + schwebe, kx = I.konsole[0] * W, ky = I.konsole[1] * H;
+            const w0 = Math.atan2(ky - ay, kx - ax), len = Math.hypot(kx - ax, ky - ay), P = 1.8;
+            let ankunft = 0;
+            for (let n = 0; n < 3; n++) {
+              const ph = (((t - 1.2) / P) + n / 3) % 1, rad = 10 * k + ph * len * 0.9, al = Math.sin(ph * Math.PI);
+              ankunft = Math.max(ankunft, glocke(ph, 0.96, 0.08));
+              const anz = Math.round(rad * 0.95 / (2.2 * k)); g.fillStyle = `rgba(137,245,42,${al})`;
+              for (let ring = 0; ring < 2; ring++) for (let i = -anz; i <= anz; i++) {
+                const w = w0 + i / anz * 0.5, rr = rad + ring * 3 * k; g.fillRect(ax + Math.cos(w) * rr, ay + Math.sin(w) * rr, s * 1.25, s * 1.25);
+              }
+            }
+            if (ankunft > 0) zeichne(E.konsole, '#89F52A', 0.22, 0, 0, ankunft * 0.9);   // Konsole blitzt kurz grün
+          }
+        }
+      }
+      function schleife(now) {
+        const t = (now - t0) / 1000; male(t);
+        const weiter = sichtbar && (t < 2 || (h.classList.contains('w-on') && !ruhigW));
+        if (weiter) requestAnimationFrame(schleife); else laeuft = false;
+      }
+      function start(neu) {
+        if (ruhigW) { male(99); return; }
+        if (neu || t0 === null) t0 = performance.now();
+        if (!laeuft) { laeuft = true; requestAnimationFrame(schleife); }
+      }
+      new IntersectionObserver(es => es.forEach(e => { sichtbar = e.isIntersecting; if (sichtbar) start(t0 === null); }), { threshold: .2 }).observe(h);
+      let war = h.classList.contains('w-on');
+      new MutationObserver(() => { const an = h.classList.contains('w-on'); if (an && !war && sichtbar) start(true); else if (sichtbar) start(false); war = an; }).observe(h, { attributes: true, attributeFilter: ['class'] });
+      new ResizeObserver(() => { if (!laeuft && t0 !== null) male(99); }).observe(cv);
+    });
+  }));
 })();
 </script>
 <link rel="stylesheet" href="tour/tour.css">
