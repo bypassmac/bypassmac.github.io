@@ -324,7 +324,7 @@ footer a:hover{color:var(--gruen)}
 #geraete .ger-kopf .lead{margin-top:10px}
 .ger-kopf .lead{margin-left:auto;margin-right:auto}
 .geraete-buehne{position:relative;margin:3vh auto 0;aspect-ratio:16/7.2;width:min(100%,calc((100svh - 400px) * 16 / 7.2));perspective:1600px;perspective-origin:50% 30%}
-.geraete-buehne .g{position:absolute;bottom:0;height:auto;will-change:transform,opacity;transform-style:preserve-3d;transition:filter .4s}
+.geraete-buehne .g{position:absolute;bottom:0;height:auto;will-change:transform,opacity;transform-origin:50% 50%;transition:filter .4s}
 .g-disp{left:26%;width:48%;z-index:1}
 .g-air{left:7%;width:31%;z-index:3}
 .g-pro{right:7%;width:31%;z-index:3}
@@ -879,28 +879,35 @@ addEventListener('scroll', () => {
   zeige(0, false);
 })();
 
-/* ---------- Geräte: setzen sich beim Scrollen zusammen ---------- */
+/* ---------- Geräte: fächern sich beim Scrollen auf und setzen sich zusammen ---------- */
 (() => {
-  const sek = document.getElementById('geraete'), b = document.getElementById('gerBuehne'), n = document.getElementById('gName'), kopf = document.getElementById('gerKopf'), txt = document.getElementById('gerText');
-  // Start (x, y in % der Bühne, z in px, Drehung) und Zeitfenster je Gerät
+  const sek = document.getElementById('geraete'), b = document.getElementById('gerBuehne'), n = document.getElementById('gName'), txt = document.getElementById('gerText');
+  // Fächer wie Karten in der Hand: Winkel je Gerät (links → rechts)
   const G = [
-    { el: b.querySelector('.g-disp'),   von: [0, 40, -900, 14, 0],  t: [0.04, 0.4] },
-    { el: b.querySelector('.g-air'),    von: [-80, 6, 300, 0, 38],  t: [0.18, 0.55] },
-    { el: b.querySelector('.g-pro'),    von: [80, 6, 300, 0, -38],  t: [0.24, 0.6] },
-    { el: b.querySelector('.g-mini'),   von: [-30, 70, 500, -25, 20], t: [0.42, 0.74] },
-    { el: b.querySelector('.g-studio'), von: [30, 70, 500, -25, -20], t: [0.48, 0.8] }
+    { el: b.querySelector('.g-air'),    w: -44 },
+    { el: b.querySelector('.g-mini'),   w: -22 },
+    { el: b.querySelector('.g-disp'),   w: 0 },
+    { el: b.querySelector('.g-studio'), w: 22 },
+    { el: b.querySelector('.g-pro'),    w: 44 }
   ];
-  const ease = u => 1 - Math.pow(1 - u, 3);
+  const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   function geraete() {
     const r = sek.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const p = klemm(-r.top / (r.height - innerHeight)), bw = b.clientWidth, bh = b.clientHeight;
+    const auf = ruhig ? 1 : ease(seg(p, 0.04, 0.42));      // Fächer öffnet sich
+    const zu  = ruhig ? 1 : ease(seg(p, 0.5, 0.84));       // in die Reihe
+    const R = bh * 1.0, px = bw / 2, py = bh * 0.42 + R;   // Drehpunkt unter der Bühne
     G.forEach(g => {
-      const u = ruhig ? 1 : ease(seg(p, g.t[0], g.t[1])), v = 1 - u, [x, y, z, rx, ry] = g.von;
-      g.el.style.transform = `translate3d(${x * bw / 100 * v}px, ${y * bh / 100 * v}px, ${z * v}px) rotateX(${rx * v}deg) rotateY(${ry * v}deg)`;
-      g.el.style.opacity = Math.min(1, u * 1.6);
+      const el = g.el, ew = el.offsetWidth || 1, eh = el.offsetHeight || 1;
+      const cx = el.offsetLeft + ew / 2, cy = el.offsetTop + eh / 2;
+      const s = 0.78;                                       // im Fächer etwas kleiner
+      const th = g.w * auf * Math.PI / 180;
+      const fx = px + R * Math.sin(th), fy = py - R * Math.cos(th);
+      const v = 1 - zu;
+      el.style.transform = `translate(${(fx - cx) * v}px, ${(fy - cy) * v}px) rotate(${g.w * auf * v}deg) scale(${s + (1 - s) * zu})`;
+      el.style.opacity = ruhig ? 1 : Math.min(1, seg(p, 0, 0.08) * 1.2 + 0.0001);
     });
-    kopf.style.opacity = 1 - seg(p, 0.86, 0.95) * 0;   // Kopf bleibt stehen
-    txt.classList.toggle('da', p > 0.8 || ruhig);
+    txt.classList.toggle('da', p > 0.84 || ruhig);
   }
   b.querySelectorAll('.g').forEach(g => {
     g.addEventListener('pointerenter', () => { n.textContent = g.dataset.name; const r = g.getBoundingClientRect(), br = b.getBoundingClientRect(); n.style.left = (r.left - br.left + r.width / 2) + 'px'; n.style.top = Math.max(0, r.top - br.top - 34) + 'px'; n.style.opacity = 1; });
