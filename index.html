@@ -313,19 +313,22 @@ footer a:hover{color:var(--gruen)}
 .hl-pause:hover{background:#141414}
 .hl-pause svg{width:14px;height:14px}
 
-/* ===== Geräte (Gruppe wie bei Apple) ===== */
-.geraete-buehne{position:relative;margin-top:56px;aspect-ratio:16/7.2;overflow:hidden}
-.geraete-buehne .g{position:absolute;bottom:0;height:auto;transition:transform .6s var(--kurve),filter .4s}
-.g-disp{left:50%;width:48%;transform:translateX(-50%);z-index:1}
+/* ===== Geräte: Scroll-Animation aus Fotos ===== */
+#geraete{position:relative;height:280vh;margin-top:120px}
+#geraete .klebt{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.ger-kopf{text-align:center}
+#geraete .klebt > .huelle{width:100%}
+.ger-kopf .lead{margin-left:auto;margin-right:auto}
+.geraete-buehne{position:relative;margin-top:4vh;aspect-ratio:16/7.2;perspective:1600px;perspective-origin:50% 30%}
+.geraete-buehne .g{position:absolute;bottom:0;height:auto;will-change:transform,opacity;transform-style:preserve-3d;transition:filter .4s}
+.g-disp{left:26%;width:48%;z-index:1}
 .g-air{left:7%;width:31%;z-index:3}
 .g-pro{right:7%;width:31%;z-index:3}
 .g-mini{left:32.5%;width:8.5%;z-index:4}
 .g-studio{left:57.5%;width:12%;z-index:4}
-.geraete-buehne .g:hover{filter:brightness(1.12)}
-.g-air:hover,.g-pro:hover,.g-mini:hover,.g-studio:hover{transform:translateY(-6px)}
-.g-disp:hover{transform:translateX(-50%) translateY(-6px)}
+.geraete-buehne .g:hover{filter:brightness(1.14)}
 .g-name{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--gruen);color:#000;padding:6px 10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
-.ger-text{font-size:clamp(17px,1.8vw,21px);color:#d0d0d0;margin-top:26px;text-align:center}
+.ger-text{font-size:clamp(17px,1.8vw,21px);color:#d0d0d0;margin-top:3vh;text-align:center;opacity:0}
 @media (max-width:760px){.geraete-buehne{aspect-ratio:16/9}}
 
 
@@ -487,22 +490,24 @@ footer a:hover{color:var(--gruen)}
     </div>
   </section>
 
-  <!-- Geräte: läuft auf jedem Mac -->
-  <section id="geraete" class="abschnitt huelle">
-    <div class="kopf">
-      <span class="mono von-unten">Every Mac</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">Plays on your Mac<span class="punkt"></span></h2>
-      <p class="lead von-unten v2">From MacBook Neo to Mac Studio.</p>
+  <!-- Geräte: setzen sich beim Scrollen zusammen -->
+  <section id="geraete" aria-label="Plays on your Mac">
+    <div class="klebt">
+      <div class="huelle ger-kopf" id="gerKopf">
+        <span class="mono">Every Mac</span>
+        <h2 class="gross" style="margin-top:18px">Plays on your Mac<span class="punkt"></span></h2>
+        <p class="lead">From MacBook Neo to Mac Studio.</p>
+      </div>
+      <div class="huelle"><div class="geraete-buehne" id="gerBuehne">
+        <img class="g g-disp" src="bilder/geraete/display-nacht.png" alt="Studio Display" data-name="Studio Display" loading="lazy">
+        <img class="g g-air" src="bilder/geraete/air.png" alt="MacBook Air" data-name="MacBook Air" loading="lazy">
+        <img class="g g-pro" src="bilder/geraete/pro.png" alt="MacBook Pro" data-name="MacBook Pro" loading="lazy">
+        <img class="g g-mini" src="bilder/geraete/mini.png" alt="Mac mini" data-name="Mac mini" loading="lazy">
+        <img class="g g-studio" src="bilder/geraete/studio.png" alt="Mac Studio" data-name="Mac Studio" loading="lazy">
+        <span class="g-name" id="gName"></span>
+      </div></div>
+      <p class="ger-text huelle" id="gerText">MacBook Neo, MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio. <span class="leise">Any Mac with Apple silicon.</span></p>
     </div>
-    <div class="geraete-buehne zoom" id="gerBuehne">
-      <img class="g g-disp" src="bilder/geraete/display-nacht.png" alt="Studio Display" data-name="Studio Display" loading="lazy">
-      <img class="g g-air" src="bilder/geraete/air.png" alt="MacBook Air" data-name="MacBook Air" loading="lazy">
-      <img class="g g-pro" src="bilder/geraete/pro.png" alt="MacBook Pro" data-name="MacBook Pro" loading="lazy">
-      <img class="g g-mini" src="bilder/geraete/mini.png" alt="Mac mini" data-name="Mac mini" loading="lazy">
-      <img class="g g-studio" src="bilder/geraete/studio.png" alt="Mac Studio" data-name="Mac Studio" loading="lazy">
-      <span class="g-name" id="gName"></span>
-    </div>
-    <p class="ger-text">MacBook Neo, MacBook Air, MacBook Pro, iMac, Mac mini, Mac Studio. <span class="leise">Any Mac with Apple silicon.</span></p>
   </section>
 
   <!-- Zahlen -->
@@ -843,13 +848,35 @@ addEventListener('scroll', () => {
   zeige(0, false);
 })();
 
-/* ---------- Geräte: Name beim Drüberfahren ---------- */
+/* ---------- Geräte: setzen sich beim Scrollen zusammen ---------- */
 (() => {
-  const b = document.getElementById('gerBuehne'), n = document.getElementById('gName');
+  const sek = document.getElementById('geraete'), b = document.getElementById('gerBuehne'), n = document.getElementById('gName'), kopf = document.getElementById('gerKopf'), txt = document.getElementById('gerText');
+  // Start (x, y in % der Bühne, z in px, Drehung) und Zeitfenster je Gerät
+  const G = [
+    { el: b.querySelector('.g-disp'),   von: [0, 40, -900, 14, 0],  t: [0.04, 0.4] },
+    { el: b.querySelector('.g-air'),    von: [-80, 6, 300, 0, 38],  t: [0.18, 0.55] },
+    { el: b.querySelector('.g-pro'),    von: [80, 6, 300, 0, -38],  t: [0.24, 0.6] },
+    { el: b.querySelector('.g-mini'),   von: [-30, 70, 500, -25, 20], t: [0.42, 0.74] },
+    { el: b.querySelector('.g-studio'), von: [30, 70, 500, -25, -20], t: [0.48, 0.8] }
+  ];
+  const ease = u => 1 - Math.pow(1 - u, 3);
+  function geraete() {
+    const r = sek.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = klemm(-r.top / (r.height - innerHeight)), bw = b.clientWidth, bh = b.clientHeight;
+    G.forEach(g => {
+      const u = ruhig ? 1 : ease(seg(p, g.t[0], g.t[1])), v = 1 - u, [x, y, z, rx, ry] = g.von;
+      g.el.style.transform = `translate3d(${x * bw / 100 * v}px, ${y * bh / 100 * v}px, ${z * v}px) rotateX(${rx * v}deg) rotateY(${ry * v}deg)`;
+      g.el.style.opacity = Math.min(1, u * 1.6);
+    });
+    kopf.style.opacity = 1 - seg(p, 0.86, 0.95) * 0;   // Kopf bleibt stehen
+    txt.style.opacity = sanft(seg(p, 0.8, 0.9)); txt.style.transform = `translateY(${(1 - sanft(seg(p, 0.8, 0.9))) * 20}px)`;
+  }
   b.querySelectorAll('.g').forEach(g => {
     g.addEventListener('pointerenter', () => { n.textContent = g.dataset.name; const r = g.getBoundingClientRect(), br = b.getBoundingClientRect(); n.style.left = (r.left - br.left + r.width / 2) + 'px'; n.style.top = Math.max(0, r.top - br.top - 34) + 'px'; n.style.opacity = 1; });
     g.addEventListener('pointerleave', () => n.style.opacity = 0);
   });
+  beimScrollen.push(geraete); addEventListener('resize', geraete);
+  geraete();
 })();
 
 /* ---------- Zahlen zählen hoch ---------- */
