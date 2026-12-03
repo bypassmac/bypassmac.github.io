@@ -141,21 +141,7 @@ h2.gross{font-size:clamp(40px,6.4vw,80px);font-weight:600;letter-spacing:-.045em
 .hinweis{font-size:13px;color:var(--grau2);margin-top:18px;line-height:1.5}
 
 /* 02 Zwei Wege */
-.wege{display:grid;grid-template-columns:1fr 1fr;margin-top:56px;border:1px solid var(--linie)}
-.weg{padding:34px 30px 36px;position:relative;overflow:hidden}
-.weg+.weg{border-left:1px solid var(--linie)}
-.weg h3{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px}
-.weg p{color:var(--leise);font-size:16px;line-height:1.55}
-.kette{display:flex;align-items:center;margin:28px 0 6px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;flex-wrap:wrap;row-gap:8px}
-.kette span{border:1px solid var(--linie2);padding:8px 10px;color:#dcdcdc;transition:border-color .3s}
-.kette i{width:26px;height:1px;background:var(--linie2);position:relative;overflow:hidden}
-.kette i::after{content:"";position:absolute;top:-2px;left:-6px;width:5px;height:5px;background:var(--gruen);box-shadow:0 0 6px var(--gruen)}
-.da .kette i::after{animation:lauf 1.6s linear infinite}
-.da .kette i:nth-of-type(2)::after{animation-delay:.4s}
-.da .kette i:nth-of-type(3)::after{animation-delay:.8s}
 @keyframes lauf{to{transform:translateX(34px)}}
-.kette span.ziel{background:var(--text);color:#000;border-color:var(--text)}
-.weg:hover .kette span:not(.ziel){border-color:var(--text)}
 ul.liste{list-style:none;margin-top:18px;border-top:1px solid var(--linie)}
 ul.liste li{border-bottom:1px solid var(--linie);padding:11px 0;font-size:14.5px;color:#cfcfcf;display:flex;gap:12px;transition:padding .25s,color .25s}
 ul.liste li::before{content:"";flex:none;width:5px;height:5px;background:var(--grau);margin-top:8px;transition:background .25s}
@@ -264,8 +250,6 @@ footer a:hover{color:var(--gruen)}
 .sozial{display:flex;gap:20px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;font-size:11px;flex-wrap:wrap}
 
 @media (max-width:860px){
-  .wege{grid-template-columns:1fr}
-  .weg+.weg{border-left:0;border-top:1px solid var(--linie)}
   .latenz{grid-template-columns:1fr;gap:28px}
   .tasten,.schritte{grid-template-columns:1fr}
   .bild{width:34px;height:54px}
@@ -446,6 +430,96 @@ footer a:hover{color:var(--gruen)}
 .fgdemo figcaption b{font-size:clamp(22px,3vw,38px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .fgdemo .rechts figcaption b{color:var(--gruen)}
 @media (max-width:760px){.fgdemo{grid-template-columns:1fr}}
+/* ========== 02 Zwei Wege: zwei Hälften (paste from here) ========== */
+#wege .w-split{display:flex;height:640px;margin-top:56px;border:1px solid var(--linie);position:relative;--w-x:0;--w-y:0}
+#wege .w-half{flex:1 1 0;min-width:0;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:30px 30px 32px;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;
+  opacity:0;transition:flex-grow .85s var(--kurve),opacity .9s var(--kurve),transform .9s var(--kurve)}
+#wege .w-half:first-child{transform:translateX(-90px)}
+#wege .w-half:last-child{transform:translateX(90px)}
+#wege .w-half+.w-half{border-left:1px solid var(--linie)}
+#wege .w-da .w-half{opacity:1;transform:none}
+#wege .w-da .w-half:last-child{transition-delay:0s,.08s,.08s}
+#wege .w-has .w-half.w-on{flex-grow:1.86}
+
+/* Kopf jeder Hälfte */
+#wege .w-h3{font-weight:inherit;font-size:inherit}
+#wege .w-tab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;width:100%;text-align:left}
+#wege .w-tab:focus-visible{outline:2px solid var(--gruen);outline-offset:4px}
+#wege .w-name{display:block;margin-top:14px;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:var(--text);transition:color .5s var(--kurve)}
+#wege .w-off .w-name{color:var(--grau)}
+#wege .w-plus{flex:none;width:30px;height:30px;border:1px solid var(--linie2);position:relative;transition:border-color .3s,background .3s}
+#wege .w-plus::before,#wege .w-plus::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1px;margin:-.5px 0 0 -5.5px;background:var(--text);transition:transform .5s var(--kurve),background .3s}
+#wege .w-plus::after{transform:rotate(90deg)}
+#wege .w-on .w-plus{border-color:var(--gruen)}
+#wege .w-on .w-plus::after{transform:rotate(0deg)}
+#wege .w-half:hover .w-plus{border-color:var(--text)}
+#wege .w-on:hover .w-plus{border-color:var(--gruen)}
+
+/* Zeichnung */
+#wege .w-art{position:relative;min-height:0;margin-top:14px;transition:opacity .6s var(--kurve),height .7s var(--kurve)}
+#wege .w-art svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#d6d6d6;stroke-width:1.4;stroke-linecap:square;stroke-linejoin:miter}
+#wege .w-off .w-art{opacity:.26}
+#wege .w-art .w-dim{stroke:rgba(255,255,255,.38)}
+#wege .w-art .w-faint{stroke:rgba(255,255,255,.15)}
+#wege .w-art [data-s],#wege .w-art [data-s] *{transition:stroke .35s,fill .35s}
+#wege .w-art .w-hot,#wege .w-art .w-hot :not(text){stroke:var(--gruen)}
+#wege .w-art .w-hot text{fill:var(--gruen)}
+#wege .w-art .w-fillhot{fill:none}
+#wege .w-art .w-hot .w-fillhot{fill:var(--gruen);fill-opacity:.14}
+#wege .w-txt{font-family:var(--mono);font-size:9px;letter-spacing:.16em;fill:#8a8a8a;stroke:none}
+#wege .w-led{fill:var(--gruen);stroke:none}
+#wege .w-air{stroke:rgba(255,255,255,.22);stroke-dasharray:2 5}
+#wege .w-flow{stroke:var(--gruen);stroke-width:2.4;stroke-linecap:butt;stroke-dasharray:5 95;stroke-dashoffset:100;opacity:0;transition:opacity .4s}
+#wege .w-on .w-flow{opacity:1;animation:w-flow 1.8s linear infinite}
+#wege .w-on .w-flow.w-f2{animation-delay:.9s}
+@keyframes w-flow{to{stroke-dashoffset:0}}
+#wege .w-p1{transform:translate(calc(var(--w-x)*-6px),calc(var(--w-y)*-5px))}
+#wege .w-p2{transform:translate(calc(var(--w-x)*-14px),calc(var(--w-y)*-10px))}
+#wege .w-p3{transform:translate(calc(var(--w-x)*-24px),calc(var(--w-y)*-16px))}
+
+/* Details: Kette + Fakten */
+#wege .w-det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--kurve)}
+#wege .w-on .w-det{grid-template-rows:1fr}
+#wege .w-det-in{overflow:hidden;min-height:0}
+#wege .w-chain{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px;margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+#wege .w-chain span{border:1px solid var(--linie2);padding:8px 10px;color:#dcdcdc;opacity:0;transform:translateY(10px);transition:opacity .45s var(--kurve),transform .45s var(--kurve),border-color .3s,color .3s,background .3s}
+#wege .w-chain i{flex:none;width:28px;height:1px;background:var(--linie2);position:relative;overflow:hidden;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--kurve)}
+#wege .w-chain i::after{content:"";position:absolute;top:0;left:-10px;width:10px;height:1px;background:var(--gruen);opacity:0}
+#wege .w-on .w-chain span{opacity:1;transform:none;transition-delay:calc(.28s + var(--i)*.16s),calc(.28s + var(--i)*.16s),0s,0s,0s}
+#wege .w-on .w-chain i{transform:none;transition-delay:calc(.36s + var(--i)*.16s)}
+#wege .w-on .w-chain i::after{opacity:1;animation:w-lauf 1.6s linear infinite;animation-delay:calc(.9s + var(--i)*.4s)}
+@keyframes w-lauf{to{transform:translateX(38px)}}
+#wege .w-chain span.w-ziel{background:var(--text);color:#000;border-color:var(--text)}
+#wege .w-chain span.w-hot{border-color:var(--gruen);color:#fff}
+#wege .w-chain span.w-ziel.w-hot{background:var(--gruen);border-color:var(--gruen);color:#000}
+
+#wege .w-facts{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px;margin-top:24px}
+#wege .w-facts li{border-top:1px solid var(--linie);padding-top:14px;opacity:0;transform:translateY(14px);transition:opacity .5s var(--kurve),transform .5s var(--kurve)}
+#wege .w-on .w-facts li{opacity:1;transform:none;transition-delay:calc(.55s + var(--i)*.1s)}
+#wege .w-facts b{display:block;font-size:clamp(22px,2.3vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.08;color:#fff}
+#wege .w-facts small{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--leise)}
+
+/* Telefon: übereinander, Tippen klappt nach unten auf */
+@media (max-width:760px){
+  #wege .w-split{flex-direction:column;height:auto}
+  #wege .w-half{flex:none;grid-template-rows:auto auto auto;padding:24px 20px 26px}
+  #wege .w-half:first-child,#wege .w-half:last-child{transform:translateY(50px)}
+  #wege .w-da .w-half:first-child,#wege .w-da .w-half:last-child{transform:none}
+  #wege .w-half+.w-half{border-left:0;border-top:1px solid var(--linie)}
+  #wege .w-name{font-size:26px}
+  #wege .w-art{height:150px}
+  #wege .w-on .w-art{height:190px}
+  #wege .w-off .w-art{height:84px}
+  #wege .w-facts{grid-template-columns:1fr;margin-top:20px}
+  #wege .w-facts li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0}
+  #wege .w-facts b{font-size:22px}
+  #wege .w-facts small{margin-top:0;text-align:right}
+}
+@media (prefers-reduced-motion:reduce){
+  #wege *,#wege *::before,#wege *::after{animation:none!important;transition:none!important}
+  #wege .w-half{opacity:1!important;transform:none!important}
+  #wege .w-flow{display:none}
+}
 </style>
 </head>
 <body>
@@ -531,34 +605,148 @@ footer a:hover{color:var(--gruen)}
   </section>
 
   <!-- Zwei Wege -->
-  <section id="wege" class="abschnitt huelle">
-    <div class="kopf">
-      <span class="mono von-unten">Connect</span>
-      <h2 class="gross von-unten v1" style="margin-top:18px">Two ways in<span class="punkt"></span></h2>
-    </div>
-    <div class="wege">
-      <div class="weg von-links">
-        <span class="mono">Capture card</span>
-        <h3>HDMI, straight in.</h3>
-        <div class="kette"><span>Console</span><i></i><span>Card</span><i></i><span>USB</span><i></i><span class="ziel">Bypass</span></div>
-        <ul class="liste">
-          <li>10-bit HDR, up to 4K120 where your card supports it</li>
-          <li>Game sound over USB</li>
-          <li>No buffer. Late frames are dropped</li>
-        </ul>
+<section id="wege" class="abschnitt huelle">
+  <div class="kopf">
+    <span class="mono von-unten">Connect</span>
+    <h2 class="gross von-unten v1" style="margin-top:18px">Two ways in<span class="punkt"></span></h2>
+  </div>
+
+  <div class="w-split" id="w-split">
+
+    <!-- Capture card -->
+    <div class="w-half">
+      <h3 class="w-h3"><button class="w-tab" type="button" aria-expanded="false" aria-controls="w-det-karte">
+        <span><span class="mono">Capture card</span><span class="w-name">HDMI, straight in.</span></span>
+        <span class="w-plus" aria-hidden="true"></span>
+      </button></h3>
+      <div class="w-art" aria-hidden="true">
+        <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid meet">
+          <defs><pattern id="w-dots-a" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="9.5" y="9.5" width="1" height="1" fill="rgba(255,255,255,.2)" stroke="none"/></pattern></defs>
+          <g class="w-p1">
+            <rect x="-30" y="20" width="620" height="250" fill="url(#w-dots-a)" stroke="none"/>
+            <path class="w-faint" d="M-30 232H590"/>
+          </g>
+          <g class="w-p2">
+            <!-- Console -->
+            <g data-s="0">
+              <rect x="24" y="96" width="40" height="124"/>
+              <path class="w-dim" d="M32 106v104M44 208h12"/>
+              <rect class="w-fillhot" x="24" y="96" width="40" height="124" stroke="none"/>
+              <!-- HDMI cable + plug -->
+              <path d="M64 178C98 178 102 150 134 150"/>
+              <rect x="134" y="140" width="22" height="20"/>
+              <path class="w-dim" d="M140 144v12M145 144v12"/>
+              <path d="M156 143h13l-2 14h-9z"/>
+            </g>
+            <!-- Card -->
+            <g data-s="1">
+              <rect class="w-fillhot" x="170" y="96" width="216" height="108"/>
+              <path class="w-faint" d="M178 104h200v92H178z"/>
+              <path class="w-dim" d="M300 114v26M308 114v26M316 114v26M324 114v26M332 114v26M340 114v26M348 114v26M356 114v26M364 114v26"/>
+              <path class="w-faint" d="M296 158h72"/>
+              <rect x="166" y="141" width="6" height="18"/>
+              <rect x="384" y="144" width="6" height="12"/>
+              <text class="w-txt" x="190" y="186">HDMI IN</text>
+              <text class="w-txt" x="336" y="186" text-anchor="middle">USB</text>
+            </g>
+            <rect class="w-led" x="190" y="114" width="12" height="3"/>
+            <!-- USB -->
+            <g data-s="2">
+              <rect x="390" y="142" width="24" height="16"/>
+              <path class="w-dim" d="M397 147v6M402 147v6"/>
+              <path d="M414 150C446 150 452 176 486 176"/>
+            </g>
+            <!-- Mac with Bypass -->
+            <g data-s="3">
+              <rect x="486" y="140" width="64" height="44"/>
+              <rect class="w-fillhot" x="493" y="147" width="50" height="30"/>
+              <path class="w-dim" d="M499 170l12-10 8 6 10-12 10 16"/>
+              <path d="M518 184v12M506 196h24"/>
+            </g>
+            <path class="w-flow" pathLength="100" d="M64 178C98 178 102 150 134 150"/>
+            <path class="w-flow w-f2" pathLength="100" d="M414 150C446 150 452 176 486 176"/>
+          </g>
+          <g class="w-p3">
+            <text class="w-txt" x="145" y="122" text-anchor="middle">HDMI</text>
+            <text class="w-txt" x="402" y="128" text-anchor="middle">USB</text>
+          </g>
+        </svg>
       </div>
-      <div class="weg von-rechts">
-        <span class="mono">Remote Play</span>
-        <h3>No extra hardware.</h3>
-        <div class="kette"><span>PlayStation · Xbox</span><i></i><span>Network</span><i></i><span>Mac</span><i></i><span class="ziel">Bypass</span></div>
-        <ul class="liste">
-          <li>PS5 and PS4, HDR on PS5</li>
-          <li>Xbox, experimental</li>
-          <li>Pair once with a code</li>
-        </ul>
+      <div class="w-det" id="w-det-karte">
+        <div class="w-det-in">
+          <div class="w-chain"><span style="--i:0">Console</span><i style="--i:0"></i><span style="--i:1">Card</span><i style="--i:1"></i><span style="--i:2">USB</span><i style="--i:2"></i><span class="w-ziel" style="--i:3">Bypass</span></div>
+          <ul class="w-facts">
+            <li style="--i:0"><b>10-bit HDR.</b><small>Up to 4K120 where your card supports it</small></li>
+            <li style="--i:1"><b>Game sound.</b><small>Over USB</small></li>
+            <li style="--i:2"><b>No buffer.</b><small>Late frames are dropped</small></li>
+          </ul>
+        </div>
       </div>
     </div>
-  </section>
+
+    <!-- Remote Play -->
+    <div class="w-half">
+      <h3 class="w-h3"><button class="w-tab" type="button" aria-expanded="false" aria-controls="w-det-remote">
+        <span><span class="mono">Remote Play</span><span class="w-name">No extra hardware.</span></span>
+        <span class="w-plus" aria-hidden="true"></span>
+      </button></h3>
+      <div class="w-art" aria-hidden="true">
+        <svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid meet">
+          <defs><pattern id="w-dots-b" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="9.5" y="9.5" width="1" height="1" fill="rgba(255,255,255,.2)" stroke="none"/></pattern></defs>
+          <g class="w-p1">
+            <rect x="-30" y="20" width="620" height="250" fill="url(#w-dots-b)" stroke="none"/>
+            <path class="w-faint" d="M-30 232H590"/>
+          </g>
+          <g class="w-p2">
+            <path class="w-air" d="M98 150C150 150 160 186 200 186M280 186C298 186 300 170 316 170"/>
+            <!-- Console -->
+            <g data-s="0">
+              <path class="w-fillhot" d="M44 52h40c12 50 12 128 0 178H44c-8-56-8-122 0-178z"/>
+              <path class="w-dim" d="M64 62v158M52 92v40"/>
+              <path d="M32 232h64"/>
+            </g>
+            <!-- Network -->
+            <g data-s="1">
+              <path class="w-dim" d="M120.9 135.9A22 22 0 0 1 120.9 164.1M134.6 124.3A40 40 0 0 1 134.6 175.7M148.4 112.7A58 58 0 0 1 148.4 187.3"/>
+              <rect class="w-fillhot" x="200" y="176" width="80" height="22"/>
+              <path d="M214 176l-6-30M266 176l6-30"/>
+              <path class="w-dim" d="M212 187h4M222 187h4M232 187h4"/>
+              <path class="w-dim" d="M229.7 155.7A16 16 0 0 1 250.3 155.7M222 146.6A28 28 0 0 1 258 146.6M214.3 137.4A40 40 0 0 1 265.7 137.4"/>
+            </g>
+            <!-- Mac -->
+            <g data-s="2">
+              <rect x="316" y="62" width="196" height="128"/>
+              <path d="M300 198h228l-10 12H310z"/>
+              <path class="w-faint" d="M394 204h40M404 62h20"/>
+            </g>
+            <!-- Bypass on screen -->
+            <g data-s="3">
+              <rect class="w-fillhot w-dim" x="326" y="72" width="176" height="108"/>
+              <path class="w-dim" d="M338 164l34-30 22 18 30-36 40 48"/>
+              <rect class="w-dim" x="470" y="86" width="14" height="14"/>
+            </g>
+            <path class="w-flow" pathLength="100" d="M98 150C150 150 160 186 200 186"/>
+            <path class="w-flow w-f2" pathLength="100" d="M280 186C298 186 300 170 316 170"/>
+          </g>
+          <g class="w-p3">
+            <text class="w-txt" x="240" y="118" text-anchor="middle">NETWORK</text>
+          </g>
+        </svg>
+      </div>
+      <div class="w-det" id="w-det-remote">
+        <div class="w-det-in">
+          <div class="w-chain"><span style="--i:0">PlayStation · Xbox</span><i style="--i:0"></i><span style="--i:1">Network</span><i style="--i:1"></i><span style="--i:2">Mac</span><i style="--i:2"></i><span class="w-ziel" style="--i:3">Bypass</span></div>
+          <ul class="w-facts">
+            <li style="--i:0"><b>PS5 and PS4.</b><small>HDR on PS5</small></li>
+            <li style="--i:1"><b>Xbox.</b><small>Experimental</small></li>
+            <li style="--i:2"><b>Pair once.</b><small>With a code</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 
   <!-- Geräte: setzen sich beim Scrollen zusammen -->
   <section id="geraete" aria-label="Plays on your Mac">
@@ -1078,6 +1266,103 @@ groesse(); beimScrollen.forEach(f => f());
 })();
 
 
+
+/* ========== 02 Zwei Wege: zwei Hälften (paste from here) ========== */
+(function () {
+  const root = document.getElementById('wege');
+  const split = root && root.querySelector('.w-split');
+  if (!split) return;
+  const halves = Array.prototype.slice.call(split.querySelectorAll('.w-half'));
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const narrow = matchMedia('(max-width: 760px)');
+  let active = -1, step = -1, timer = 0, hoverT = 0, seen = false, inView = false;
+
+  function clearHot() {
+    root.querySelectorAll('.w-hot').forEach(function (el) { el.classList.remove('w-hot'); });
+  }
+
+  function set(i) {
+    if (i === active) return;
+    active = i;
+    split.classList.toggle('w-has', i >= 0);
+    halves.forEach(function (h, k) {
+      const on = k === i;
+      h.classList.toggle('w-on', on);
+      h.classList.toggle('w-off', i >= 0 && !on);
+      h.querySelector('.w-tab').setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    step = -1;
+    clearHot();
+    loop();
+  }
+
+  /* Grüner Puls wandert Schritt für Schritt: Kette und Zeichnung zugleich */
+  function tick() {
+    const h = halves[active];
+    if (!h) return;
+    clearHot();
+    step = (step + 1) % 5;
+    if (step < 4) {
+      h.querySelectorAll('[data-s="' + step + '"]').forEach(function (el) { el.classList.add('w-hot'); });
+      const chips = h.querySelectorAll('.w-chain span');
+      if (chips[step]) chips[step].classList.add('w-hot');
+    }
+    timer = setTimeout(tick, step === 3 ? 1400 : step === 4 ? 500 : 720);
+  }
+
+  function loop() {
+    clearTimeout(timer);
+    timer = 0;
+    if (active < 0 || !inView || still.matches || document.hidden) { clearHot(); return; }
+    timer = setTimeout(tick, step < 0 ? 1000 : 400);
+  }
+
+  function desk() { return fine.matches && !narrow.matches; }
+
+  halves.forEach(function (h, k) {
+    h.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || !desk()) return;
+      clearTimeout(hoverT);
+      hoverT = setTimeout(function () { set(k); }, 90);
+    });
+    h.addEventListener('pointerleave', function () { clearTimeout(hoverT); });
+    h.addEventListener('click', function () {
+      if (active === k && !desk()) set(-1);
+      else set(k);
+    });
+  });
+
+  new IntersectionObserver(function (es) {
+    inView = es[0].isIntersecting;
+    if (inView && !seen) {
+      seen = true;
+      split.classList.add('w-da');
+      setTimeout(function () { if (active < 0) set(0); }, still.matches ? 0 : 750);
+    }
+    loop();
+  }, { threshold: 0, rootMargin: '0px 0px -20% 0px' }).observe(split);
+  document.addEventListener('visibilitychange', loop);
+
+  /* Leichte Parallaxe der Zeichnungen */
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  function frame() {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    split.style.setProperty('--w-x', cx.toFixed(4));
+    split.style.setProperty('--w-y', cy.toFixed(4));
+    raf = (Math.abs(tx - cx) > 0.0008 || Math.abs(ty - cy) > 0.0008) ? requestAnimationFrame(frame) : 0;
+  }
+  function nudge() { if (!raf) raf = requestAnimationFrame(frame); }
+  split.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || still.matches) return;
+    const r = split.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width - 0.5;
+    ty = (e.clientY - r.top) / r.height - 0.5;
+    nudge();
+  });
+  split.addEventListener('pointerleave', function () { tx = 0; ty = 0; nudge(); });
+})();
 </script>
 <link rel="stylesheet" href="tour/tour.css">
 <script src="tour/tour.js" defer></script>
