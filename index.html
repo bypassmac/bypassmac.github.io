@@ -75,7 +75,7 @@ nav a.l:hover::after{transform:scaleX(1)}
 #schirmvideo{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;object-fit:cover;pointer-events:none;background:#000;clip-path:polygon(0 0,44.9% 0,44.9% 2.3%,55.1% 2.3%,55.1% 0,100% 0,100% 100%,0 100%)}
 .titel{position:absolute;left:0;right:0;top:11vh;text-align:center;pointer-events:none;will-change:transform,opacity}
 .titel h1{font-size:clamp(56px,min(11vw,17vh),180px);font-weight:600;letter-spacing:-.055em;line-height:.9}
-.titel p{font-size:clamp(18px,min(2vw,3.2vh),27px);color:var(--leise);margin-top:12px}
+.titel p{font-size:clamp(18px,min(2vw,3.2vh),27px);color:var(--leise);margin-top:clamp(18px,3.2vh,34px)}
 .titel .mono{display:block;margin-bottom:20px}
 .scrollhinweis{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
 .scrollhinweis i{display:block;width:1px;height:36px;background:linear-gradient(var(--text),transparent);animation:faden 1.8s ease-in-out infinite}
@@ -421,7 +421,6 @@ footer a:hover{color:var(--gruen)}
         <source src="bilder/strand-120.mp4" type="video/mp4">
       </video>
       <div class="titel" id="titel">
-        <span class="mono">Free · Open source · For Mac</span>
         <h1>Bypass<span class="punkt"></span></h1>
         <p>Your console. Now on your Mac.</p>
       </div>
