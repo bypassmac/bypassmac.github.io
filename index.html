@@ -442,9 +442,13 @@ footer a:hover{color:var(--gruen)}
 .w2-q.aus{background:#5a5a5a}
 .w2-bild{position:relative;height:clamp(220px,24vw,300px);margin:18px 0 6px}
 .w2-nr{position:absolute;left:-6px;top:-10px;font-weight:200;font-size:clamp(110px,13vw,190px);line-height:1;letter-spacing:-.04em;color:#ededed}
-.w2-bild img{position:absolute;right:0;bottom:0;height:auto;image-rendering:pixelated}
-.w2-karte{width:68%}
-.w2-radar{width:min(52%,240px)}
+.w2-bild .w2-cv{position:absolute;right:0;bottom:0;height:auto}
+.w2-karte{width:68%;aspect-ratio:566/314}
+.w2-radar{width:min(56%,260px);aspect-ratio:1}
+.w2-zeilen em.pruft{color:#6f6f6f}
+.w2-zeilen em.pruft .w2-q{background:#3a3a3a;animation:w2blink .5s steps(2) infinite}
+@keyframes w2blink{50%{background:#8a8a8a}}
+.w2-punkte{background:repeating-linear-gradient(90deg,#e8e8e8 0 4px,transparent 4px 7px) 0 0/var(--w2p,0%) 100% no-repeat,repeating-linear-gradient(90deg,#2c2c2c 0 4px,transparent 4px 7px)!important}
 .w2-kap h3{font-weight:300;font-size:clamp(30px,3.2vw,44px);line-height:1.05;letter-spacing:-.035em;margin:10px 0 22px}
 .w2-zeilen{list-style:none;display:grid;gap:8px}
 .w2-zeilen li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;padding:13px 16px 13px 14px;background:#0d0d0d}
@@ -456,8 +460,8 @@ footer a:hover{color:var(--gruen)}
 .w2-punkte{height:4px;background:repeating-linear-gradient(90deg,#e8e8e8 0 4px,transparent 4px 7px)}
 .w2-fuss span{display:block;margin-top:12px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd}
 /* Einblenden: Zeilen nacheinander, sonst keine Bewegung */
-.w2-zeilen li,.w2-bild img{opacity:0;transform:translateY(8px);transition:opacity .6s var(--kurve),transform .6s var(--kurve)}
-.w2-kap.da .w2-zeilen li,.w2-kap.da .w2-bild img{opacity:1;transform:none}
+.w2-zeilen li{opacity:0;transform:translateY(8px);transition:opacity .6s var(--kurve),transform .6s var(--kurve)}
+.w2-kap.da .w2-zeilen li{opacity:1;transform:none}
 .w2-kap.da .w2-zeilen li:nth-child(2){transition-delay:.08s}.w2-kap.da .w2-zeilen li:nth-child(3){transition-delay:.16s}
 @media (max-width:860px){
   .w2{grid-template-columns:1fr}
@@ -465,7 +469,7 @@ footer a:hover{color:var(--gruen)}
   .w2-kap{padding:22px 18px 20px}
   .w2-zeilen li{padding:12px 12px 12px 12px;grid-template-columns:22px 1fr auto}
 }
-@media (prefers-reduced-motion:reduce){.w2-zeilen li,.w2-bild img{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.w2-zeilen li{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -559,23 +563,23 @@ footer a:hover{color:var(--gruen)}
     <div class="w2">
       <article class="w2-kap von-unten">
         <div class="w2-top"><span>Chapter 01 — Capture card</span><em><i class="w2-q"></i>HDMI</em></div>
-        <div class="w2-bild"><span class="w2-nr">01</span><img class="w2-karte" src="bilder/wege/karte.png" alt="Capture card" loading="lazy"></div>
+        <div class="w2-bild"><span class="w2-nr">01</span><canvas class="w2-karte w2-cv" data-quelle="bilder/wege/karte.png" role="img" aria-label="Capture card"></canvas></div>
         <h3>HDMI,<br>straight in.</h3>
         <ul class="w2-zeilen">
-          <li><b>A</b><span>10-bit HDR<small>Up to 4K120 where your card supports it</small></span><em><i class="w2-q"></i>HDR</em></li>
-          <li><b>B</b><span>Game sound<small>Over USB</small></span><em><i class="w2-q"></i>USB</em></li>
-          <li><b>C</b><span>No buffer<small>Late frames are dropped</small></span><em><i class="w2-q"></i>Live</em></li>
+          <li><b>A</b><span>10-bit HDR<small>Up to 4K120 where your card supports it</small></span><em data-end="HDR"><i class="w2-q"></i>HDR</em></li>
+          <li><b>B</b><span>Game sound<small>Over USB</small></span><em data-end="USB"><i class="w2-q"></i>USB</em></li>
+          <li><b>C</b><span>No buffer<small>Late frames are dropped</small></span><em data-end="Live"><i class="w2-q"></i>Live</em></li>
         </ul>
         <div class="w2-fuss"><div class="w2-punkte"></div><span>Console · Card · USB · Bypass</span></div>
       </article>
       <article class="w2-kap von-unten v1">
         <div class="w2-top"><span>Chapter 02 — Remote Play</span><em><i class="w2-q"></i>Network</em></div>
-        <div class="w2-bild"><span class="w2-nr">02</span><img class="w2-radar" src="bilder/wege/radar.png" alt="Searching the network" loading="lazy"></div>
+        <div class="w2-bild"><span class="w2-nr">02</span><canvas class="w2-radar w2-cv" data-radar="1" role="img" aria-label="Searching the network"></canvas></div>
         <h3>No extra<br>hardware.</h3>
         <ul class="w2-zeilen">
-          <li><b>A</b><span>PS5 and PS4<small>HDR on PS5</small></span><em><i class="w2-q"></i>PlayStation</em></li>
-          <li><b>B</b><span>Xbox<small>Experimental</small></span><em><i class="w2-q aus"></i>Beta</em></li>
-          <li><b>C</b><span>Pair once<small>With a code</small></span><em><i class="w2-q"></i>Once</em></li>
+          <li><b>A</b><span>PS5 and PS4<small>HDR on PS5</small></span><em data-end="Found"><i class="w2-q"></i>Found</em></li>
+          <li><b>B</b><span>Xbox<small>Experimental</small></span><em data-end="Beta" data-grau="1"><i class="w2-q aus"></i>Beta</em></li>
+          <li><b>C</b><span>Pair once<small>With a code</small></span><em data-end="Paired"><i class="w2-q"></i>Paired</em></li>
         </ul>
         <div class="w2-fuss"><div class="w2-punkte"></div><span>PlayStation · Xbox · Network · Mac</span></div>
       </article>
@@ -1102,6 +1106,79 @@ groesse(); beimScrollen.forEach(f => f());
 
 
 
+
+/* ---------- Zwei Wege: Punkt-Grafiken und Setup-Prüfung wie in der App ---------- */
+(() => {
+  const kapitel = [...document.querySelectorAll('#wege .w2-kap')]; if (!kapitel.length) return;
+  const dpr = () => Math.min(2, devicePixelRatio || 1);
+  const zufall = (i => () => (i = (i * 16807) % 2147483647) / 2147483647)(7);
+  /* Capture Card: Punkte erscheinen in zufälliger Reihenfolge, dann kurzer Scan-Strich */
+  function karte(cv) {
+    const im = new Image(); im.src = cv.dataset.quelle; let pkt = null, start = 0;
+    im.onload = () => {
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data, S = 3; pkt = [];
+      for (let y = 0; y < c.height; y += S) for (let x = 0; x < c.width; x += S) { const a = d[(y * c.width + x) * 4 + 3]; if (a > 40) pkt.push([x, y, a / 255, zufall()]); }
+      pkt.sort((a, b) => a[3] - b[3]); cv._w = c.width; cv._h = c.height; cv._S = S; male(0);
+    };
+    function male(u) {
+      if (!pkt) return; const r = cv.getBoundingClientRect(), k = dpr(); cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k);
+      const g = cv.getContext('2d'), f = cv.width / cv._w, n = Math.floor(pkt.length * Math.min(1, u)), s = Math.max(1, cv._S * f * 0.8);
+      g.clearRect(0, 0, cv.width, cv.height);
+      for (let i = 0; i < n; i++) { const p = pkt[i]; g.fillStyle = `rgba(240,240,240,${p[2]})`; g.fillRect(p[0] * f, p[1] * f, s, s); }
+      if (u > 0.6 && u < 1.6) { const x = ((u - 0.6) / 1) * cv.width; g.fillStyle = 'rgba(137,245,42,.9)'; g.fillRect(x, 0, Math.max(1, k), cv.height); }
+    }
+    cv._lauf = () => { start = performance.now(); (function f(t) { const u = (t - start) / 1100; male(u); if (u < 1.6) requestAnimationFrame(f); else male(2); })(start); };
+    cv._fertig = () => male(2);
+    addEventListener('resize', () => male(2));
+  }
+  /* Radar: gepunktete Ringe, drehender Strahl aus Punkten, gefundene Konsolen als Quadrate */
+  function radar(cv) {
+    const ziele = [[0.62, -0.9], [0.4, 2.2], [0.78, 3.9]]; let a0 = performance.now(), sichtbar = false, gefunden = 0;
+    function male(t) {
+      const r = cv.getBoundingClientRect(), k = dpr(); if (cv.width !== Math.round(r.width * k)) { cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k); }
+      const g = cv.getContext('2d'), W = cv.width, M = W / 2, R = W / 2 - 2 * k, P = 2.2 * k; g.clearRect(0, 0, W, W);
+      g.fillStyle = 'rgba(230,230,230,.55)';
+      [1, .72, .44].forEach(q => { const rr = R * q, n = Math.round(rr / (2.6 * k)); for (let i = 0; i < n; i++) { const w = i / n * Math.PI * 2; g.fillRect(M + Math.cos(w) * rr, M + Math.sin(w) * rr, k, k); } });
+      for (let i = -R; i <= R; i += 4 * k) { g.fillRect(M + i, M, k, k); g.fillRect(M, M + i, k, k); }
+      const w = ((t - a0) / 2600) * Math.PI * 2;                       // eine Umdrehung in 2,6 s
+      for (let yy = -R; yy <= R; yy += P) for (let xx = -R; xx <= R; xx += P) {
+        const d = Math.hypot(xx, yy); if (d > R) continue;
+        let h = w - Math.atan2(yy, xx); h = ((h % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        if (h < 1.1) { const dichte = 1 - h / 1.1; if (((xx / P + yy / P) & 1) === 0 || dichte > .55) { g.fillStyle = `rgba(240,240,240,${dichte * .85})`; g.fillRect(M + xx, M + yy, k, k); } }
+      }
+      g.fillStyle = '#f0f0f0';
+      g.save(); g.translate(M, M); g.rotate(w); g.fillRect(0, -k * .6, R, k * 1.2); g.restore();
+      ziele.forEach(([q, wz], i) => {
+        let h = w - wz; h = ((h % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        if (w > wz && i >= gefunden) gefunden = i + 1;
+        if (i < gefunden) { const x = M + Math.cos(wz) * R * q, y = M + Math.sin(wz) * R * q, s = 7 * k, hell = Math.max(.35, 1 - h / 4);
+          g.fillStyle = i === 0 ? `rgba(137,245,42,${hell})` : `rgba(200,200,200,${hell * .8})`; g.fillRect(x - s / 2, y - s / 2, s, s); }
+      });
+    }
+    (function lauf(t) { if (sichtbar) male(t); requestAnimationFrame(lauf); })(performance.now());
+    cv._lauf = () => { a0 = performance.now(); gefunden = 0; };
+    cv._sichtbar = v => { sichtbar = v; };
+    cv._fertig = () => male(a0 + 1800);
+  }
+  const ruhigW = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  kapitel.forEach((kap, ki) => {
+    const cv = kap.querySelector('.w2-cv'); cv.dataset.radar ? radar(cv) : karte(cv);
+    const ems = [...kap.querySelectorAll('.w2-zeilen em')], punkte = kap.querySelector('.w2-punkte');
+    function pruefen() {
+      ems.forEach(e => { e.classList.add('pruft'); e.lastChild.textContent = 'Checking'; });
+      punkte.style.setProperty('--w2p', '0%');
+      ems.forEach((e, i) => setTimeout(() => { e.classList.remove('pruft'); e.lastChild.textContent = e.dataset.end; punkte.style.setProperty('--w2p', Math.round((i + 1) / ems.length * 100) + '%'); }, 1300 + i * 450));
+    }
+    if (ruhigW) { cv._fertig && cv._fertig(); punkte.style.setProperty('--w2p', '100%'); if (cv._sichtbar) cv._sichtbar(false); return; }
+    let gelaufen = false;
+    new IntersectionObserver(es => es.forEach(e => {
+      if (cv._sichtbar) cv._sichtbar(e.isIntersecting);
+      if (e.isIntersecting && !gelaufen) { gelaufen = true; setTimeout(() => { cv._lauf(); pruefen(); }, ki * 250); }
+    }), { threshold: .3 }).observe(kap);
+    kap.addEventListener('pointerenter', () => { if (gelaufen && !cv.dataset.radar) cv._lauf(); });
+  });
+})();
 </script>
 <link rel="stylesheet" href="tour/tour.css">
 <script src="tour/tour.js" defer></script>
