@@ -313,38 +313,22 @@ footer a:hover{color:var(--gruen)}
 .hl-pause:hover{background:#141414}
 .hl-pause svg{width:14px;height:14px}
 
-/* ===== Geräte ===== */
-.geraete-buehne{position:relative;height:clamp(300px,42vw,520px);margin-top:56px;display:flex;align-items:flex-end;justify-content:center;gap:2.4%;border-bottom:1px solid var(--linie);padding-bottom:28px}
-.ger{position:relative;flex:1 1 0;display:flex;align-items:flex-end;justify-content:center;gap:6%;cursor:pointer;opacity:.38;filter:grayscale(.6);transition:flex-grow .7s var(--kurve),opacity .5s,filter .5s}
-.ger:hover{opacity:.7}
-.ger.an{flex-grow:3.2;opacity:1;filter:none}
-.ger img{display:block;width:100%;height:100%;object-fit:cover}
-.g-schirm{position:relative;width:100%;aspect-ratio:16/10;border:2px solid #d8d8d8;background:#000;overflow:hidden}
-.g-schirm::after{content:"";position:absolute;inset:0;border:clamp(3px,.6vw,8px) solid #000}
-.g-mb{width:100%;max-width:100%}
-.g-mb .g-schirm{border-radius:0;border-bottom:0}
-.g-basis{height:clamp(5px,.9vw,12px);margin:0 -7%;border:2px solid #d8d8d8;background:#0c0c0c}
-.g-mb.pro .g-schirm{border-color:#9a9a9a}
-.g-mb.pro .g-basis{border-color:#9a9a9a}
-.g-imac{width:100%}
-.g-imac .g-schirm{aspect-ratio:16/9}
-.g-kinn{height:clamp(14px,2.6vw,34px);border:2px solid #d8d8d8;border-top:0;background:linear-gradient(#1b1b1b,#101010)}
-.g-hals{width:16%;height:clamp(16px,3vw,42px);margin:0 auto;border:2px solid #d8d8d8;border-top:0;border-bottom:0}
-.g-standfuss{width:42%;height:clamp(3px,.5vw,6px);margin:0 auto;border:2px solid #d8d8d8;background:#0c0c0c}
-.g-display{flex:0 0 74%}
-.g-display .g-schirm{aspect-ratio:16/9}
-.g-box{flex:0 0 18%;border:2px solid #d8d8d8;background:#0c0c0c;position:relative}
-.g-box.mini{aspect-ratio:1/.36}
-.g-box.studio{aspect-ratio:1/.48}
-.g-box::after{content:"";position:absolute;left:12%;top:40%;width:5%;aspect-ratio:1;background:var(--gruen);box-shadow:0 0 8px var(--gruen);opacity:0;transition:opacity .4s}
-.ger.an .g-box::after{opacity:1}
+/* ===== Geräte (Produktbilder) ===== */
+.geraete-buehne{position:relative;height:clamp(280px,36vw,470px);margin-top:56px;display:flex;align-items:flex-end;justify-content:center;gap:3%;border-bottom:1px solid var(--linie);padding-bottom:26px}
+.ger{position:relative;flex:1 1 0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:4%;cursor:pointer;opacity:.35;filter:grayscale(.7) brightness(.7);transition:flex-grow .8s var(--kurve),opacity .5s,filter .5s}
+.ger:hover{opacity:.75;filter:grayscale(.3) brightness(.9)}
+.ger.an{flex-grow:3;opacity:1;filter:none}
+.ger .g-bild{display:block;max-width:100%;max-height:100%;object-fit:contain;object-position:bottom}
+.ger.paar .g-disp{max-width:76%}
+.ger.paar .g-box{max-width:22%;margin-bottom:0}
+.ger.paar .g-box.studio{max-width:20%}
 .ger-leiste{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:22px}
 .ger-text{font-size:clamp(17px,1.8vw,21px);color:#d0d0d0;max-width:560px;min-height:2.6em;line-height:1.35}
 .ger-text b{color:#fff}
 @media (max-width:760px){
-  .geraete-buehne{height:auto;flex-wrap:wrap;justify-content:center;align-items:flex-end;row-gap:26px}
-  .ger{flex:0 0 28%}
-  .ger.an{flex:0 0 100%;order:-1}
+  .geraete-buehne{height:auto;flex-wrap:wrap;row-gap:26px}
+  .ger{flex:0 0 44%;height:120px}
+  .ger.an{flex:0 0 100%;height:260px;order:-1}
 }
 
 
@@ -514,15 +498,14 @@ footer a:hover{color:var(--gruen)}
       <p class="lead von-unten v2">Any Mac with Apple silicon. Pick yours.</p>
     </div>
     <div class="geraete-buehne zoom" id="gerBuehne">
-      <div class="ger" data-g="air"><div class="g-mb"><div class="g-schirm"><img src="bilder/hl/ton.jpg" alt="" loading="lazy"></div><div class="g-basis"></div></div></div>
-      <div class="ger" data-g="pro"><div class="g-mb pro"><div class="g-schirm"><img src="bilder/strand.jpg" alt="" loading="lazy"></div><div class="g-basis"></div></div></div>
-      <div class="ger" data-g="imac"><div class="g-imac"><div class="g-schirm"><img src="bilder/hl/aufnahme.jpg" alt="" loading="lazy"></div><div class="g-kinn"></div><div class="g-hals"></div><div class="g-standfuss"></div></div></div>
-      <div class="ger" data-g="mini"><div class="g-display"><div class="g-schirm"><img src="bilder/hdr-hdr.jpg" alt="" loading="lazy"></div><div class="g-hals"></div><div class="g-standfuss"></div></div><div class="g-box mini"></div></div>
-      <div class="ger" data-g="studio"><div class="g-display"><div class="g-schirm"><img src="bilder/hl/upscaling.jpg" alt="" loading="lazy"></div><div class="g-hals"></div><div class="g-standfuss"></div></div><div class="g-box studio"></div></div>
+      <div class="ger" data-g="air"><img class="g-bild" src="bilder/geraete/air.png" alt="MacBook Air with Fortnite" loading="lazy"></div>
+      <div class="ger" data-g="pro"><img class="g-bild" src="bilder/geraete/pro.png" alt="MacBook Pro with Fortnite" loading="lazy"></div>
+      <div class="ger paar" data-g="mini"><img class="g-bild g-disp" src="bilder/geraete/display-nacht.png" alt="Studio Display with a night scene" loading="lazy"><img class="g-bild g-box" src="bilder/geraete/mini.png" alt="Mac mini" loading="lazy"></div>
+      <div class="ger paar" data-g="studio"><img class="g-bild g-disp" src="bilder/geraete/display-stadt.png" alt="Studio Display with a city at night" loading="lazy"><img class="g-bild g-box studio" src="bilder/geraete/studio.png" alt="Mac Studio" loading="lazy"></div>
     </div>
     <div class="ger-leiste">
       <div class="wahl" role="tablist" aria-label="Mac" id="gerWahl">
-        <button role="tab" class="an" data-g="air" aria-selected="true">MacBook Air</button><button role="tab" data-g="pro" aria-selected="false">MacBook Pro</button><button role="tab" data-g="imac" aria-selected="false">iMac</button><button role="tab" data-g="mini" aria-selected="false">Mac mini</button><button role="tab" data-g="studio" aria-selected="false">Mac Studio</button>
+        <button role="tab" class="an" data-g="air" aria-selected="true">MacBook Air</button><button role="tab" data-g="pro" aria-selected="false">MacBook Pro</button><button role="tab" data-g="mini" aria-selected="false">Mac mini</button><button role="tab" data-g="studio" aria-selected="false">Mac Studio</button>
       </div>
       <p class="ger-text" id="gerText" aria-live="polite"></p>
     </div>
@@ -871,7 +854,6 @@ addEventListener('scroll', () => {
   const TEXT = {
     air: '<b>MacBook Air.</b> Play anywhere at home. Remote Play over your network, or a capture card over USB.',
     pro: '<b>MacBook Pro.</b> ProMotion and Metal VRR for smooth frame pacing, up to 120 Hz.',
-    imac: '<b>iMac.</b> The big screen that is already on your desk.',
     mini: '<b>Mac mini.</b> Plug in any display. Bypass looks at your Mac and suggests the right settings.',
     studio: '<b>Mac Studio.</b> Room for 4K HDR and MetalFX upscaling to 8K.'
   };
