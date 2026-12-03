@@ -736,7 +736,10 @@ function lade(i) {
   if (bilder[i]) return bilder[i];
   const im = new Image(); im.decoding = 'async'; im.bereit = false;
   im.src = pfad(i); bilder[i] = im;
-  (im.decode ? im.decode() : new Promise(ok => im.onload = ok)).then(() => { im.bereit = true; if (Math.abs(i - aktBild) < 8) male(true); }).catch(() => {});
+  const fertig = () => { im.bereit = true; if (Math.abs(i - aktBild) < 8 || i === 0) male(true); };
+  // Safari bricht decode() bei vielen Bildern manchmal ab: dann trotzdem zeichnen, sobald geladen
+  const ersatz = () => { if (im.complete && im.naturalWidth) fertig(); else im.addEventListener('load', fertig, { once: true }); };
+  if (im.decode) im.decode().then(fertig, ersatz); else ersatz();
   return im;
 }
 fetch('bilder/mb/ecken.json').then(r => r.ok ? r.json() : null).then(e => { if (e && e.ol) { ecken = e; male(true); } }).catch(() => {});
