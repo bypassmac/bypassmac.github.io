@@ -73,7 +73,7 @@ nav a.l:hover::after{transform:scaleX(1)}
 @keyframes hopsen{0%,100%{transform:none}50%{transform:translateY(3px)}}
 
 /* ---------- Bühne: MacBook klappt beim Scrollen auf ---------- */
-#buehne{position:relative;height:380vh}
+#buehne{position:relative;height:200vh}
 #buehne .klebt{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #mbcanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #schirmvideo{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;object-fit:cover;pointer-events:none;background:#000;clip-path:polygon(0 0,44.9% 0,44.9% 2.3%,55.1% 2.3%,55.1% 0,100% 0,100% 100%,0 100%)}
@@ -925,13 +925,19 @@ function setzeVideo() {
   vid.style.transform = homographie(1600, 1000, [P('ol'), P('or'), P('ul'), P('ur')]);
 }
 const titel = document.getElementById('titel');
-let pAnz = 0, laeuft = false;
-function bewege() {
-  const r = buehne.getBoundingClientRect(), ziel = klemm(-r.top / (r.height - innerHeight));
-  pAnz += (ziel - pAnz) * (ruhig ? 1 : 0.14);
-  if (Math.abs(ziel - pAnz) < 0.0005) pAnz = ziel;
+// Hero läuft automatisch: ein kleines Stück runterscrollen startet die Animation (Zeit statt Scrollweg),
+// ganz nach oben zurück lässt sie rückwärts laufen
+const DAUER = 3.4;                                   // Sekunden für den ganzen Ablauf
+let pAnz = 0, tAnz = 0, laeuft = false, tLetzt = 0;
+const weich = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+function bewege(jetzt) {
+  const r = buehne.getBoundingClientRect(), s = klemm(-r.top / Math.max(1, r.height - innerHeight));
+  const ziel = (s > 0.004 || scrollY > 24) ? 1 : 0;
+  const dt = tLetzt ? Math.min(0.05, (jetzt - tLetzt) / 1000) : 0; tLetzt = jetzt;
+  if (ruhig) tAnz = ziel; else tAnz = ziel > tAnz ? Math.min(ziel, tAnz + dt / DAUER) : Math.max(ziel, tAnz - dt / (DAUER * 0.7));
+  pAnz = ruhig ? tAnz : weich(tAnz);
   male(false, pAnz);
-  if (pAnz !== ziel) requestAnimationFrame(bewege); else laeuft = false;
+  if (tAnz !== ziel) requestAnimationFrame(bewege); else { laeuft = false; tLetzt = 0; }
 }
 function anstossen() { if (!laeuft) { laeuft = true; requestAnimationFrame(bewege); } }
 function male(erzwingen, pVor) {
@@ -1203,7 +1209,7 @@ document.querySelectorAll('[data-zahl]').forEach(el => new IntersectionObserver(
   const ziel = +el.dataset.zahl, von = +(el.dataset.von || 0), t0 = performance.now(), d = ruhig ? 1 : 1300;
   (function s(t) { const u = klemm((t - t0) / d); el.textContent = Math.round(von + (ziel - von) * (1 - Math.pow(1 - u, 3))); if (u < 1) requestAnimationFrame(s); })(t0);
 }), { threshold: .6 }).observe(el));
-pAnz = klemm(-buehne.getBoundingClientRect().top / (buehne.offsetHeight - innerHeight));
+if (scrollY > 24) { tAnz = 1; pAnz = 1; }                 // Seite mitten drin neu geladen → Endbild ohne Animation
 groesse(); beimScrollen.forEach(f => f());
 })();
 
