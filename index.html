@@ -350,10 +350,10 @@ footer a:hover{color:var(--gruen)}
 #geraete .ger-kopf h2{font-size:clamp(36px,5vw,64px)}
 #geraete .ger-kopf .lead{margin-top:10px}
 .ger-kopf .lead{margin-left:auto;margin-right:auto}
-.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:2400/1033;width:min(100%,max(280px,calc((100svh - 380px) * 2.323)));transform-origin:0 0}
+.geraete-buehne{position:relative;z-index:2;margin:3vh auto 0;aspect-ratio:1303/782;width:min(100%,max(280px,calc((100svh - 380px) * 1.666)));transform-origin:0 0}
 @media (max-height:500px){#geraete .ger-kopf .lead{display:none}#geraete .ger-kopf h2{font-size:30px}}
 .g-disp img{display:block;width:100%;height:auto}
-.g-disp video{position:absolute;left:2.207%;top:2.95%;width:95.58%;height:68.463%;object-fit:cover;background:#000}
+.g-disp video{position:absolute;left:13.008%;top:2.813%;width:74.06%;height:69.693%;object-fit:cover;background:#000}
 .geraete-buehne .g{position:absolute;height:auto;transition:filter .4s}
 .geraete-buehne .g:hover{filter:brightness(1.14)}
 .g-name{position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--gruen);color:#000;padding:6px 10px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
@@ -662,11 +662,7 @@ footer a:hover{color:var(--gruen)}
         <p class="lead">From MacBook Neo to Mac Studio.</p>
       </div>
       <div class="huelle"><div class="geraete-buehne" id="gerBuehne">
-        <div class="g g-disp" style="left:23.093%;top:1.969%;width:49.068%;z-index:1"><img src="bilder/geraete/display.png?v=10" alt="Studio Display"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
-        <img class="g g-studio" src="bilder/geraete/studio.png?v=10" alt="Mac Studio" style="left:56.78%;top:71.358%;width:16.059%;z-index:2">
-        <img class="g g-mini" src="bilder/geraete/mini.png?v=10" alt="Mac mini" style="left:27.924%;top:81.89%;width:10.424%;z-index:2">
-        <img class="g g-air" src="bilder/geraete/neo.png?v=10" alt="MacBook Neo" style="left:0.847%;top:54.724%;width:25.508%;z-index:3">
-        <img class="g g-pro" src="bilder/geraete/pro.png?v=10" alt="MacBook Pro" style="left:70.042%;top:50.098%;width:29.11%;z-index:3">
+        <div class="g g-disp" style="left:0;top:0;width:100%;z-index:1"><img src="bilder/geraete/studio_set.webp?v=11" alt="Studio Display und Mac Studio"><video id="gerVid" muted loop playsinline preload="none" poster="bilder/spider-60.jpg" aria-hidden="true"><source src="bilder/spider-60.mp4" type="video/mp4"></video></div>
         <span class="g-name" id="gName"></span>
       </div></div>
       <div class="ger-liste huelle" id="gerText">
@@ -1119,21 +1115,16 @@ addEventListener('scroll', () => {
   const sek = document.getElementById('geraete'), b = document.getElementById('gerBuehne'), n = document.getElementById('gName'), txt = document.getElementById('gerText'), kopf = document.getElementById('gerKopf');
   const disp = b.querySelector('.g-disp'), vid = document.getElementById('gerVid'), klebt = sek.querySelector('.klebt');
   // die anderen Macs kommen dazu, wenn die Kamera weit genug zurück ist (dx/dy = Startversatz in % der Bühne)
-  const R = [
-    { el: b.querySelector('.g-air'),    dx: -10, dy: 0, t: [0.4, 0.64] },
-    { el: b.querySelector('.g-pro'),    dx: 10,  dy: 0, t: [0.44, 0.68] },
-    { el: b.querySelector('.g-mini'),   dx: 0,   dy: 8, t: [0.5, 0.72] },
-    { el: b.querySelector('.g-studio'), dx: 0,   dy: 8, t: [0.54, 0.76] }
-  ];
+  const R = [];                                                     // ein Bild: Display + Mac Studio
   const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   const sanftAus = u => 1 - Math.pow(1 - u, 3);
   let L = null;
   function messen() {
     b.style.transform = 'none';
     const kl = klebt.getBoundingClientRect(), br = b.getBoundingClientRect(), dr = disp.getBoundingClientRect();
-    const sw = dr.width * 0.95580, sh = dr.height * 0.68463;
+    const sw = dr.width * 0.74060, sh = dr.height * 0.69693;
     if (!sw || !sh) { L = null; return; }
-    const sx = dr.left - br.left + dr.width * 0.02207, sy = dr.top - br.top + dr.height * 0.02950;
+    const sx = dr.left - br.left + dr.width * 0.13008, sy = dr.top - br.top + dr.height * 0.02813;
     L = { bx: br.left - kl.left, by: br.top - kl.top, kw: kl.width, kh: kl.height, mx: sx + sw / 2, my: sy + sh / 2, K: Math.max(kl.width / sw, kl.height / sh) * 1.01 };
   }
   function geraete() {
